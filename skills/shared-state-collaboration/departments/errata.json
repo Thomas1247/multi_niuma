@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "content_version": "2026-12-08.1",
+  "checked_at": "2026-12-08",
+  "scope": "仅本次发布附带的本地勘误快照；未声明后台同步",
+  "entries": [],
+  "status_files": {
+    "coordination": "coordination/errata.json",
+    "planning": "planning/errata.json",
+    "hr": "hr/errata.json",
+    "archive": "archive/errata.json",
+    "verification": "verification/errata.json",
+    "engineering": "engineering/errata.json",
+    "research": "research/errata.json",
+    "writing": "writing/errata.json"
+  }
+}

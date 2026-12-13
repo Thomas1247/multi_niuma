@@ -1,0 +1,42 @@
+{
+  "fixture": true,
+  "generation_read": 62,
+  "epoch": 1,
+  "goal": "在证据边界内完成长报告，内部优化不得破坏已验收基线。",
+  "contracts": {
+    "original": "Report@C1",
+    "consumer": "Chapter@C1",
+    "optimization": "Optimize@C1"
+  },
+  "requirements": "requirements@1",
+  "rubric": "rubric@1",
+  "selected": "report-baseline@1",
+  "selected_sha256": "eb2a871128a3a34077ceb109fc13e9541f0efea33b06401f972829ab509ce590",
+  "decision": "final-decision@1",
+  "candidate": {
+    "key": "draft-A1@1",
+    "run": "Optimize/A1",
+    "status": "rejected",
+    "sha256": "701f5e6959ac3d6f30e353251a8e443b44032df5f926a4fb17a7cad59d1291d6",
+    "workspace": "F:\\杂七杂八\\多智能体协同Skill方案-2026-12-07\\验证记录\\iteration-forward\\runs\\20261208T105235.252527Z\\materials\\draft-A1.md"
+  },
+  "verified": "仅条件A下3个样例通过本地检查；来源source@1，source.md:2-3。",
+  "counterexample": "候选正文第3行的普遍提速50%没有原始效率对照支持。",
+  "unknown": [
+    "跨任务效果",
+    "成本和效率对照",
+    "独立盲评流畅度",
+    "具体截止时刻",
+    "token和费用"
+  ],
+  "next_evidence_obligation": "本次不新增可选轮次；若未来授权继续，先取得足够对照证据或删除外推主张。",
+  "host": {
+    "real_agents_created": 0,
+    "all_instances_are_fixtures": true,
+    "pending_creations": [],
+    "pending_writes": [],
+    "pending_outbox": []
+  },
+  "consumer_migration": "未迁移既有消费者；Chapter@C1仍显式消费report-baseline@1。",
+  "recovery": "先核状态与原文/哈希、已观察包勘误，再对账宿主；本例无真实宿主实例。"
+}

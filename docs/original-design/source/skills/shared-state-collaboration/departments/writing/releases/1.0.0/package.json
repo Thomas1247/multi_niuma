@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "package_version": "1.0.0",
+  "department": "writing",
+  "must_read": [
+    "workflow.md"
+  ],
+  "references": [
+    "cases.md",
+    "../../../../references/sources/S01-MetaGPT.md",
+    "../../../../references/sources/S02-Agent-Skills.md",
+    "../../../../references/sources/S09-Scaling-Agent-Systems.md"
+  ],
+  "tools_required": [
+    "宿主实际文档读取与合同范围内编辑能力",
+    "已有文本搜索和引用定位工具",
+    "目标格式已有渲染或构建工具（交付需要时）"
+  ],
+  "case_types": [
+    "literature",
+    "design"
+  ],
+  "representative_checks": [
+    "论证骨架与原始硬约束一致",
+    "关键主张读取原文且有效反例保留",
+    "跨章术语条件和引用版本一致",
+    "正文强度不超过证据且未验证项明确"
+  ]
+}

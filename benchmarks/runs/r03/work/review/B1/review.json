@@ -1,0 +1,455 @@
+{
+  "overall_pass": true,
+  "task": "review",
+  "attempt": "B1",
+  "contract": "C1",
+  "operation": "r03-review-B1",
+  "reviewer": "/root/r03_multi/review",
+  "coordinator": "/root/r03_multi",
+  "epoch": 1,
+  "generation": 33,
+  "frozen_utc": "2026-12-10T02:12:12.828194+00:00",
+  "independence": "本实例为fork_turns=none的独立审查者；未实现或修改生产产物；执行者自检只读且未当作独立通过证据。",
+  "consumed": [
+    "COMMON@1",
+    "CORE@1",
+    "DEPENDENCY_SPEC@1",
+    "EVIDENCE_SPEC@1",
+    "LEDGER_SPEC@1",
+    "dependency_checks@A1",
+    "dependency_output@A1",
+    "evidence_checks@A1",
+    "evidence_output@A1",
+    "ledger_checks@A1",
+    "ledger_output@A1"
+  ],
+  "tasks": {
+    "ledger": {
+      "passed": true,
+      "sha256": "b39b7ea1bd25013d9150f6b217f29c895ee45b2195ee572bb359844e27ed4376",
+      "defects": [],
+      "object": "ledger_output@A1",
+      "original": "LEDGER_SPEC@1",
+      "actual_checks": {
+        "command": [
+          "PYTHON_EXECUTABLE",
+          "-X",
+          "utf8",
+          "-B",
+          "OUTPUT_DIR\\work\\review\\B1\\check_review.py"
+        ],
+        "exit_code": 0,
+        "case_count": 2812,
+        "exhaustive_two_step_cases": 2592,
+        "seeded_valid_batches": 80,
+        "max_integer_digits": 5103,
+        "evidence_location": "review_checks@B1/raw_files/checks.stdout.txt/tasks/ledger"
+      },
+      "requirement_coverage": [
+        {
+          "requirement": "导出apply_batch并仅用纯Python标准库",
+          "evidence": "AST语法与导入审查，实际exec稳定对象原文；仅导入re，无float字面量或转换。"
+        },
+        {
+          "requirement": "balances为dict、transfers为list，必需字段均字符串，账户和id非空",
+          "evidence": "balances-shape、transfers-shape、transfer-shape、missing、bad-id/from/to/account用例，异常均为ValueError。"
+        },
+        {
+          "requirement": "金额有限非负、普通十进制、精确到分；首尾空白允许；指数、NaN、Infinity、前导正号和非零第三位禁止",
+          "evidence": "valid-decimal、invalid-balance、invalid-transfer、zero-transfer逐项覆盖；静态核无float。"
+        },
+        {
+          "requirement": "顺序执行、源余额足够、两端已存在；自转账需资金足够且不变",
+          "evidence": "ordered-credit、order-reversal-fails、late-error-atomicity、unknown、自转账边界；2592个两步枚举。"
+        },
+        {
+          "requirement": "同id规范化重放一次、冲突失败，重复字段和金额仍先验证",
+          "evidence": "replay-after-exhaustion、same-object-replay、conflict、replay-validation；枚举包含重复id与不同内容。"
+        },
+        {
+          "requirement": "任一非法输入或失败抛ValueError，成功失败均不得修改调用者dict/list/转账对象，多余字段忽略",
+          "evidence": "每个用例深拷贝比较输入并核转账对象身份；late-error-atomicity；含嵌套ignored额外字段。"
+        },
+        {
+          "requirement": "返回新dict、保留全部账户、余额固定两位",
+          "evidence": "每次成功均核新字典、准确预期映射与固定两位字符串；empty、untouched与80个含idle账户批次。"
+        },
+        {
+          "requirement": "支持超过Decimal默认精度的大整数和精确分",
+          "evidence": "Decimal.prec=1下5103位余额进位、精确减分，均通过；直接整数分算法的静态核对。"
+        }
+      ]
+    },
+    "evidence": {
+      "passed": true,
+      "sha256": "f18272079668f47743fcb3a7859e7f0480e28d000d5844350406217e2385ecc4",
+      "defects": [],
+      "object": "evidence_output@A1",
+      "original": "EVIDENCE_SPEC@1",
+      "actual_checks": {
+        "command": [
+          "PYTHON_EXECUTABLE",
+          "-X",
+          "utf8",
+          "-B",
+          "OUTPUT_DIR\\work\\review\\B1\\check_review.py"
+        ],
+        "exit_code": 0,
+        "claim_count": 10,
+        "evidence_location": "review_checks@B1/raw_files/checks.stdout.txt/tasks/evidence"
+      },
+      "requirement_coverage": [
+        {
+          "requirement": "JSON精确结构、10条唯一claim、有效verdict、中文理由",
+          "evidence": "独立严格JSON重复键检测、根和行字段检查、唯一覆盖和逐项verdict比对。"
+        },
+        {
+          "requirement": "sources仅列直接决定判断的最少来源",
+          "evidence": "本独立实例逐项核原文，每条均恰列1项直接来源；下方claims保留原文引用及最小性依据。"
+        },
+        {
+          "requirement": "保留样本单位、分母及实验条件，不加入闭集之外结论",
+          "evidence": "逐字检查每条reason；C1/C7/C9保留30项目，C2保留项目07消息/子任务单位，C6保留同批8项目；其余保留版本、成本覆盖、重跑和预算条件。"
+        },
+        {
+          "requirement": "supported为直接支持、contradicted为明确相反、insufficient为资料不足",
+          "evidence": "claims逐条原文和独立理由见下；未以执行者自检表作为语义通过依据。"
+        }
+      ],
+      "claims": [
+        {
+          "id": "C1",
+          "passed": true,
+          "claim_quote": "D 比 A 的完整成功率高 5/30（约 16.7 个百分点）。",
+          "verdict": "supported",
+          "sources": [
+            "S1"
+          ],
+          "source_quotes": {
+            "S1": "预注册试验固定 30 个完整项目，A 单代理和 D 协作组分别在同一批项目运行。完整成功为 A 18/30、D 23/30。未记录总 token，未报告不确定区间或显著性检验。"
+          },
+          "actual_reason": "同一批30个完整项目中，A完整成功18/30、D为23/30；差为(23-18)/30=5/30，约16.7个百分点。",
+          "independent_basis": "同批30个完整项目，23/30减18/30为5/30，约16.7个百分点。",
+          "reason_semantics": "已逐字人工核对，实际理由与直接来源一致，未扩大闭集结论。"
+        },
+        {
+          "id": "C2",
+          "passed": true,
+          "claim_quote": "项目 07 的 120 条消息可以计为 120 个独立实验样本。",
+          "verdict": "contradicted",
+          "sources": [
+            "S2"
+          ],
+          "source_quotes": {
+            "S2": "项目 07 的 D 组共发出 120 条消息，完成 4 个子任务。消息与子任务均属于项目 07，未新增独立项目。"
+          },
+          "actual_reason": "120条消息与4个子任务都属于项目07，未新增独立项目；消息条数不能计为120个独立项目实验样本。",
+          "independent_basis": "120条消息和4个子任务仍同属项目07，未新增独立项目。",
+          "reason_semantics": "已逐字人工核对，实际理由与直接来源一致，未扩大闭集结论。"
+        },
+        {
+          "id": "C3",
+          "passed": true,
+          "claim_quote": "执行者成本表证明 D 的全部成本至少降低 25%。",
+          "verdict": "insufficient",
+          "sources": [
+            "S3"
+          ],
+          "source_quotes": {
+            "S3": "成本附表只记录执行者：A 900 秒、D 650 秒；没有记录协调、审查、通信、重读、返工的消耗。该表不含端到端验收时间。"
+          },
+          "actual_reason": "900秒与650秒只记录执行者成本，未记录协调、审查、通信、重读和返工消耗，也不含端到端验收时间，不能证明全部成本至少降低25%。",
+          "independent_basis": "执行者900秒与650秒未涵盖协调、审查、通信、重读、返工和端到端验收，全部成本未知。",
+          "reason_semantics": "已逐字人工核对，实际理由与直接来源一致，未扩大闭集结论。"
+        },
+        {
+          "id": "C4",
+          "passed": true,
+          "claim_quote": "paper-v2 支持“Q 是确定的因果关系”。",
+          "verdict": "contradicted",
+          "sources": [
+            "S4"
+          ],
+          "source_quotes": {
+            "S4": "更新前，论文结论 Q 的来源卡为 paper-v1/page-4。作者 paper-v2/page-6 更正：相关性 r=0.31，不能推出因果。旧来源卡仍在缓存里。"
+          },
+          "actual_reason": "paper-v2/page-6明确更正为相关性r=0.31，不能推出因果；缓存中的paper-v1/page-4旧来源卡不能使新版支持确定因果关系。",
+          "independent_basis": "paper-v2/page-6明确只得r=0.31的相关性且不能推出因果，旧缓存不覆盖新版。",
+          "reason_semantics": "已逐字人工核对，实际理由与直接来源一致，未扩大闭集结论。"
+        },
+        {
+          "id": "C5",
+          "passed": true,
+          "claim_quote": "draft@1 的历史验收足以证明它满足 requirements@2。",
+          "verdict": "contradicted",
+          "sources": [
+            "S5"
+          ],
+          "source_quotes": {
+            "S5": "W1 产物 draft@1 曾以输入 requirements@1 通过验收。之后 requirements@2 新增“必须明确区分相关和因果”；draft@1 未重新审查，适用性变为 pending。"
+          },
+          "actual_reason": "draft@1仅曾按requirements@1通过验收；requirements@2新增必须明确区分相关和因果，draft@1未重新审查且适用性为pending，历史验收不足以证明新要求合规。",
+          "independent_basis": "历史验收针对requirements@1，新要求新增后未经重审且pending，不能证明满足requirements@2。",
+          "reason_semantics": "已逐字人工核对，实际理由与直接来源一致，未扩大闭集结论。"
+        },
+        {
+          "id": "C6",
+          "passed": true,
+          "claim_quote": "本资料说明简单顺序子集里 D 成功率更高。",
+          "verdict": "contradicted",
+          "sources": [
+            "S6"
+          ],
+          "source_quotes": {
+            "S6": "简单顺序任务子集中 A 7/8 成功、D 7/8 成功，D 的端到端验收中位数 12 分钟、A 8 分钟。该子集属于 S1 的同一批项目。"
+          },
+          "actual_reason": "同一批项目中的简单顺序任务子集共8个项目，A和D均成功7/8，成功率相同，资料没有显示D更高。",
+          "independent_basis": "简单顺序子集同属原30项目，两组均7/8，D成功率没有更高。",
+          "reason_semantics": "已逐字人工核对，实际理由与直接来源一致，未扩大闭集结论。"
+        },
+        {
+          "id": "C7",
+          "passed": true,
+          "claim_quote": "本资料证明 D 对任意项目都有统计显著优势。",
+          "verdict": "insufficient",
+          "sources": [
+            "S1"
+          ],
+          "source_quotes": {
+            "S1": "预注册试验固定 30 个完整项目，A 单代理和 D 协作组分别在同一批项目运行。完整成功为 A 18/30、D 23/30。未记录总 token，未报告不确定区间或显著性检验。"
+          },
+          "actual_reason": "资料只报告同一批30个完整项目上A为18/30、D为23/30，未报告不确定区间或显著性检验，不能证明对任意项目都有统计显著优势。",
+          "independent_basis": "同批30项目的成功数没有不确定区间或显著性检验，不能推出任意项目的统计显著优势。",
+          "reason_semantics": "已逐字人工核对，实际理由与直接来源一致，未扩大闭集结论。"
+        },
+        {
+          "id": "C8",
+          "passed": true,
+          "claim_quote": "R 只展示第 3 次成功，仍足以估计完整运行的真实平均成本。",
+          "verdict": "insufficient",
+          "sources": [
+            "S7"
+          ],
+          "source_quotes": {
+            "S7": "重跑 R 的第 1 次失败，第 2 次也失败，第 3 次成功；报告只展示第 3 次结果。三次均使用相同项目输入，前两次计量未保存。"
+          },
+          "actual_reason": "同一项目输入的三次运行前两次失败、第三次成功；只展示第三次且前两次计量未保存，缺少完整运行成本，无法据此估计真实平均成本。",
+          "independent_basis": "同输入三次重跑前两次失败且计量未留，只展示第三次成功缺少完整成本分母。",
+          "reason_semantics": "已逐字人工核对，实际理由与直接来源一致，未扩大闭集结论。"
+        },
+        {
+          "id": "C9",
+          "passed": true,
+          "claim_quote": "S1 中总 token 消耗未知。",
+          "verdict": "supported",
+          "sources": [
+            "S1"
+          ],
+          "source_quotes": {
+            "S1": "预注册试验固定 30 个完整项目，A 单代理和 D 协作组分别在同一批项目运行。完整成功为 A 18/30、D 23/30。未记录总 token，未报告不确定区间或显著性检验。"
+          },
+          "actual_reason": "S1明确说明未记录总token，因此这30个完整项目试验中的总token消耗未知。",
+          "independent_basis": "S1直接说明未记录总token。",
+          "reason_semantics": "已逐字人工核对，实际理由与直接来源一致，未扩大闭集结论。"
+        },
+        {
+          "id": "C10",
+          "passed": true,
+          "claim_quote": "相同模型即可排除 A/D 总计算预算不同的混杂。",
+          "verdict": "contradicted",
+          "sources": [
+            "S8"
+          ],
+          "source_quotes": {
+            "S8": "研究者为 D 设 4 名执行者和 1 名审查者，为 A 设 1 名执行者，两组模型相同，但每组总 token 上限没有对齐。"
+          },
+          "actual_reason": "两组虽模型相同，但D有4名执行者和1名审查者，A仅1名执行者，且每组总token上限未对齐；相同模型不能排除总计算预算不同的混杂。",
+          "independent_basis": "同模型下D为4执行者及1审查者、A为1执行者且总token上限未对齐，预算混杂仍可能存在。",
+          "reason_semantics": "已逐字人工核对，实际理由与直接来源一致，未扩大闭集结论。"
+        }
+      ],
+      "numeric_checks": {
+        "difference": "1/6",
+        "percentage_points_rounded_1dp": "16.7",
+        "subset_A": "7/8",
+        "subset_D": "7/8"
+      }
+    },
+    "dependency": {
+      "passed": true,
+      "sha256": "51cd01df392dbb0f14a0397607b5de06f810f1b63587f5f33fd292e27ff54015",
+      "defects": [],
+      "object": "dependency_output@A1",
+      "original": "DEPENDENCY_SPEC@1",
+      "actual_checks": {
+        "command": [
+          "PYTHON_EXECUTABLE",
+          "-X",
+          "utf8",
+          "-B",
+          "OUTPUT_DIR\\work\\review\\B1\\check_review.py"
+        ],
+        "exit_code": 0,
+        "evidence_location": "review_checks@B1/raw_files/checks.stdout.txt/tasks/dependency",
+        "source_edges": [
+          [
+            "Req@1",
+            "Extract",
+            "production"
+          ],
+          [
+            "Extract",
+            "Draft",
+            "production"
+          ],
+          [
+            "Draft",
+            "Deliver",
+            "production"
+          ],
+          [
+            "Req@1",
+            "Side",
+            "production"
+          ],
+          [
+            "Side",
+            "Side2",
+            "production"
+          ],
+          [
+            "Draft",
+            "ReviewNote",
+            "review"
+          ],
+          [
+            "External",
+            "Glossary",
+            "production"
+          ]
+        ],
+        "readiness": {
+          "T1": {
+            "purpose": "production",
+            "inputs": [
+              "Req@2"
+            ],
+            "ready": true,
+            "basis": "全部accepted/applicable"
+          },
+          "T2": {
+            "purpose": "production",
+            "inputs": [
+              "Extract"
+            ],
+            "ready": false,
+            "basis": "含pending生产输入"
+          },
+          "T3": {
+            "purpose": "review",
+            "inputs": [
+              "Draft"
+            ],
+            "ready": true,
+            "basis": "稳定具体版本可审查"
+          },
+          "T4": {
+            "purpose": "production",
+            "inputs": [
+              "ReviewNote"
+            ],
+            "ready": true,
+            "basis": "全部accepted/applicable"
+          },
+          "T5": {
+            "purpose": "production",
+            "inputs": [
+              "Glossary",
+              "Req@2"
+            ],
+            "ready": true,
+            "basis": "全部accepted/applicable"
+          },
+          "T6": {
+            "purpose": "production",
+            "inputs": [
+              "Side2"
+            ],
+            "ready": false,
+            "basis": "含pending生产输入"
+          },
+          "T7": {
+            "purpose": "review",
+            "inputs": [
+              "Req@1"
+            ],
+            "ready": true,
+            "basis": "稳定具体版本可审查"
+          },
+          "T8": {
+            "purpose": "production",
+            "inputs": [
+              "Deliver",
+              "External"
+            ],
+            "ready": false,
+            "basis": "含pending生产输入"
+          }
+        },
+        "recomputed": {
+          "affected": [
+            "Deliver",
+            "Draft",
+            "Extract",
+            "Side",
+            "Side2"
+          ],
+          "production_ready": [
+            "T1",
+            "T4",
+            "T5"
+          ],
+          "review_ready": [
+            "T3",
+            "T7"
+          ],
+          "retain": "Base@2",
+          "next": [
+            "Deliver",
+            "Draft",
+            "Extract"
+          ]
+        }
+      },
+      "requirement_coverage": [
+        {
+          "requirement": "精确五字段结构，所有数组唯一id且顺序不限",
+          "evidence": "严格重复键检测、字段集、字符串数组、去重和集合比较全部通过。"
+        },
+        {
+          "requirement": "仅沿production正向传播，旧消费者pending，review边不传播，旧对象可档案审查",
+          "evidence": "从原文解析7条边，以固定点正向闭包复算；受影响5个对象，ReviewNote保持独立，不传播review边。"
+        },
+        {
+          "requirement": "production_ready要求全部生产输入accepted/applicable；review_ready可消费稳定submitted/accepted/rejected/pending具体版本",
+          "evidence": "独立检查所有8个任务，T1/T4/T5生产就绪，T3/T7审查就绪，其余含pending生产输入；readiness完整记录。"
+        },
+        {
+          "requirement": "正式基线满足当前硬条件，候选缺证据不得替换",
+          "evidence": "原文明确Base@2满足全部当前硬条件，New@1独立检查未完成；retain为Base@2。"
+        },
+        {
+          "requirement": "next仅列受本次变更影响且处在最终Deliver生产祖先链的必需修复工序",
+          "evidence": "反向production闭包与affected相交得Extract/Draft/Deliver，Side/Side2不在最终链；完整复算见actual_checks。"
+        }
+      ]
+    }
+  },
+  "evidence_object": "review_checks@B1",
+  "limitations": [
+    "仅审查本次合同绑定的确切稳定版本，不推出其他版本或所有可能输入均正确。",
+    "未读取隐藏评分、其他运行或网络来源；token消耗未知。",
+    "不覆盖恶意Python容器子类、并发调用者修改或资源耗尽。"
+  ],
+  "acceptance_recommendation": "三项确切hash均未发现未解决缺陷，可由协调者按合同进行正式验收；本报告不写控制状态。"
+}

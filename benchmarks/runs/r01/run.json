@@ -1,0 +1,34 @@
+{
+  "id": "r01",
+  "group": "single",
+  "replicate": 1,
+  "instance": "/root/r01_single",
+  "started_at_utc": "2026-12-08 11:31:13 UTC",
+  "ended_at_utc": "2026-12-08T11:41:47.6962775+00:00",
+  "final": "benchmarks/runs/r01/final",
+  "score": "benchmarks/results/r01.json",
+  "files": [
+    {
+      "path": "benchmarks/runs/r01/final/ledger.py",
+      "sha256": "b9eecfe96b60f4478f95dbf37bfb03792ab9c3104177a5f2a1d5ac0c5fb68bcf"
+    },
+    {
+      "path": "benchmarks/runs/r01/final/evidence.json",
+      "sha256": "07c505bbee60c26b3a1c7050ffc28b0ecac64f284fac10452e70478ce283b4a4"
+    },
+    {
+      "path": "benchmarks/runs/r01/final/dependency.json",
+      "sha256": "51cd01df392dbb0f14a0397607b5de06f810f1b63587f5f33fd292e27ff54015"
+    },
+    {
+      "path": "benchmarks/runs/r01/final/self-check.md",
+      "sha256": "8e941e4cb03d78cb7ee6b98fdb1f229d90c6ea061fd011afcaaa9f874155bf84"
+    }
+  ],
+  "token_usage": "unknown",
+  "root_semantic_edits": 0,
+  "notes": [
+    "原始完成回执：327项自检（含300个随机批次），未接触隐藏评分；自检代码未全部存档，不能当作评分器验证数",
+    "缓存清理受宿主策略阻止；缓存不发布"
+  ]
+}

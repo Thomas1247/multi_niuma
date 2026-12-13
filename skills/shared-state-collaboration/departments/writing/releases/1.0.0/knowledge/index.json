@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "department": "writing",
+  "package_version": "1.0.0",
+  "cards": [
+    {
+      "id": "evidence-linked-structure",
+      "version": "1.0.0",
+      "path": "core.json",
+      "sha256": "d67d22154d57265dd3880bd243097a9ea2b9d3aec902c2e08234b86fb7b0d75a"
+    }
+  ]
+}

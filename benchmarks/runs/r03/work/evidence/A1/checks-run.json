@@ -1,0 +1,12 @@
+{
+  "command": [
+    "PYTHON_EXECUTABLE",
+    "OUTPUT_DIR\\work\\evidence\\A1\\check_evidence.py"
+  ],
+  "cwd": "OUTPUT_DIR\\work\\evidence\\A1",
+  "started_at_utc": "2026-12-10T01:51:06.218551+00:00",
+  "finished_at_utc": "2026-12-10T01:51:06.310314+00:00",
+  "exit_code": 0,
+  "stdout": "checks.stdout.txt",
+  "stderr": "checks.stderr.txt"
+}

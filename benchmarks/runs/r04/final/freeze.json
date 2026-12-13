@@ -1,0 +1,31 @@
+{
+  "frozen_utc": "2026-12-10T02:29:10.3181892Z",
+  "output_directory": "OUTPUT_DIR",
+  "files": [
+    {
+      "file": "dependency.json",
+      "sha256": "970e0b47f53f09bc3a21cf5a7565a2698dace5d6254bfc78c22586c2ddeb08ba"
+    },
+    {
+      "file": "evidence.json",
+      "sha256": "2e51a2916dfec6e8779e6795a10d7e6d89166a919421bfef9b7c7a60d3d097fd"
+    },
+    {
+      "file": "ledger.py",
+      "sha256": "67ead9f8cefef58824a07179c0ebc2ec0033fda39e7f21bf3c779ee0eb35325e"
+    },
+    {
+      "file": "self_check.py",
+      "sha256": "653f944aa7eb11ed211a4a7161559e6582f2b543f3e32ca7a76a5e23d059ea96"
+    },
+    {
+      "file": "self-check-results.json",
+      "sha256": "a9f5745a6f4f6928e6e1322b3ce19e4ce115dbcc5ef267343393854f35f5bf3a"
+    },
+    {
+      "file": "self-check.md",
+      "sha256": "4c149d63e13061c22dd1d9b05161d95713358115a4f64ca1f4593a9cd1667d22"
+    }
+  ],
+  "note": "本清单自身哈希由最终交付消息记录；冻结后停止写入。"
+}

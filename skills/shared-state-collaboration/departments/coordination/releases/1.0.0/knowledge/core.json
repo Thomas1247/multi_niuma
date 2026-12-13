@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "route-by-dependency",
+  "version": "1.0.0",
+  "department": "coordination",
+  "title": "按真实依赖决定协作规模",
+  "summary": "先识别验收、并行性与共享状态需求，再选直接完成、自检或协作。",
+  "content": "判断顺序：列出必须由用户验收的交付、不可违反约束和结束条件；若任务可由当前实例沿强顺序直接完成，保持 direct。需要当前实例按原文结构化核对但不需要独立身份时用 structured_self_check。只有需要独立并行产出、跨任务共享状态、恢复交接或独立审查时才进入 collaborative。协作中的部门是按需读取的专业资料，不是预先启动的常驻代理。每次委派须说明谁消费哪个版本、交付什么证据；未核实宿主能力时不要承诺启动成功。项目效果尚未由新的宿主对照实验验证，路由是成本与治理决策，不是质量预测器。",
+  "tags": [
+    "路由",
+    "任务分解",
+    "协作边界"
+  ],
+  "applies_to": [
+    "任务可明确写出交付与验收",
+    "需要判断是否启动多实例或共享状态"
+  ],
+  "not_for": [
+    "单步、强顺序且当前实例可完成的工作",
+    "把代理数量本身当成质量目标"
+  ],
+  "evidence_type": "literature",
+  "visibility": "reusable",
+  "sources": [
+    {
+      "title": "S09-Scaling-Agent-Systems",
+      "url": "https://arxiv.org/abs/2512.08296v3",
+      "locator": "Mechanism and findings; task structure and coordination mismatch",
+      "snapshot_path": "../../../../../references/sources/S09-Scaling-Agent-Systems.md",
+      "snapshot_sha256": "4220c4cc61552008aba077609a0240e4e1e59380781e6c43a385a06c0b2a3cc2"
+    }
+  ],
+  "downloads": [
+    {
+      "title": "原始资料入口（可选，由使用者自行获取）",
+      "url": "https://arxiv.org/pdf/2512.08296v3",
+      "purpose": "按任务需要由使用者手动查阅或下载原始资料；发布包不携带大型原文。",
+      "size": "未估算；以上游页面为准",
+      "license_status": "由使用者下载前核验上游许可；本Skill不代为下载或再分发",
+      "sha256": null
+    }
+  ]
+}

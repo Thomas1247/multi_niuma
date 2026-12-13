@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "package_version": "1.0.0",
+  "department": "engineering",
+  "must_read": [
+    "workflow.md"
+  ],
+  "references": [
+    "cases.md",
+    "../../../../references/sources/S01-MetaGPT.md",
+    "../../../../references/sources/S04-LangGraph-Fault-Tolerance.md",
+    "knowledge/index.json",
+    "knowledge/core.json"
+  ],
+  "tools_required": [
+    "宿主实际仓库读取与合同内文件修改能力",
+    "项目现有搜索、测试与构建工具",
+    "已有版本差异与产物内容检查能力"
+  ],
+  "case_types": [
+    "literature",
+    "design"
+  ],
+  "representative_checks": [
+    "修改前定位真实文件接口和约束",
+    "行为变化有相关测试且先运行最快检查",
+    "不引入未授权网络遥测或秘密输出",
+    "稳定交付包含实际消费版本与未验证范围"
+  ],
+  "knowledge_catalog": {
+    "path": "knowledge/index.json",
+    "sha256": "798b79a89af57c625863b133c4db8f329409d7bfc1645303af874c2cbf6ac522",
+    "cards": 1
+  }
+}

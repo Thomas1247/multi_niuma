@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "department": "research",
+  "package_version": "1.0.0",
+  "cards": [
+    {
+      "id": "claim-source-boundary",
+      "version": "1.0.0",
+      "path": "core.json",
+      "sha256": "020fc4cffb8061e9ed76b7f2b20db9d7322c4671233f1bb6a5c044801c029e4a"
+    }
+  ]
+}

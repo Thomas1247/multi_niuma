@@ -1,0 +1,5 @@
+{
+  "tool": "collaboration__spawn_agent",
+  "task_name": "/root/host_smoke",
+  "observation": "真实工具返回；初始执行者只读待命，尚无result.txt"
+}

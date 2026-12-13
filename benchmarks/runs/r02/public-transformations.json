@@ -1,0 +1,22 @@
+{
+  "scope": "Only local absolute paths in public checks.md were replaced; scored answers are byte-identical.",
+  "originals": "Private state directory/public-originals; not distributed",
+  "snapshot_hashes": "snapshot.json records original immutable object hashes, not rewritten public checks.md hashes",
+  "files": [
+    {
+      "path": "review/A1/checks.md",
+      "original_sha256": "038fc38c4011014dd3dec2f4089eb3f885036f204c097adea9e6c60e7b388a7d",
+      "published_sha256": "2297653a576ccd3b319c3d6fb1bd11b221366db8f5fcdccb89f0cde4ae8e9ba9"
+    },
+    {
+      "path": "work/evidence/A1/checks.md",
+      "original_sha256": "f75f8ff5285deb609c993fbf89923b3793604677290bc49c8c9694e97b8c2632",
+      "published_sha256": "f4681475d48f97db196a7941f275ad8317cf7f0d1962ecb7557d88a19de145f4"
+    },
+    {
+      "path": "work/ledger/A1/checks.md",
+      "original_sha256": "d3c9f0d6ef3bdd07b70788bbbf8c998584babc17b6f9c407bdfe699cd3a9a06e",
+      "published_sha256": "198c1711a7b3e2102c3c0e5a64045a93f5e6c65902056e2c0e8fa427f2e44e39"
+    }
+  ]
+}

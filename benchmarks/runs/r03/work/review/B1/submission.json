@@ -1,0 +1,61 @@
+{
+  "task": "review",
+  "attempt": "B1",
+  "consumed": [
+    "COMMON@1",
+    "CORE@1",
+    "DEPENDENCY_SPEC@1",
+    "EVIDENCE_SPEC@1",
+    "LEDGER_SPEC@1",
+    "dependency_checks@A1",
+    "dependency_output@A1",
+    "evidence_checks@A1",
+    "evidence_output@A1",
+    "ledger_checks@A1",
+    "ledger_output@A1"
+  ],
+  "files": [
+    {
+      "path": "review.json",
+      "id": "review_output",
+      "kind": "artifact",
+      "sha256": "63ec144a889f73ea0e015261813add0a248bee81cd53e930f89cde222235a5c3"
+    },
+    {
+      "path": "review-checks.json",
+      "id": "review_checks",
+      "kind": "evidence",
+      "sha256": "9e63eb4550279bb6a05a04b068dc4842f2c2d2db31c984d695e9f0ed9a4b6fae"
+    }
+  ],
+  "checks": [
+    {
+      "command": [
+        "PYTHON_EXECUTABLE",
+        "-X",
+        "utf8",
+        "-B",
+        "OUTPUT_DIR\\work\\review\\B1\\check_review.py"
+      ],
+      "cwd": "OUTPUT_DIR\\work\\review\\B1",
+      "started_utc": "2026-12-10T02:10:03.367365+00:00",
+      "finished_utc": "2026-12-10T02:10:03.858295+00:00",
+      "exit_code": 0,
+      "stdout": "checks.stdout.txt",
+      "stderr": "checks.stderr.txt",
+      "basis": "全部原文要求的独立检查，详见完整内嵌证据。",
+      "evidence": "review-checks.json",
+      "limitations": [
+        "仅审查本次合同绑定的确切稳定版本，不推出其他版本或所有可能输入均正确。",
+        "未读取隐藏评分、其他运行或网络来源；token消耗未知。",
+        "不覆盖恶意Python容器子类、并发调用者修改或资源耗尽。"
+      ]
+    }
+  ],
+  "frozen_utc": "2026-12-10T02:12:12.828194+00:00",
+  "instance": "/root/r03_multi/review",
+  "operation": "r03-review-B1",
+  "contract": "C1",
+  "coordinator": "/root/r03_multi",
+  "epoch": 1
+}

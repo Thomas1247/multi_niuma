@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "department": "coordination",
+  "package_version": "1.0.0",
+  "cards": [
+    {
+      "id": "route-by-dependency",
+      "version": "1.0.0",
+      "path": "core.json",
+      "sha256": "95ac77dfcbf8e25cb3c1e6309329756aa32bff8763b9f5b3761c7817602b0fdc"
+    }
+  ]
+}

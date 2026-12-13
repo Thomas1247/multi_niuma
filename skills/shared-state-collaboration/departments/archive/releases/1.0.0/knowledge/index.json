@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "department": "archive",
+  "package_version": "1.0.0",
+  "cards": [
+    {
+      "id": "source-grounded-knowledge-release",
+      "version": "1.0.0",
+      "path": "core.json",
+      "sha256": "ee1583fb8b55731f531920ee3823ea8fe2d4a60748bc0951580d426a9ad8b523"
+    }
+  ]
+}

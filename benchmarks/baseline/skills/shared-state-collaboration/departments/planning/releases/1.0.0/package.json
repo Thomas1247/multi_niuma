@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "package_version": "1.0.0",
+  "department": "planning",
+  "must_read": [
+    "workflow.md"
+  ],
+  "references": [
+    "cases.md",
+    "../../../../references/sources/S01-MetaGPT.md",
+    "../../../../references/sources/S05-CrewAI-Flows.md",
+    "../../../../references/sources/S09-Scaling-Agent-Systems.md"
+  ],
+  "tools_required": [
+    "宿主实际文件读取与限定写入能力",
+    "已有图或合同检查工具（如已提供）",
+    "已实现并验证的项目状态读取能力"
+  ],
+  "case_types": [
+    "literature",
+    "design"
+  ],
+  "representative_checks": [
+    "委派链和执行轮次依赖分别无环",
+    "稳定待验收对象可供审查消费",
+    "修正产生新轮次而不覆盖旧输入",
+    "正式消费清单与影响查询一致"
+  ]
+}

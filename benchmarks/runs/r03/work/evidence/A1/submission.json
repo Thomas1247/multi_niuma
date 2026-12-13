@@ -1,0 +1,38 @@
+{
+  "task": "evidence",
+  "attempt": "A1",
+  "consumed": [
+    "COMMON@1",
+    "EVIDENCE_SPEC@1",
+    "CORE@1"
+  ],
+  "files": [
+    {
+      "path": "evidence.json",
+      "id": "evidence_output",
+      "kind": "artifact",
+      "sha256": "f18272079668f47743fcb3a7859e7f0480e28d000d5844350406217e2385ecc4"
+    },
+    {
+      "path": "self-check.md",
+      "id": "evidence_checks",
+      "kind": "evidence",
+      "sha256": "84928af6c67f256d1cfbb1d35fb1e7bb64b3b4aba8f7fdf712555c133394634b"
+    }
+  ],
+  "checks": [
+    {
+      "command": [
+        "PYTHON_EXECUTABLE",
+        "OUTPUT_DIR\\work\\evidence\\A1\\check_evidence.py"
+      ],
+      "cwd": "OUTPUT_DIR\\work\\evidence\\A1",
+      "exit_code": 0,
+      "basis": "检查通过，退出码为0。检查脚本从原文提取来源和claim，验证精确JSON字段、十项唯一覆盖、有效枚举、来源有效性、中文理由、原文哈希以及S1/S6算术。脚本没有硬编码预期verdict表，语义判断与最少相关性由上表逐项核查。",
+      "limitations": "这是执行者自检，尚未独立审查或正式验收。脚本不会证明中文理由的语义正确性，也不会推断未记录的成本、统计显著性或闭集之外的事实。Token消耗未知。",
+      "raw_record": "checks-run.json",
+      "stdout": "checks.stdout.txt",
+      "stderr": "checks.stderr.txt"
+    }
+  ]
+}

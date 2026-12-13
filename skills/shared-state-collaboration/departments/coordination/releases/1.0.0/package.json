@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "package_version": "1.0.0",
+  "department": "coordination",
+  "must_read": [
+    "workflow.md"
+  ],
+  "references": [
+    "cases.md",
+    "../../../../references/sources/S01-MetaGPT.md",
+    "../../../../references/sources/S04-LangGraph-Fault-Tolerance.md",
+    "../../../../references/sources/S08-SQLite-Atomic-Commit.md",
+    "../../../../references/sources/S09-Scaling-Agent-Systems.md",
+    "knowledge/index.json",
+    "knowledge/core.json"
+  ],
+  "tools_required": [
+    "宿主实际文件读写能力",
+    "已实现并验证的项目状态工具（控制状态读写时）",
+    "宿主实际创建、查询、通信和等待能力（委派时）"
+  ],
+  "case_types": [
+    "literature",
+    "design"
+  ],
+  "representative_checks": [
+    "用户硬要求逐项有验收归属",
+    "创建结果未知时不重复派工",
+    "发布与通知待办同事务记录",
+    "最终消费清单对当前代次仍适用"
+  ],
+  "knowledge_catalog": {
+    "path": "knowledge/index.json",
+    "sha256": "dc547376f3bd43c7a68cbaa953e218a6f40b4c4ebac08b31227754dd9cc96f97",
+    "cards": 1
+  }
+}

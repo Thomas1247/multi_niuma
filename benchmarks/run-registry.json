@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "r01",
+      "group": "single",
+      "replicate": 1,
+      "instance": "/root/r01_single",
+      "started_at_utc": "2026-12-08 11:31:13 UTC",
+      "ended_at_utc": "2026-12-08T11:41:47.6962775+00:00",
+      "final": "benchmarks/runs/r01/final",
+      "score": "benchmarks/results/r01.json",
+      "files": [
+        {
+          "path": "benchmarks/runs/r01/final/ledger.py",
+          "sha256": "b9eecfe96b60f4478f95dbf37bfb03792ab9c3104177a5f2a1d5ac0c5fb68bcf"
+        },
+        {
+          "path": "benchmarks/runs/r01/final/evidence.json",
+          "sha256": "07c505bbee60c26b3a1c7050ffc28b0ecac64f284fac10452e70478ce283b4a4"
+        },
+        {
+          "path": "benchmarks/runs/r01/final/dependency.json",
+          "sha256": "51cd01df392dbb0f14a0397607b5de06f810f1b63587f5f33fd292e27ff54015"
+        },
+        {
+          "path": "benchmarks/runs/r01/final/self-check.md",
+          "sha256": "8e941e4cb03d78cb7ee6b98fdb1f229d90c6ea061fd011afcaaa9f874155bf84"
+        }
+      ],
+      "token_usage": "unknown",
+      "root_semantic_edits": 0,
+      "notes": [
+        "原始完成回执：327项自检（含300个随机批次），未接触隐藏评分；自检代码未全部存档，不能当作评分器验证数",
+        "缓存清理受宿主策略阻止；缓存不发布"
+      ],
+      "wall_seconds": 634.696277,
+      "timing_basis": "Recorded host start to final delivery freeze; includes scheduling and self-checks"
+    },
+    {
+      "id": "r02",
+      "group": "multi",
+      "replicate": 1,
+      "instance": "/root/r02_multi",
+      "started_at_utc": "2026-12-08T11:42:22+00:00",
+      "ended_at_utc": "2026-12-08T13:41:31.390+00:00",
+      "wall_seconds": 7149.39,
+      "timing_basis": "Host chat startedAt to coordinator final hash timestamp recorded in final/self-check.md; includes setup and scheduling",
+      "host_completed_at_utc": "2026-12-08T13:47:12+00:00",
+      "final": "benchmarks/runs/r02/final",
+      "score": "benchmarks/results/r02.json",
+      "files": [
+        {
+          "path": "benchmarks/runs/r02/final/dependency.json",
+          "sha256": "f1379bea0bfd32808901dc05ca4c40daed3ea533afc6bef23ea1b89c93fb2402"
+        },
+        {
+          "path": "benchmarks/runs/r02/final/evidence.json",
+          "sha256": "f4e8bc712c89bccf6c6bd78b1c285e7076c242fef423755640b38f9170b8d148"
+        },
+        {
+          "path": "benchmarks/runs/r02/final/ledger.py",
+          "sha256": "9b0a33882b95522903466e8afe34eb063ae64f7b1c6f2202a0f7cd77ea29ec2c"
+        },
+        {
+          "path": "benchmarks/runs/r02/final/self-check.md",
+          "sha256": "8dae4a6b5b351e85cb5266fe4dc2d851004475644f7e5c5c3f16e63d4e130b70"
+        }
+      ],
+      "token_usage": "unknown",
+      "root_semantic_edits": 0,
+      "protocol": {
+        "state_check_ok": true,
+        "generation": 39,
+        "coordinator_instances": 1,
+        "worker_instances": 3,
+        "reviewer_instances": 1,
+        "max_parallel_workers": 2,
+        "independent_review": "passed all three outputs; this is not the frozen score"
+      },
+      "notes": [
+        "Independent coordinator completed after original parent final response; recovered without rerun.",
+        "Coordinator list_agents unintentionally exposed parent experiment summary; coordinator reports it was not forwarded or used to edit answers. Strict coordinator blinding was therefore imperfect.",
+        "Public state/events and checks use path placeholders; private raw state is not distributed.",
+        "Final timestamp is a coordinator observation, not an independently authenticated freeze service."
+      ]
+    },
+    {
+      "run_id": "r03",
+      "group": "multi",
+      "start_utc": "2026-12-10T01:44:21+00:00",
+      "end_utc": "2026-12-10T02:15:14.644145+00:00",
+      "elapsed_seconds": 1853.644145,
+      "token_usage": "unknown",
+      "final_hashes": {
+        "dependency.json": "51cd01df392dbb0f14a0397607b5de06f810f1b63587f5f33fd292e27ff54015",
+        "evidence.json": "f18272079668f47743fcb3a7859e7f0480e28d000d5844350406217e2385ecc4",
+        "ledger.py": "b39b7ea1bd25013d9150f6b217f29c895ee45b2195ee572bb359844e27ed4376"
+      },
+      "generation": 39,
+      "protocol": {
+        "real_spawn": true,
+        "fork_turns_none": true,
+        "model_override": false,
+        "reasoning_override": false,
+        "max_parallel_workers": 2,
+        "start_ack_before_execute": true,
+        "independent_review": true,
+        "semantic_coordinator_edits": false,
+        "network_used": false,
+        "all_operations_completed": true,
+        "all_workers_stopped": true,
+        "current_state_check_ok": true,
+        "incidental_host_inventory_exposure": true
+      },
+      "sanitization": "Public snapshot/state-check/host-events replace individual path prefixes with OUTPUT_DIR/TASKS_DIR/SKILL_DIR/PRIVATE_STATE; original state remains PRIVATE_STATE.",
+      "limitations": [
+        "No hidden evaluator was read or executed.",
+        "No model/token metering available; token usage is unknown.",
+        "Cooperative scopes are not file ACLs; native receipts are not strong authentication.",
+        "A host-wide agent inventory incidentally returned an outer completed release audit summary; it was not requested as task material or used for solving, and contained no task answers or hidden evaluator data."
+      ],
+      "id": "r03",
+      "replicate": 2,
+      "instance": "/root/r03_multi",
+      "started_at_utc": "2026-12-10T01:44:21+00:00",
+      "ended_at_utc": "2026-12-10T02:15:14.644145+00:00",
+      "final": "benchmarks/runs/r03/final",
+      "files": [
+        {
+          "path": "benchmarks/runs/r03/final/dependency.json",
+          "sha256": "51cd01df392dbb0f14a0397607b5de06f810f1b63587f5f33fd292e27ff54015"
+        },
+        {
+          "path": "benchmarks/runs/r03/final/evidence.json",
+          "sha256": "f18272079668f47743fcb3a7859e7f0480e28d000d5844350406217e2385ecc4"
+        },
+        {
+          "path": "benchmarks/runs/r03/final/ledger.py",
+          "sha256": "b39b7ea1bd25013d9150f6b217f29c895ee45b2195ee572bb359844e27ed4376"
+        },
+        {
+          "path": "benchmarks/runs/r03/final/self-check.md",
+          "sha256": "fa0f0c125a4523e0298fd4dafc019e9fdc6cdc1be10eb46ee592cca004d22232"
+        }
+      ],
+      "metadata_amendment": "Root mechanically copied run-root self-check.md into final/self-check.md after answer freeze for a uniform archive layout; three scored answers and end timestamp unchanged.",
+      "wall_seconds": 1853.644145,
+      "timing_basis": "Recorded host start to final delivery freeze; includes scheduling and self-checks",
+      "score": "benchmarks/results/r03.json"
+    },
+    {
+      "id": "r04",
+      "group": "single",
+      "replicate": 2,
+      "instance": "/root/r04_single",
+      "started_at_utc": "2026-12-10T02:15:47+00:00",
+      "ended_at_utc": "2026-12-10T02:29:10.3181892Z",
+      "final": "benchmarks/runs/r04/final",
+      "score": "benchmarks/results/r04.json",
+      "files": [
+        {
+          "path": "benchmarks/runs/r04/final/dependency.json",
+          "sha256": "970e0b47f53f09bc3a21cf5a7565a2698dace5d6254bfc78c22586c2ddeb08ba"
+        },
+        {
+          "path": "benchmarks/runs/r04/final/evidence.json",
+          "sha256": "2e51a2916dfec6e8779e6795a10d7e6d89166a919421bfef9b7c7a60d3d097fd"
+        },
+        {
+          "path": "benchmarks/runs/r04/final/freeze.json",
+          "sha256": "3e87f7b7010b6041b21e77c3a42bcb481f0afcf2557777f8c9c78e91511e9c47"
+        },
+        {
+          "path": "benchmarks/runs/r04/final/ledger.py",
+          "sha256": "67ead9f8cefef58824a07179c0ebc2ec0033fda39e7f21bf3c779ee0eb35325e"
+        },
+        {
+          "path": "benchmarks/runs/r04/final/self-check-results.json",
+          "sha256": "a9f5745a6f4f6928e6e1322b3ce19e4ce115dbcc5ef267343393854f35f5bf3a"
+        },
+        {
+          "path": "benchmarks/runs/r04/final/self-check.md",
+          "sha256": "4c149d63e13061c22dd1d9b05161d95713358115a4f64ca1f4593a9cd1667d22"
+        },
+        {
+          "path": "benchmarks/runs/r04/final/self_check.py",
+          "sha256": "653f944aa7eb11ed211a4a7161559e6582f2b543f3e32ca7a76a5e23d059ea96"
+        }
+      ],
+      "token_usage": "unknown",
+      "root_semantic_edits": 0,
+      "protocol": {
+        "single_instance": true,
+        "child_agents": 0,
+        "model_override": false
+      },
+      "notes": [
+        "Self-checks and corrections were performed only by the isolated single worker before freeze; hidden evaluator feedback was never provided."
+      ],
+      "wall_seconds": 803.318189,
+      "timing_basis": "Recorded host start to final delivery freeze; includes scheduling and self-checks"
+    }
+  ],
+  "timing_limitations": "Observed chat and final timestamps include setup, scheduling, review and tool overhead; token and cost unknown",
+  "date_split": "r01/r02 on 2026-12-08, r03/r04 on 2026-12-10; no assertion of identical host load"
+}

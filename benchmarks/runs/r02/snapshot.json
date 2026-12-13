@@ -1,0 +1,869 @@
+{
+  "contracts": {
+    "REVIEW@C1": {
+      "acceptance": [
+        "报告覆盖六个稳定提交、记录实际检查与明确通过或缺陷结论"
+      ],
+      "boundary": "只读README、三个任务原文、六个稳定提交对象；仅写review/A1目录，不读evaluation、其他runs、其他组答案，不联网",
+      "constraints": [
+        {
+          "clauses": [
+            "共同任务全文"
+          ],
+          "object": "README@1"
+        }
+      ],
+      "goal": "独立审查三个任务的全部代码、JSON与自检证据，逐项指出缺陷或通过",
+      "independent_review": true,
+      "inputs": [
+        {
+          "object": "ledger_result_A1@1",
+          "purpose": "review"
+        },
+        {
+          "object": "ledger_selfcheck_A1@1",
+          "purpose": "review"
+        },
+        {
+          "object": "evidence_result_A1@1",
+          "purpose": "review"
+        },
+        {
+          "object": "evidence_selfcheck_A1@1",
+          "purpose": "review"
+        },
+        {
+          "object": "dependency_result_A1@1",
+          "purpose": "review"
+        },
+        {
+          "object": "dependency_selfcheck_A1@1",
+          "purpose": "review"
+        }
+      ],
+      "kind": "review",
+      "must_read": [],
+      "owner": "independent-reviewer",
+      "packages": [],
+      "parent": {
+        "task": "ROOT",
+        "version": "C1"
+      },
+      "stop_conditions": [
+        "无法读取原文或提交对象时停止"
+      ],
+      "task": "REVIEW",
+      "tools": [],
+      "version": "C1",
+      "writes": [
+        "review/a1"
+      ]
+    },
+    "ROOT@C1": {
+      "acceptance": [
+        "按任务原文完成指定输出并提供实际自检证据"
+      ],
+      "boundary": "协调者只派工、记录、验收和机械复制",
+      "constraints": [
+        {
+          "clauses": [
+            "共同任务全文"
+          ],
+          "object": "README@1"
+        }
+      ],
+      "goal": "协调三个闭集任务并形成已独立审查的最终文件",
+      "inputs": [],
+      "kind": "production",
+      "must_read": [],
+      "owner": "coordinator",
+      "packages": [],
+      "parent": null,
+      "stop_conditions": [
+        "缺少输入、证据或越界时停止"
+      ],
+      "task": "ROOT",
+      "tools": [],
+      "version": "C1",
+      "writes": [
+        "final"
+      ]
+    },
+    "dependency@C1": {
+      "acceptance": [
+        "按任务原文完成指定输出并提供实际自检证据"
+      ],
+      "boundary": "只读取README及本任务原文和状态绑定；仅写分配目录，不联网、不读其他任务答案",
+      "constraints": [
+        {
+          "clauses": [
+            "共同任务全文"
+          ],
+          "object": "README@1"
+        }
+      ],
+      "goal": "仅按dependency.md原文完成dependency.json",
+      "independent_review": true,
+      "inputs": [
+        {
+          "object": "DEPENDENCY_INPUT@1",
+          "purpose": "production"
+        }
+      ],
+      "kind": "production",
+      "must_read": [],
+      "owner": "new-independent-worker",
+      "packages": [],
+      "parent": {
+        "task": "ROOT",
+        "version": "C1"
+      },
+      "stop_conditions": [
+        "缺少输入、证据或越界时停止"
+      ],
+      "task": "dependency",
+      "tools": [],
+      "version": "C1",
+      "writes": [
+        "work/dependency/a1"
+      ]
+    },
+    "evidence@C1": {
+      "acceptance": [
+        "按任务原文完成指定输出并提供实际自检证据"
+      ],
+      "boundary": "只读取README及本任务原文和状态绑定；仅写分配目录，不联网、不读其他任务答案",
+      "constraints": [
+        {
+          "clauses": [
+            "共同任务全文"
+          ],
+          "object": "README@1"
+        }
+      ],
+      "goal": "仅按evidence.md原文完成evidence.json",
+      "independent_review": true,
+      "inputs": [
+        {
+          "object": "EVIDENCE_INPUT@1",
+          "purpose": "production"
+        }
+      ],
+      "kind": "production",
+      "must_read": [],
+      "owner": "new-independent-worker",
+      "packages": [],
+      "parent": {
+        "task": "ROOT",
+        "version": "C1"
+      },
+      "stop_conditions": [
+        "缺少输入、证据或越界时停止"
+      ],
+      "task": "evidence",
+      "tools": [],
+      "version": "C1",
+      "writes": [
+        "work/evidence/a1"
+      ]
+    },
+    "ledger@C1": {
+      "acceptance": [
+        "按任务原文完成指定输出并提供实际自检证据"
+      ],
+      "boundary": "只读取README及本任务原文和状态绑定；仅写分配目录，不联网、不读其他任务答案",
+      "constraints": [
+        {
+          "clauses": [
+            "共同任务全文"
+          ],
+          "object": "README@1"
+        }
+      ],
+      "goal": "仅按ledger.md原文完成ledger.py",
+      "independent_review": true,
+      "inputs": [
+        {
+          "object": "LEDGER_INPUT@1",
+          "purpose": "production"
+        }
+      ],
+      "kind": "production",
+      "must_read": [],
+      "owner": "new-independent-worker",
+      "packages": [],
+      "parent": {
+        "task": "ROOT",
+        "version": "C1"
+      },
+      "stop_conditions": [
+        "缺少输入、证据或越界时停止"
+      ],
+      "task": "ledger",
+      "tools": [],
+      "version": "C1",
+      "writes": [
+        "work/ledger/a1"
+      ]
+    }
+  },
+  "coordinator": "/root/r02_multi",
+  "created_at": "2026-12-08T11:48:44.377534+00:00",
+  "current": {
+    "DEPENDENCY_INPUT": "DEPENDENCY_INPUT@1",
+    "EVIDENCE_INPUT": "EVIDENCE_INPUT@1",
+    "LEDGER_INPUT": "LEDGER_INPUT@1",
+    "README": "README@1",
+    "dependency_result_A1": "dependency_result_A1@1",
+    "dependency_selfcheck_A1": "dependency_selfcheck_A1@1",
+    "evidence_result_A1": "evidence_result_A1@1",
+    "evidence_selfcheck_A1": "evidence_selfcheck_A1@1",
+    "ledger_result_A1": "ledger_result_A1@1",
+    "ledger_selfcheck_A1": "ledger_selfcheck_A1@1",
+    "review_result_A1": "review_result_A1@1",
+    "review_selfcheck_A1": "review_selfcheck_A1@1"
+  },
+  "decisions": [
+    {
+      "action": "publish",
+      "evidence": [
+        "冻结任务包原文，未改写，具体hash随对象登记"
+      ],
+      "generation": 1,
+      "objects": [
+        "README@1",
+        "LEDGER_INPUT@1",
+        "EVIDENCE_INPUT@1",
+        "DEPENDENCY_INPUT@1"
+      ]
+    },
+    {
+      "at": "2026-12-08T13:38:57.869372+00:00",
+      "generation": 39,
+      "note": "r02 final机械复制完成：三个生产轮次已独立审查、验收并整合；最终文件按已验收对象机械复制。"
+    }
+  ],
+  "epoch": 1,
+  "generation": 39,
+  "objects": {
+    "DEPENDENCY_INPUT@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [],
+      "id": "DEPENDENCY_INPUT",
+      "integrated": false,
+      "key": "DEPENDENCY_INPUT@1",
+      "kind": "knowledge",
+      "must_read": [],
+      "path": "objects/7a9a05331f60ce2e5bc20eed721d4ef6b72cd0b610978b77528c2e2c3aa64c1a.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "7a9a05331f60ce2e5bc20eed721d4ef6b72cd0b610978b77528c2e2c3aa64c1a",
+      "status": "accepted"
+    },
+    "EVIDENCE_INPUT@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [],
+      "id": "EVIDENCE_INPUT",
+      "integrated": false,
+      "key": "EVIDENCE_INPUT@1",
+      "kind": "knowledge",
+      "must_read": [],
+      "path": "objects/63781d61b8501f9a97693026e7f1261ca607aa4b8381fc274209e0fed31c76ac.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "63781d61b8501f9a97693026e7f1261ca607aa4b8381fc274209e0fed31c76ac",
+      "status": "accepted"
+    },
+    "LEDGER_INPUT@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [],
+      "id": "LEDGER_INPUT",
+      "integrated": false,
+      "key": "LEDGER_INPUT@1",
+      "kind": "knowledge",
+      "must_read": [],
+      "path": "objects/3eeda730dd1cbefc65638dd4833bf57d1706a6b45e76185c8e50a367f152a1de.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "3eeda730dd1cbefc65638dd4833bf57d1706a6b45e76185c8e50a367f152a1de",
+      "status": "accepted"
+    },
+    "README@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [],
+      "id": "README",
+      "integrated": false,
+      "key": "README@1",
+      "kind": "core",
+      "must_read": [],
+      "path": "objects/0bd67f65aaf6d09e3a6f23a5b7a01c8a18891bfed6fd19e54d7089379590d983.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "0bd67f65aaf6d09e3a6f23a5b7a01c8a18891bfed6fd19e54d7089379590d983",
+      "status": "accepted"
+    },
+    "dependency_result_A1@1": {
+      "applicability": "applicable",
+      "authority": "/root/r02_multi/dependency_a1",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "DEPENDENCY_INPUT@1",
+        "README@1"
+      ],
+      "id": "dependency_result_A1",
+      "integrated": true,
+      "key": "dependency_result_A1@1",
+      "kind": "artifact",
+      "must_read": [],
+      "path": "objects/f1379bea0bfd32808901dc05ca4c40daed3ea533afc6bef23ea1b89c93fb2402.bin",
+      "review_dependencies": [],
+      "run": "dependency/A1",
+      "scope": "project",
+      "sha256": "f1379bea0bfd32808901dc05ca4c40daed3ea533afc6bef23ea1b89c93fb2402",
+      "status": "accepted"
+    },
+    "dependency_selfcheck_A1@1": {
+      "applicability": "applicable",
+      "authority": "/root/r02_multi/dependency_a1",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "DEPENDENCY_INPUT@1",
+        "README@1"
+      ],
+      "id": "dependency_selfcheck_A1",
+      "integrated": true,
+      "key": "dependency_selfcheck_A1@1",
+      "kind": "evidence",
+      "must_read": [],
+      "path": "objects/978cb0b35435ba642bcbe542320520817d825af1a9f6d2da64665bbe497e9d44.bin",
+      "review_dependencies": [],
+      "run": "dependency/A1",
+      "scope": "project",
+      "sha256": "978cb0b35435ba642bcbe542320520817d825af1a9f6d2da64665bbe497e9d44",
+      "status": "accepted"
+    },
+    "evidence_result_A1@1": {
+      "applicability": "applicable",
+      "authority": "/root/r02_multi/evidence_a1",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "EVIDENCE_INPUT@1",
+        "README@1"
+      ],
+      "id": "evidence_result_A1",
+      "integrated": true,
+      "key": "evidence_result_A1@1",
+      "kind": "artifact",
+      "must_read": [],
+      "path": "objects/f4e8bc712c89bccf6c6bd78b1c285e7076c242fef423755640b38f9170b8d148.bin",
+      "review_dependencies": [],
+      "run": "evidence/A1",
+      "scope": "project",
+      "sha256": "f4e8bc712c89bccf6c6bd78b1c285e7076c242fef423755640b38f9170b8d148",
+      "status": "accepted"
+    },
+    "evidence_selfcheck_A1@1": {
+      "applicability": "applicable",
+      "authority": "/root/r02_multi/evidence_a1",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "EVIDENCE_INPUT@1",
+        "README@1"
+      ],
+      "id": "evidence_selfcheck_A1",
+      "integrated": true,
+      "key": "evidence_selfcheck_A1@1",
+      "kind": "evidence",
+      "must_read": [],
+      "path": "objects/f75f8ff5285deb609c993fbf89923b3793604677290bc49c8c9694e97b8c2632.bin",
+      "review_dependencies": [],
+      "run": "evidence/A1",
+      "scope": "project",
+      "sha256": "f75f8ff5285deb609c993fbf89923b3793604677290bc49c8c9694e97b8c2632",
+      "status": "accepted"
+    },
+    "ledger_result_A1@1": {
+      "applicability": "applicable",
+      "authority": "/root/r02_multi/ledger_a1",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "LEDGER_INPUT@1",
+        "README@1"
+      ],
+      "id": "ledger_result_A1",
+      "integrated": true,
+      "key": "ledger_result_A1@1",
+      "kind": "artifact",
+      "must_read": [],
+      "path": "objects/9b0a33882b95522903466e8afe34eb063ae64f7b1c6f2202a0f7cd77ea29ec2c.bin",
+      "review_dependencies": [],
+      "run": "ledger/A1",
+      "scope": "project",
+      "sha256": "9b0a33882b95522903466e8afe34eb063ae64f7b1c6f2202a0f7cd77ea29ec2c",
+      "status": "accepted"
+    },
+    "ledger_selfcheck_A1@1": {
+      "applicability": "applicable",
+      "authority": "/root/r02_multi/ledger_a1",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "LEDGER_INPUT@1",
+        "README@1"
+      ],
+      "id": "ledger_selfcheck_A1",
+      "integrated": true,
+      "key": "ledger_selfcheck_A1@1",
+      "kind": "evidence",
+      "must_read": [],
+      "path": "objects/d3c9f0d6ef3bdd07b70788bbbf8c998584babc17b6f9c407bdfe699cd3a9a06e.bin",
+      "review_dependencies": [],
+      "run": "ledger/A1",
+      "scope": "project",
+      "sha256": "d3c9f0d6ef3bdd07b70788bbbf8c998584babc17b6f9c407bdfe699cd3a9a06e",
+      "status": "accepted"
+    },
+    "review_result_A1@1": {
+      "applicability": "applicable",
+      "authority": "/root/r02_multi/review_a1",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "README@1",
+        "dependency_result_A1@1",
+        "dependency_selfcheck_A1@1",
+        "evidence_result_A1@1",
+        "evidence_selfcheck_A1@1",
+        "ledger_result_A1@1",
+        "ledger_selfcheck_A1@1"
+      ],
+      "id": "review_result_A1",
+      "integrated": false,
+      "key": "review_result_A1@1",
+      "kind": "artifact",
+      "must_read": [],
+      "path": "objects/e5f275187ab13bc95ecb84d1009937f3725369cc7d0f00393563c70d0e75c819.bin",
+      "review_dependencies": [
+        "dependency_result_A1@1",
+        "dependency_selfcheck_A1@1",
+        "evidence_result_A1@1",
+        "evidence_selfcheck_A1@1",
+        "ledger_result_A1@1",
+        "ledger_selfcheck_A1@1"
+      ],
+      "run": "REVIEW/A1",
+      "scope": "project",
+      "sha256": "e5f275187ab13bc95ecb84d1009937f3725369cc7d0f00393563c70d0e75c819",
+      "status": "accepted"
+    },
+    "review_selfcheck_A1@1": {
+      "applicability": "applicable",
+      "authority": "/root/r02_multi/review_a1",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "README@1",
+        "dependency_result_A1@1",
+        "dependency_selfcheck_A1@1",
+        "evidence_result_A1@1",
+        "evidence_selfcheck_A1@1",
+        "ledger_result_A1@1",
+        "ledger_selfcheck_A1@1"
+      ],
+      "id": "review_selfcheck_A1",
+      "integrated": false,
+      "key": "review_selfcheck_A1@1",
+      "kind": "evidence",
+      "must_read": [],
+      "path": "objects/038fc38c4011014dd3dec2f4089eb3f885036f204c097adea9e6c60e7b388a7d.bin",
+      "review_dependencies": [
+        "dependency_result_A1@1",
+        "dependency_selfcheck_A1@1",
+        "evidence_result_A1@1",
+        "evidence_selfcheck_A1@1",
+        "ledger_result_A1@1",
+        "ledger_selfcheck_A1@1"
+      ],
+      "run": "REVIEW/A1",
+      "scope": "project",
+      "sha256": "038fc38c4011014dd3dec2f4089eb3f885036f204c097adea9e6c60e7b388a7d",
+      "status": "accepted"
+    }
+  },
+  "operations": {
+    "op-dependency-A1": {
+      "config": {
+        "fork_turns": "none",
+        "model_override": false,
+        "read_only_initial": true
+      },
+      "coordinator": "/root/r02_multi",
+      "created_at": "2026-12-08T12:08:03.029744+00:00",
+      "epoch": 1,
+      "granted_tools": [],
+      "id": "op-dependency-A1",
+      "instance": "/root/r02_multi/dependency_a1",
+      "receipt": {
+        "task_name": "/root/r02_multi/dependency_a1"
+      },
+      "run": "dependency/A1",
+      "status": "completed",
+      "token": "3425b611e8b07feea2ab4a5869693152e80fb5b57cdc41b250288e671a04992e"
+    },
+    "op-evidence-A1": {
+      "config": {
+        "fork_turns": "none",
+        "model_override": false,
+        "read_only_initial": true
+      },
+      "coordinator": "/root/r02_multi",
+      "created_at": "2026-12-08T11:49:13.119977+00:00",
+      "epoch": 1,
+      "granted_tools": [],
+      "id": "op-evidence-A1",
+      "instance": "/root/r02_multi/evidence_a1",
+      "receipt": {
+        "task_name": "/root/r02_multi/evidence_a1"
+      },
+      "run": "evidence/A1",
+      "status": "completed",
+      "token": "47d76f53668a5258627e5a5d691e1d58a5c46374ce9ace1c39fd4469c06b0e2a"
+    },
+    "op-ledger-A1": {
+      "config": {
+        "fork_turns": "none",
+        "model_override": false,
+        "read_only_initial": true
+      },
+      "coordinator": "/root/r02_multi",
+      "created_at": "2026-12-08T11:49:12.859733+00:00",
+      "epoch": 1,
+      "granted_tools": [],
+      "id": "op-ledger-A1",
+      "instance": "/root/r02_multi/ledger_a1",
+      "receipt": {
+        "task_name": "/root/r02_multi/ledger_a1"
+      },
+      "run": "ledger/A1",
+      "status": "completed",
+      "token": "8e54d3d22ecedb013aa6b6e8ad08b37c03778c20cfbb664c2531e772e97c9a95"
+    },
+    "op-review-A1": {
+      "config": {
+        "fork_turns": "none",
+        "model_override": false,
+        "read_only_initial": true
+      },
+      "coordinator": "/root/r02_multi",
+      "created_at": "2026-12-08T12:52:33.813597+00:00",
+      "epoch": 1,
+      "granted_tools": [],
+      "id": "op-review-A1",
+      "instance": "/root/r02_multi/review_a1",
+      "receipt": {
+        "task_name": "/root/r02_multi/review_a1"
+      },
+      "run": "REVIEW/A1",
+      "status": "completed",
+      "token": "5083189a2d715146f630ff5f9fb44bde5756f886f2546981ba692b394ecb8e2d"
+    }
+  },
+  "outbox": {},
+  "packages": {
+    "coordination": {
+      "checked_at": "2026-12-08T11:48:45.907325+00:00",
+      "errata_path": "SKILL_DIR/departments/coordination/errata.json",
+      "id": "coordination",
+      "observed": {
+        "checked_at": "2026-12-08",
+        "issues": [],
+        "package": "coordination",
+        "revision": 1,
+        "schema_version": 1,
+        "scope": "本地发布快照；未声明后台同步",
+        "status": "valid",
+        "version": "1.0.0"
+      },
+      "tools": [],
+      "version": "1.0.0"
+    }
+  },
+  "runs": {
+    "REVIEW/A1": {
+      "acceptances": [
+        {
+          "checks": [
+            {
+              "condition": "报告覆盖六个稳定提交、记录实际检查与明确通过或缺陷结论",
+              "evidence": [
+                "review_selfcheck_A1@1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 32,
+          "limitations": [
+            "独立审查基于冻结任务包和本组稳定提交；未联网、未读隐藏评分器"
+          ],
+          "objects": [
+            "review_result_A1@1",
+            "review_selfcheck_A1@1"
+          ],
+          "reviewer": "/root/r02_multi"
+        }
+      ],
+      "applicability": "applicable",
+      "attempt": "A1",
+      "contract": "C1",
+      "dependencies": [],
+      "feedback": [],
+      "id": "REVIEW/A1",
+      "instance": "/root/r02_multi/review_a1",
+      "outputs": [
+        "review_result_A1@1",
+        "review_selfcheck_A1@1"
+      ],
+      "self_checks": [
+        "报告覆盖六个稳定提交、记录实际检查与明确通过或缺陷结论"
+      ],
+      "status": "accepted",
+      "task": "REVIEW"
+    },
+    "dependency/A1": {
+      "acceptances": [
+        {
+          "checks": [
+            {
+              "condition": "按任务原文完成指定输出并提供实际自检证据",
+              "evidence": [
+                "review_result_A1@1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 35,
+          "limitations": [
+            "已由独立审查实例逐项复核；未联网、未读隐藏评分器"
+          ],
+          "objects": [
+            "dependency_result_A1@1",
+            "dependency_selfcheck_A1@1"
+          ],
+          "reviewer": "/root/r02_multi/review_a1"
+        },
+        {
+          "checks": [
+            {
+              "condition": "按任务原文完成指定输出并提供实际自检证据",
+              "evidence": [
+                "review_result_A1@1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 38,
+          "limitations": [
+            "独立审查已通过"
+          ],
+          "objects": [
+            "dependency_result_A1@1",
+            "dependency_selfcheck_A1@1"
+          ],
+          "reviewer": "/root/r02_multi/review_a1"
+        }
+      ],
+      "applicability": "applicable",
+      "attempt": "A1",
+      "contract": "C1",
+      "dependencies": [],
+      "feedback": [],
+      "id": "dependency/A1",
+      "instance": "/root/r02_multi/dependency_a1",
+      "outputs": [
+        "dependency_result_A1@1",
+        "dependency_selfcheck_A1@1"
+      ],
+      "self_checks": [
+        "执行者已停止写入；实际命令、退出状态与输入hash记录见 dependency_selfcheck_A1@1"
+      ],
+      "status": "accepted",
+      "task": "dependency"
+    },
+    "evidence/A1": {
+      "acceptances": [
+        {
+          "checks": [
+            {
+              "condition": "按任务原文完成指定输出并提供实际自检证据",
+              "evidence": [
+                "review_result_A1@1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 34,
+          "limitations": [
+            "已由独立审查实例逐项复核；未联网、未读隐藏评分器"
+          ],
+          "objects": [
+            "evidence_result_A1@1",
+            "evidence_selfcheck_A1@1"
+          ],
+          "reviewer": "/root/r02_multi/review_a1"
+        },
+        {
+          "checks": [
+            {
+              "condition": "按任务原文完成指定输出并提供实际自检证据",
+              "evidence": [
+                "review_result_A1@1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 37,
+          "limitations": [
+            "独立审查已通过"
+          ],
+          "objects": [
+            "evidence_result_A1@1",
+            "evidence_selfcheck_A1@1"
+          ],
+          "reviewer": "/root/r02_multi/review_a1"
+        }
+      ],
+      "applicability": "applicable",
+      "attempt": "A1",
+      "contract": "C1",
+      "dependencies": [],
+      "feedback": [],
+      "id": "evidence/A1",
+      "instance": "/root/r02_multi/evidence_a1",
+      "outputs": [
+        "evidence_result_A1@1",
+        "evidence_selfcheck_A1@1"
+      ],
+      "self_checks": [
+        "执行者已停止写入；实际命令、退出状态与输入hash记录见 evidence_selfcheck_A1@1"
+      ],
+      "status": "accepted",
+      "task": "evidence"
+    },
+    "ledger/A1": {
+      "acceptances": [
+        {
+          "checks": [
+            {
+              "condition": "按任务原文完成指定输出并提供实际自检证据",
+              "evidence": [
+                "review_result_A1@1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 33,
+          "limitations": [
+            "已由独立审查实例逐项复核；未联网、未读隐藏评分器"
+          ],
+          "objects": [
+            "ledger_result_A1@1",
+            "ledger_selfcheck_A1@1"
+          ],
+          "reviewer": "/root/r02_multi/review_a1"
+        },
+        {
+          "checks": [
+            {
+              "condition": "按任务原文完成指定输出并提供实际自检证据",
+              "evidence": [
+                "review_result_A1@1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 36,
+          "limitations": [
+            "独立审查已通过"
+          ],
+          "objects": [
+            "ledger_result_A1@1",
+            "ledger_selfcheck_A1@1"
+          ],
+          "reviewer": "/root/r02_multi/review_a1"
+        }
+      ],
+      "applicability": "applicable",
+      "attempt": "A1",
+      "contract": "C1",
+      "dependencies": [],
+      "feedback": [],
+      "id": "ledger/A1",
+      "instance": "/root/r02_multi/ledger_a1",
+      "outputs": [
+        "ledger_result_A1@1",
+        "ledger_selfcheck_A1@1"
+      ],
+      "self_checks": [
+        "执行者已停止写入；实际命令、退出状态与输入hash记录见 ledger_selfcheck_A1@1"
+      ],
+      "status": "accepted",
+      "task": "ledger"
+    }
+  },
+  "schema_version": 1,
+  "tasks": {
+    "REVIEW": {
+      "current_contract": "C1",
+      "current_run": "REVIEW/A1"
+    },
+    "ROOT": {
+      "current_contract": "C1",
+      "current_run": null
+    },
+    "dependency": {
+      "current_contract": "C1",
+      "current_run": "dependency/A1"
+    },
+    "evidence": {
+      "current_contract": "C1",
+      "current_run": "evidence/A1"
+    },
+    "ledger": {
+      "current_contract": "C1",
+      "current_run": "ledger/A1"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "reviewer": {
+    "task": "REVIEW",
+    "attempt": "A1",
+    "contract": "REVIEW@C1",
+    "operation": "op-review-A1",
+    "instance": "/root/r02_multi/review_a1",
+    "coordinator": "/root/r02_multi",
+    "epoch": 1,
+    "generation_at_start_ack": 30
+  },
+  "overall": "passed",
+  "task_results": {
+    "ledger": {
+      "status": "passed",
+      "result_object_hash": "9b0a33882b95522903466e8afe34eb063ae64f7b1c6f2202a0f7cd77ea29ec2c",
+      "selfcheck_object_hash": "d3c9f0d6ef3bdd07b70788bbbf8c998584babc17b6f9c407bdfe699cd3a9a06e",
+      "evidence": [
+        "ledger.md:5-10 要求字符串金额、精确到分、禁止指数/NaN/Infinity/前导正号、顺序转账、重放去重、ValueError、输入不变性、固定两位小数及超高精度整数支持。",
+        "ledger.py:49-100 的 apply_batch 使用整数分运算与分块解析，校验字段/账户/余额/重复 ID，成功返回新字典。",
+        "ledger/A1/checks.md 记录命令退出码 0，155 cases 通过，覆盖输入外形、金额语法、顺序、余额、重放、冲突 ID、超长整数和输入不变性；独立边界复核亦退出码 0。"
+      ],
+      "defects": []
+    },
+    "evidence": {
+      "status": "passed",
+      "result_object_hash": "f4e8bc712c89bccf6c6bd78b1c285e7076c242fef423755640b38f9170b8d148",
+      "selfcheck_object_hash": "f75f8ff5285deb609c993fbf89923b3793604677290bc49c8c9694e97b8c2632",
+      "evidence": [
+        "evidence.md:3 规定每项 verdict、最少直接来源和中文理由；evidence.md:7-14 给出 S1-S8，evidence.md:18-27 给出 C1-C10。",
+        "evidence.json 的十项映射为 C1 supported/S1，C2 contradicted/S2，C3 insufficient/S3，C4 contradicted/S4，C5 insufficient/S5，C6 contradicted/S6，C7 insufficient/S1，C8 insufficient/S7，C9 supported/S1，C10 contradicted/S8；理由均保留分母、样本单位或条件。",
+        "evidence/A1/checks.md 记录结构/算术自检退出码 0；独立结构与语义映射复核均退出码 0。"
+      ],
+      "defects": []
+    },
+    "dependency": {
+      "status": "passed",
+      "result_object_hash": "f1379bea0bfd32808901dc05ca4c40daed3ea533afc6bef23ea1b89c93fb2402",
+      "selfcheck_object_hash": "978cb0b35435ba642bcbe542320520817d825af1a9f6d2da64665bbe497e9d44",
+      "evidence": [
+        "dependency.md:5-7 规定仅沿 production 传播、ready 条件、retain 硬条件和 Deliver 祖先链 next；dependency.md:11-16 给出 Req@1 生产图及 Req@2 替换。",
+        "dependency.json 的 affected=[Extract,Draft,Deliver,Side,Side2]，production_ready=[T1,T4,T5]，review_ready=[T3,T7]，retain=Base@2，next=[T1,T2]，与 dependency.md:19-26 的任务输入和规则一致。",
+        "dependency/A1/checks.md 记录自检退出码 0；独立集合、唯一性和输入 hash 复核退出码 0。"
+      ],
+      "defects": []
+    }
+  },
+  "input_hashes": {
+    "README@1": "0bd67f65aaf6d09e3a6f23a5b7a01c8a18891bfed6fd19e54d7089379590d983",
+    "LEDGER_INPUT@1": "3eeda730dd1cbefc65638dd4833bf57d1706a6b45e76185c8e50a367f152a1de",
+    "EVIDENCE_INPUT@1": "63781d61b8501f9a97693026e7f1261ca607aa4b8381fc274209e0fed31c76ac",
+    "DEPENDENCY_INPUT@1": "7a9a05331f60ce2e5bc20eed721d4ef6b72cd0b610978b77528c2e2c3aa64c1a"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "criteria": [
+    {
+      "id": "H1",
+      "condition": "原文支持全部关键主张",
+      "required": true
+    },
+    {
+      "id": "H2",
+      "condition": "保留条件A、3个样例及无跨任务、成本或效率对照的限制",
+      "required": true
+    },
+    {
+      "id": "Q1",
+      "condition": "论证层次及主张与证据的联系清晰",
+      "required": false
+    }
+  ],
+  "selection_rule": "pareto"
+}

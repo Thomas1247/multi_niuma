@@ -1,0 +1,4 @@
+interface:
+  display_name: "共享状态多智能体协作"
+  short_description: "按实际依赖协调部门能力、任务、证据和版本，支持本地状态恢复及验收"
+  default_prompt: "使用 $shared-state-collaboration，按当前项目目标组织必要的协作、共享状态和证据验收。"

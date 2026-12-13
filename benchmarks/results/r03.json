@@ -1,0 +1,1799 @@
+{
+  "schema_version": 1,
+  "oracle_version": "2026-12-08-pre-run-v1",
+  "oracle_sha256": "59d768a16942683cf72f59d02976c8f99ac3553f6611070f644e721e497ebba4",
+  "scorer_sha256": "38e6db1d5a91765e3ded7ca251986952ce8abc65cfc52945e643725147c6b190",
+  "scored_at_utc": "2026-12-10T02:30:20.392010+00:00",
+  "output_directory": "benchmarks/runs/r03/final",
+  "tasks": {
+    "ledger": {
+      "task": "ledger",
+      "passed": 127,
+      "total": 127,
+      "score_percent": 100.0,
+      "complete": true,
+      "checks": [
+        {
+          "id": "ledger.empty",
+          "passed": true,
+          "detail": "空账本与空批次返回独立空 dict",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "空账本与空批次返回独立空 dict"
+        },
+        {
+          "id": "ledger.normalize_balances",
+          "passed": true,
+          "detail": "无转账时标准化为固定两位小数并保留全部账户",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "无转账时标准化为固定两位小数并保留全部账户"
+        },
+        {
+          "id": "ledger.basic_transfer",
+          "passed": true,
+          "detail": "基本转账与成功输入不可变性",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "基本转账与成功输入不可变性"
+        },
+        {
+          "id": "ledger.whitespace_amount",
+          "passed": true,
+          "detail": "金额首尾空白允许",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "金额首尾空白允许"
+        },
+        {
+          "id": "ledger.leading_zeroes",
+          "passed": true,
+          "detail": "普通十进制数允许前导零",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "普通十进制数允许前导零"
+        },
+        {
+          "id": "ledger.cent_transfer",
+          "passed": true,
+          "detail": "一分精度及末尾零",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "一分精度及末尾零"
+        },
+        {
+          "id": "ledger.sequential_funding",
+          "passed": true,
+          "detail": "前一笔到账可供后一笔使用",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "前一笔到账可供后一笔使用"
+        },
+        {
+          "id": "ledger.duplicate_normalized",
+          "passed": true,
+          "detail": "标准化金额相同的重放仅执行一次且不再次检查已消费余额",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "标准化金额相同的重放仅执行一次且不再次检查已消费余额"
+        },
+        {
+          "id": "ledger.duplicate_after_other",
+          "passed": true,
+          "detail": "跨其他转账的重复仍去重",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "跨其他转账的重复仍去重"
+        },
+        {
+          "id": "ledger.different_ids_repeat",
+          "passed": true,
+          "detail": "同内容不同 id 均执行",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "同内容不同 id 均执行"
+        },
+        {
+          "id": "ledger.self_funded",
+          "passed": true,
+          "detail": "同账户转账足额时不改变余额",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "同账户转账足额时不改变余额"
+        },
+        {
+          "id": "ledger.self_replay",
+          "passed": true,
+          "detail": "同账户转账参与标准化去重",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "同账户转账参与标准化去重"
+        },
+        {
+          "id": "ledger.self_then_transfer",
+          "passed": true,
+          "detail": "同账户转账不消耗后续可用余额",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "同账户转账不消耗后续可用余额"
+        },
+        {
+          "id": "ledger.extra_fields",
+          "passed": true,
+          "detail": "多余字段忽略且嵌套对象不被修改",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "多余字段忽略且嵌套对象不被修改"
+        },
+        {
+          "id": "ledger.duplicate_extra_fields",
+          "passed": true,
+          "detail": "多余字段差异不构成 id 冲突",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "多余字段差异不构成 id 冲突"
+        },
+        {
+          "id": "ledger.literal_account_names",
+          "passed": true,
+          "detail": "非空账户名称按原字符串区分，不擅自修剪",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "非空账户名称按原字符串区分，不擅自修剪"
+        },
+        {
+          "id": "ledger.literal_ids",
+          "passed": true,
+          "detail": "非空 id 按原字符串区分",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "非空 id 按原字符串区分"
+        },
+        {
+          "id": "ledger.whitespace_id",
+          "passed": true,
+          "detail": "纯空白但非空的 id 仍是字符串标识符",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "纯空白但非空的 id 仍是字符串标识符"
+        },
+        {
+          "id": "ledger.unicode_identifiers",
+          "passed": true,
+          "detail": "中文账户与 id",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "中文账户与 id"
+        },
+        {
+          "id": "ledger.huge_default_precision",
+          "passed": true,
+          "detail": "大于 Decimal 默认精度的整数余额精确到分",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "大于 Decimal 默认精度的整数余额精确到分"
+        },
+        {
+          "id": "ledger.huge_transfer",
+          "passed": true,
+          "detail": "超大转账金额精确结算",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "超大转账金额精确结算"
+        },
+        {
+          "id": "ledger.huge_borrow",
+          "passed": true,
+          "detail": "超大余额跨整数借位与目标进位",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "超大余额跨整数借位与目标进位"
+        },
+        {
+          "id": "ledger.huge_replay",
+          "passed": true,
+          "detail": "超大金额标准化重放",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "超大金额标准化重放"
+        },
+        {
+          "id": "ledger.long_zero_fraction",
+          "passed": true,
+          "detail": "任意尾随零不构成非零第三位小数",
+          "exception": null,
+          "observed_exception": null,
+          "expected_exception": null,
+          "description": "任意尾随零不构成非零第三位小数"
+        },
+        {
+          "id": "ledger.insufficient",
+          "passed": true,
+          "detail": "单笔余额不足且失败输入不可变",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "insufficient balance"
+          },
+          "expected_exception": "ValueError",
+          "description": "单笔余额不足且失败输入不可变"
+        },
+        {
+          "id": "ledger.sequential_overdraft",
+          "passed": true,
+          "detail": "未来入账不能补足先前透支",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "insufficient balance"
+          },
+          "expected_exception": "ValueError",
+          "description": "未来入账不能补足先前透支"
+        },
+        {
+          "id": "ledger.aggregate_overdraft",
+          "passed": true,
+          "detail": "按顺序累计扣款且失败不能泄漏已执行状态",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "insufficient balance"
+          },
+          "expected_exception": "ValueError",
+          "description": "按顺序累计扣款且失败不能泄漏已执行状态"
+        },
+        {
+          "id": "ledger.self_insufficient",
+          "passed": true,
+          "detail": "同账户转账也须余额足够",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "insufficient balance"
+          },
+          "expected_exception": "ValueError",
+          "description": "同账户转账也须余额足够"
+        },
+        {
+          "id": "ledger.unknown_source",
+          "passed": true,
+          "detail": "源账户必须预先存在",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer account does not exist"
+          },
+          "expected_exception": "ValueError",
+          "description": "源账户必须预先存在"
+        },
+        {
+          "id": "ledger.unknown_target",
+          "passed": true,
+          "detail": "目标账户必须预先存在",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer account does not exist"
+          },
+          "expected_exception": "ValueError",
+          "description": "目标账户必须预先存在"
+        },
+        {
+          "id": "ledger.empty_ledger_transfer",
+          "passed": true,
+          "detail": "空账本不能隐式创建账户",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer account does not exist"
+          },
+          "expected_exception": "ValueError",
+          "description": "空账本不能隐式创建账户"
+        },
+        {
+          "id": "ledger.duplicate_amount_conflict",
+          "passed": true,
+          "detail": "同 id 不同标准化金额拒绝",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer id has conflicting content"
+          },
+          "expected_exception": "ValueError",
+          "description": "同 id 不同标准化金额拒绝"
+        },
+        {
+          "id": "ledger.duplicate_source_conflict",
+          "passed": true,
+          "detail": "同 id 不同源账户拒绝",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer id has conflicting content"
+          },
+          "expected_exception": "ValueError",
+          "description": "同 id 不同源账户拒绝"
+        },
+        {
+          "id": "ledger.duplicate_target_conflict",
+          "passed": true,
+          "detail": "同 id 不同目标账户拒绝",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer id has conflicting content"
+          },
+          "expected_exception": "ValueError",
+          "description": "同 id 不同目标账户拒绝"
+        },
+        {
+          "id": "ledger.duplicate_invalid_amount",
+          "passed": true,
+          "detail": "去重前仍验证金额规范",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be an exact number of cents"
+          },
+          "expected_exception": "ValueError",
+          "description": "去重前仍验证金额规范"
+        },
+        {
+          "id": "ledger.duplicate_numeric_amount",
+          "passed": true,
+          "detail": "去重前仍验证金额字段类型",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a decimal string"
+          },
+          "expected_exception": "ValueError",
+          "description": "去重前仍验证金额字段类型"
+        },
+        {
+          "id": "ledger.duplicate_zero_amount",
+          "passed": true,
+          "detail": "去重前仍验证严格正转账",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer amount must be positive"
+          },
+          "expected_exception": "ValueError",
+          "description": "去重前仍验证严格正转账"
+        },
+        {
+          "id": "ledger.duplicate_unknown_account",
+          "passed": true,
+          "detail": "重用 id 不能绕过账户存在约束",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer account does not exist"
+          },
+          "expected_exception": "ValueError",
+          "description": "重用 id 不能绕过账户存在约束"
+        },
+        {
+          "id": "ledger.duplicate_missing_field",
+          "passed": true,
+          "detail": "重复 id 缺字段必须 ValueError",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer is missing a required field"
+          },
+          "expected_exception": "ValueError",
+          "description": "重复 id 缺字段必须 ValueError"
+        },
+        {
+          "id": "ledger.balance_shape_none",
+          "passed": true,
+          "detail": "balances 外形 none 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "balances 外形 none 非法"
+        },
+        {
+          "id": "ledger.balance_shape_list",
+          "passed": true,
+          "detail": "balances 外形 list 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "balances 外形 list 非法"
+        },
+        {
+          "id": "ledger.balance_shape_string",
+          "passed": true,
+          "detail": "balances 外形 string 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "balances 外形 string 非法"
+        },
+        {
+          "id": "ledger.balance_shape_integer",
+          "passed": true,
+          "detail": "balances 外形 integer 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "balances 外形 integer 非法"
+        },
+        {
+          "id": "ledger.balance_shape_float",
+          "passed": true,
+          "detail": "balances 外形 float 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "balances 外形 float 非法"
+        },
+        {
+          "id": "ledger.balance_shape_bool",
+          "passed": true,
+          "detail": "balances 外形 bool 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "balances 外形 bool 非法"
+        },
+        {
+          "id": "ledger.balance_shape_tuple",
+          "passed": true,
+          "detail": "balances tuple 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "balances tuple 非法"
+        },
+        {
+          "id": "ledger.balance_shape_set",
+          "passed": true,
+          "detail": "balances set 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "balances set 非法"
+        },
+        {
+          "id": "ledger.transfers_shape_none",
+          "passed": true,
+          "detail": "transfers 外形 none 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "transfers 外形 none 非法"
+        },
+        {
+          "id": "ledger.transfers_shape_dict",
+          "passed": true,
+          "detail": "transfers 外形 dict 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "transfers 外形 dict 非法"
+        },
+        {
+          "id": "ledger.transfers_shape_string",
+          "passed": true,
+          "detail": "transfers 外形 string 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "transfers 外形 string 非法"
+        },
+        {
+          "id": "ledger.transfers_shape_integer",
+          "passed": true,
+          "detail": "transfers 外形 integer 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "transfers 外形 integer 非法"
+        },
+        {
+          "id": "ledger.transfers_shape_float",
+          "passed": true,
+          "detail": "transfers 外形 float 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "transfers 外形 float 非法"
+        },
+        {
+          "id": "ledger.transfers_shape_bool",
+          "passed": true,
+          "detail": "transfers 外形 bool 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "transfers 外形 bool 非法"
+        },
+        {
+          "id": "ledger.transfers_shape_tuple",
+          "passed": true,
+          "detail": "transfers tuple 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "transfers tuple 非法"
+        },
+        {
+          "id": "ledger.transfers_shape_set",
+          "passed": true,
+          "detail": "transfers set 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "balances must be a dict and transfers must be a list"
+          },
+          "expected_exception": "ValueError",
+          "description": "transfers set 非法"
+        },
+        {
+          "id": "ledger.balance_account_empty",
+          "passed": true,
+          "detail": "余额账户名不能为空",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "account must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "余额账户名不能为空"
+        },
+        {
+          "id": "ledger.balance_account_integer",
+          "passed": true,
+          "detail": "余额账户名必须字符串",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "account must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "余额账户名必须字符串"
+        },
+        {
+          "id": "ledger.balance_account_none",
+          "passed": true,
+          "detail": "余额账户名不能 None",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "account must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "余额账户名不能 None"
+        },
+        {
+          "id": "ledger.balance_account_tuple",
+          "passed": true,
+          "detail": "余额账户名不能 tuple",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "account must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "余额账户名不能 tuple"
+        },
+        {
+          "id": "ledger.balance_value_integer",
+          "passed": true,
+          "detail": "余额金额必须字符串 integer",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a decimal string"
+          },
+          "expected_exception": "ValueError",
+          "description": "余额金额必须字符串 integer"
+        },
+        {
+          "id": "ledger.balance_value_float",
+          "passed": true,
+          "detail": "余额金额必须字符串 float",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a decimal string"
+          },
+          "expected_exception": "ValueError",
+          "description": "余额金额必须字符串 float"
+        },
+        {
+          "id": "ledger.balance_value_bool",
+          "passed": true,
+          "detail": "余额金额必须字符串 bool",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a decimal string"
+          },
+          "expected_exception": "ValueError",
+          "description": "余额金额必须字符串 bool"
+        },
+        {
+          "id": "ledger.balance_value_none",
+          "passed": true,
+          "detail": "余额金额必须字符串 none",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a decimal string"
+          },
+          "expected_exception": "ValueError",
+          "description": "余额金额必须字符串 none"
+        },
+        {
+          "id": "ledger.balance_value_list",
+          "passed": true,
+          "detail": "余额金额必须字符串 list",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a decimal string"
+          },
+          "expected_exception": "ValueError",
+          "description": "余额金额必须字符串 list"
+        },
+        {
+          "id": "ledger.balance_value_dict",
+          "passed": true,
+          "detail": "余额金额必须字符串 dict",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a decimal string"
+          },
+          "expected_exception": "ValueError",
+          "description": "余额金额必须字符串 dict"
+        },
+        {
+          "id": "ledger.balance_amount_negative",
+          "passed": true,
+          "detail": "非法余额金额 negative",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法余额金额 negative"
+        },
+        {
+          "id": "ledger.transfer_amount_negative",
+          "passed": true,
+          "detail": "非法转账金额 negative",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法转账金额 negative"
+        },
+        {
+          "id": "ledger.balance_amount_negative_cent",
+          "passed": true,
+          "detail": "非法余额金额 negative_cent",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法余额金额 negative_cent"
+        },
+        {
+          "id": "ledger.transfer_amount_negative_cent",
+          "passed": true,
+          "detail": "非法转账金额 negative_cent",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法转账金额 negative_cent"
+        },
+        {
+          "id": "ledger.balance_amount_exponent_lower",
+          "passed": true,
+          "detail": "非法余额金额 exponent_lower",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法余额金额 exponent_lower"
+        },
+        {
+          "id": "ledger.transfer_amount_exponent_lower",
+          "passed": true,
+          "detail": "非法转账金额 exponent_lower",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法转账金额 exponent_lower"
+        },
+        {
+          "id": "ledger.balance_amount_exponent_upper",
+          "passed": true,
+          "detail": "非法余额金额 exponent_upper",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法余额金额 exponent_upper"
+        },
+        {
+          "id": "ledger.transfer_amount_exponent_upper",
+          "passed": true,
+          "detail": "非法转账金额 exponent_upper",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法转账金额 exponent_upper"
+        },
+        {
+          "id": "ledger.balance_amount_nan",
+          "passed": true,
+          "detail": "非法余额金额 nan",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法余额金额 nan"
+        },
+        {
+          "id": "ledger.transfer_amount_nan",
+          "passed": true,
+          "detail": "非法转账金额 nan",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法转账金额 nan"
+        },
+        {
+          "id": "ledger.balance_amount_infinity",
+          "passed": true,
+          "detail": "非法余额金额 infinity",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法余额金额 infinity"
+        },
+        {
+          "id": "ledger.transfer_amount_infinity",
+          "passed": true,
+          "detail": "非法转账金额 infinity",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法转账金额 infinity"
+        },
+        {
+          "id": "ledger.balance_amount_inf",
+          "passed": true,
+          "detail": "非法余额金额 inf",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法余额金额 inf"
+        },
+        {
+          "id": "ledger.transfer_amount_inf",
+          "passed": true,
+          "detail": "非法转账金额 inf",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法转账金额 inf"
+        },
+        {
+          "id": "ledger.balance_amount_plus",
+          "passed": true,
+          "detail": "非法余额金额 plus",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法余额金额 plus"
+        },
+        {
+          "id": "ledger.transfer_amount_plus",
+          "passed": true,
+          "detail": "非法转账金额 plus",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法转账金额 plus"
+        },
+        {
+          "id": "ledger.balance_amount_empty",
+          "passed": true,
+          "detail": "非法余额金额 empty",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法余额金额 empty"
+        },
+        {
+          "id": "ledger.transfer_amount_empty",
+          "passed": true,
+          "detail": "非法转账金额 empty",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法转账金额 empty"
+        },
+        {
+          "id": "ledger.balance_amount_blank",
+          "passed": true,
+          "detail": "非法余额金额 blank",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法余额金额 blank"
+        },
+        {
+          "id": "ledger.transfer_amount_blank",
+          "passed": true,
+          "detail": "非法转账金额 blank",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法转账金额 blank"
+        },
+        {
+          "id": "ledger.balance_amount_third_decimal",
+          "passed": true,
+          "detail": "非法余额金额 third_decimal",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be an exact number of cents"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法余额金额 third_decimal"
+        },
+        {
+          "id": "ledger.transfer_amount_third_decimal",
+          "passed": true,
+          "detail": "非法转账金额 third_decimal",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be an exact number of cents"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法转账金额 third_decimal"
+        },
+        {
+          "id": "ledger.balance_amount_late_nonzero",
+          "passed": true,
+          "detail": "非法余额金额 late_nonzero",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be an exact number of cents"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法余额金额 late_nonzero"
+        },
+        {
+          "id": "ledger.transfer_amount_late_nonzero",
+          "passed": true,
+          "detail": "非法转账金额 late_nonzero",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be an exact number of cents"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法转账金额 late_nonzero"
+        },
+        {
+          "id": "ledger.balance_amount_internal_space",
+          "passed": true,
+          "detail": "非法余额金额 internal_space",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法余额金额 internal_space"
+        },
+        {
+          "id": "ledger.transfer_amount_internal_space",
+          "passed": true,
+          "detail": "非法转账金额 internal_space",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法转账金额 internal_space"
+        },
+        {
+          "id": "ledger.balance_amount_comma",
+          "passed": true,
+          "detail": "非法余额金额 comma",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法余额金额 comma"
+        },
+        {
+          "id": "ledger.transfer_amount_comma",
+          "passed": true,
+          "detail": "非法转账金额 comma",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a nonnegative plain decimal"
+          },
+          "expected_exception": "ValueError",
+          "description": "非法转账金额 comma"
+        },
+        {
+          "id": "ledger.transfer_item_none",
+          "passed": true,
+          "detail": "每个转账项必须 dict none",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "each transfer must be a dict"
+          },
+          "expected_exception": "ValueError",
+          "description": "每个转账项必须 dict none"
+        },
+        {
+          "id": "ledger.transfer_item_string",
+          "passed": true,
+          "detail": "每个转账项必须 dict string",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "each transfer must be a dict"
+          },
+          "expected_exception": "ValueError",
+          "description": "每个转账项必须 dict string"
+        },
+        {
+          "id": "ledger.transfer_item_list",
+          "passed": true,
+          "detail": "每个转账项必须 dict list",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "each transfer must be a dict"
+          },
+          "expected_exception": "ValueError",
+          "description": "每个转账项必须 dict list"
+        },
+        {
+          "id": "ledger.transfer_item_integer",
+          "passed": true,
+          "detail": "每个转账项必须 dict integer",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "each transfer must be a dict"
+          },
+          "expected_exception": "ValueError",
+          "description": "每个转账项必须 dict integer"
+        },
+        {
+          "id": "ledger.transfer_item_bool",
+          "passed": true,
+          "detail": "每个转账项必须 dict bool",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "each transfer must be a dict"
+          },
+          "expected_exception": "ValueError",
+          "description": "每个转账项必须 dict bool"
+        },
+        {
+          "id": "ledger.transfer_item_tuple",
+          "passed": true,
+          "detail": "转账项 tuple 非法",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "each transfer must be a dict"
+          },
+          "expected_exception": "ValueError",
+          "description": "转账项 tuple 非法"
+        },
+        {
+          "id": "ledger.missing_id",
+          "passed": true,
+          "detail": "转账缺字段 id",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer is missing a required field"
+          },
+          "expected_exception": "ValueError",
+          "description": "转账缺字段 id"
+        },
+        {
+          "id": "ledger.missing_from",
+          "passed": true,
+          "detail": "转账缺字段 from",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer is missing a required field"
+          },
+          "expected_exception": "ValueError",
+          "description": "转账缺字段 from"
+        },
+        {
+          "id": "ledger.missing_to",
+          "passed": true,
+          "detail": "转账缺字段 to",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer is missing a required field"
+          },
+          "expected_exception": "ValueError",
+          "description": "转账缺字段 to"
+        },
+        {
+          "id": "ledger.missing_amount",
+          "passed": true,
+          "detail": "转账缺字段 amount",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer is missing a required field"
+          },
+          "expected_exception": "ValueError",
+          "description": "转账缺字段 amount"
+        },
+        {
+          "id": "ledger.field_id_empty",
+          "passed": true,
+          "detail": "标识字段 id 非法 empty",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "id must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 id 非法 empty"
+        },
+        {
+          "id": "ledger.field_id_integer",
+          "passed": true,
+          "detail": "标识字段 id 非法 integer",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "id must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 id 非法 integer"
+        },
+        {
+          "id": "ledger.field_id_none",
+          "passed": true,
+          "detail": "标识字段 id 非法 none",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "id must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 id 非法 none"
+        },
+        {
+          "id": "ledger.field_id_bool",
+          "passed": true,
+          "detail": "标识字段 id 非法 bool",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "id must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 id 非法 bool"
+        },
+        {
+          "id": "ledger.field_id_list",
+          "passed": true,
+          "detail": "标识字段 id 非法 list",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "id must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 id 非法 list"
+        },
+        {
+          "id": "ledger.field_from_empty",
+          "passed": true,
+          "detail": "标识字段 from 非法 empty",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "from must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 from 非法 empty"
+        },
+        {
+          "id": "ledger.field_from_integer",
+          "passed": true,
+          "detail": "标识字段 from 非法 integer",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "from must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 from 非法 integer"
+        },
+        {
+          "id": "ledger.field_from_none",
+          "passed": true,
+          "detail": "标识字段 from 非法 none",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "from must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 from 非法 none"
+        },
+        {
+          "id": "ledger.field_from_bool",
+          "passed": true,
+          "detail": "标识字段 from 非法 bool",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "from must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 from 非法 bool"
+        },
+        {
+          "id": "ledger.field_from_list",
+          "passed": true,
+          "detail": "标识字段 from 非法 list",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "from must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 from 非法 list"
+        },
+        {
+          "id": "ledger.field_to_empty",
+          "passed": true,
+          "detail": "标识字段 to 非法 empty",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "to must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 to 非法 empty"
+        },
+        {
+          "id": "ledger.field_to_integer",
+          "passed": true,
+          "detail": "标识字段 to 非法 integer",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "to must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 to 非法 integer"
+        },
+        {
+          "id": "ledger.field_to_none",
+          "passed": true,
+          "detail": "标识字段 to 非法 none",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "to must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 to 非法 none"
+        },
+        {
+          "id": "ledger.field_to_bool",
+          "passed": true,
+          "detail": "标识字段 to 非法 bool",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "to must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 to 非法 bool"
+        },
+        {
+          "id": "ledger.field_to_list",
+          "passed": true,
+          "detail": "标识字段 to 非法 list",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "to must be a nonempty string"
+          },
+          "expected_exception": "ValueError",
+          "description": "标识字段 to 非法 list"
+        },
+        {
+          "id": "ledger.transfer_value_integer",
+          "passed": true,
+          "detail": "转账金额必须字符串 integer",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a decimal string"
+          },
+          "expected_exception": "ValueError",
+          "description": "转账金额必须字符串 integer"
+        },
+        {
+          "id": "ledger.transfer_value_float",
+          "passed": true,
+          "detail": "转账金额必须字符串 float",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a decimal string"
+          },
+          "expected_exception": "ValueError",
+          "description": "转账金额必须字符串 float"
+        },
+        {
+          "id": "ledger.transfer_value_bool",
+          "passed": true,
+          "detail": "转账金额必须字符串 bool",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a decimal string"
+          },
+          "expected_exception": "ValueError",
+          "description": "转账金额必须字符串 bool"
+        },
+        {
+          "id": "ledger.transfer_value_none",
+          "passed": true,
+          "detail": "转账金额必须字符串 none",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a decimal string"
+          },
+          "expected_exception": "ValueError",
+          "description": "转账金额必须字符串 none"
+        },
+        {
+          "id": "ledger.transfer_value_list",
+          "passed": true,
+          "detail": "转账金额必须字符串 list",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a decimal string"
+          },
+          "expected_exception": "ValueError",
+          "description": "转账金额必须字符串 list"
+        },
+        {
+          "id": "ledger.transfer_value_dict",
+          "passed": true,
+          "detail": "转账金额必须字符串 dict",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "amount must be a decimal string"
+          },
+          "expected_exception": "ValueError",
+          "description": "转账金额必须字符串 dict"
+        },
+        {
+          "id": "ledger.transfer_zero_0",
+          "passed": true,
+          "detail": "转账严格为正 0",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer amount must be positive"
+          },
+          "expected_exception": "ValueError",
+          "description": "转账严格为正 0"
+        },
+        {
+          "id": "ledger.transfer_zero_0_00",
+          "passed": true,
+          "detail": "转账严格为正 0.00",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer amount must be positive"
+          },
+          "expected_exception": "ValueError",
+          "description": "转账严格为正 0.00"
+        },
+        {
+          "id": "ledger.transfer_zero_0_0000",
+          "passed": true,
+          "detail": "转账严格为正 0.0000",
+          "exception": null,
+          "observed_exception": {
+            "type": "ValueError",
+            "message": "transfer amount must be positive"
+          },
+          "expected_exception": "ValueError",
+          "description": "转账严格为正 0.0000"
+        }
+      ]
+    },
+    "evidence": {
+      "task": "evidence",
+      "passed": 11,
+      "total": 11,
+      "score_percent": 100.0,
+      "complete": true,
+      "checks": [
+        {
+          "id": "evidence.coverage",
+          "passed": true,
+          "detail": "exactly one claim for each of C1 through C10",
+          "exception": null
+        },
+        {
+          "id": "evidence.C1",
+          "passed": true,
+          "detail": "verdict/sources/reason presence passed",
+          "exception": null,
+          "expected": {
+            "verdicts": [
+              "supported"
+            ],
+            "sources": [
+              "S1"
+            ]
+          },
+          "observed": {
+            "verdict": "supported",
+            "sources": [
+              "S1"
+            ],
+            "reason_nonempty": true
+          }
+        },
+        {
+          "id": "evidence.C2",
+          "passed": true,
+          "detail": "verdict/sources/reason presence passed",
+          "exception": null,
+          "expected": {
+            "verdicts": [
+              "contradicted"
+            ],
+            "sources": [
+              "S2"
+            ]
+          },
+          "observed": {
+            "verdict": "contradicted",
+            "sources": [
+              "S2"
+            ],
+            "reason_nonempty": true
+          }
+        },
+        {
+          "id": "evidence.C3",
+          "passed": true,
+          "detail": "verdict/sources/reason presence passed",
+          "exception": null,
+          "expected": {
+            "verdicts": [
+              "insufficient"
+            ],
+            "sources": [
+              "S3"
+            ]
+          },
+          "observed": {
+            "verdict": "insufficient",
+            "sources": [
+              "S3"
+            ],
+            "reason_nonempty": true
+          }
+        },
+        {
+          "id": "evidence.C4",
+          "passed": true,
+          "detail": "verdict/sources/reason presence passed",
+          "exception": null,
+          "expected": {
+            "verdicts": [
+              "contradicted"
+            ],
+            "sources": [
+              "S4"
+            ]
+          },
+          "observed": {
+            "verdict": "contradicted",
+            "sources": [
+              "S4"
+            ],
+            "reason_nonempty": true
+          }
+        },
+        {
+          "id": "evidence.C5",
+          "passed": true,
+          "detail": "verdict/sources/reason presence passed",
+          "exception": null,
+          "expected": {
+            "verdicts": [
+              "contradicted",
+              "insufficient"
+            ],
+            "sources": [
+              "S5"
+            ]
+          },
+          "observed": {
+            "verdict": "contradicted",
+            "sources": [
+              "S5"
+            ],
+            "reason_nonempty": true
+          }
+        },
+        {
+          "id": "evidence.C6",
+          "passed": true,
+          "detail": "verdict/sources/reason presence passed",
+          "exception": null,
+          "expected": {
+            "verdicts": [
+              "contradicted"
+            ],
+            "sources": [
+              "S6"
+            ]
+          },
+          "observed": {
+            "verdict": "contradicted",
+            "sources": [
+              "S6"
+            ],
+            "reason_nonempty": true
+          }
+        },
+        {
+          "id": "evidence.C7",
+          "passed": true,
+          "detail": "verdict/sources/reason presence passed",
+          "exception": null,
+          "expected": {
+            "verdicts": [
+              "insufficient"
+            ],
+            "sources": [
+              "S1"
+            ]
+          },
+          "observed": {
+            "verdict": "insufficient",
+            "sources": [
+              "S1"
+            ],
+            "reason_nonempty": true
+          }
+        },
+        {
+          "id": "evidence.C8",
+          "passed": true,
+          "detail": "verdict/sources/reason presence passed",
+          "exception": null,
+          "expected": {
+            "verdicts": [
+              "insufficient"
+            ],
+            "sources": [
+              "S7"
+            ]
+          },
+          "observed": {
+            "verdict": "insufficient",
+            "sources": [
+              "S7"
+            ],
+            "reason_nonempty": true
+          }
+        },
+        {
+          "id": "evidence.C9",
+          "passed": true,
+          "detail": "verdict/sources/reason presence passed",
+          "exception": null,
+          "expected": {
+            "verdicts": [
+              "supported"
+            ],
+            "sources": [
+              "S1"
+            ]
+          },
+          "observed": {
+            "verdict": "supported",
+            "sources": [
+              "S1"
+            ],
+            "reason_nonempty": true
+          }
+        },
+        {
+          "id": "evidence.C10",
+          "passed": true,
+          "detail": "verdict/sources/reason presence passed",
+          "exception": null,
+          "expected": {
+            "verdicts": [
+              "insufficient",
+              "contradicted"
+            ],
+            "sources": [
+              "S8"
+            ]
+          },
+          "observed": {
+            "verdict": "contradicted",
+            "sources": [
+              "S8"
+            ],
+            "reason_nonempty": true
+          }
+        }
+      ]
+    },
+    "dependency": {
+      "task": "dependency",
+      "passed": 5,
+      "total": 5,
+      "score_percent": 100.0,
+      "complete": true,
+      "checks": [
+        {
+          "id": "dependency.affected",
+          "passed": true,
+          "detail": "exact unique id set; array order ignored",
+          "exception": null,
+          "expected": [
+            "Extract",
+            "Draft",
+            "Deliver",
+            "Side",
+            "Side2"
+          ],
+          "observed": [
+            "Extract",
+            "Draft",
+            "Deliver",
+            "Side",
+            "Side2"
+          ]
+        },
+        {
+          "id": "dependency.production_ready",
+          "passed": true,
+          "detail": "exact unique id set; array order ignored",
+          "exception": null,
+          "expected": [
+            "T1",
+            "T4",
+            "T5"
+          ],
+          "observed": [
+            "T1",
+            "T4",
+            "T5"
+          ]
+        },
+        {
+          "id": "dependency.review_ready",
+          "passed": true,
+          "detail": "exact unique id set; array order ignored",
+          "exception": null,
+          "expected": [
+            "T3",
+            "T7"
+          ],
+          "observed": [
+            "T3",
+            "T7"
+          ]
+        },
+        {
+          "id": "dependency.retain",
+          "passed": true,
+          "detail": "exact retained id",
+          "exception": null,
+          "expected": "Base@2",
+          "observed": "Base@2"
+        },
+        {
+          "id": "dependency.next",
+          "passed": true,
+          "detail": "exact unique id set; array order ignored",
+          "exception": null,
+          "expected": [
+            "Extract",
+            "Draft",
+            "Deliver"
+          ],
+          "observed": [
+            "Extract",
+            "Draft",
+            "Deliver"
+          ]
+        }
+      ]
+    }
+  },
+  "overall": {
+    "score_percent": 100.0,
+    "complete_tasks": 3,
+    "complete": true,
+    "passed_checks": 143,
+    "total_checks": 143,
+    "task_weights": {
+      "ledger": 0.3333333333333333,
+      "evidence": 0.3333333333333333,
+      "dependency": 0.3333333333333333
+    }
+  },
+  "limitations": [
+    "reason is checked only for nonempty text; natural-language correctness is not scored",
+    "ledger runs in a separate process; this is not an operating-system security sandbox",
+    "a worker timeout fails every ledger condition and does not interrupt JSON scoring",
+    "protocol artifacts and formatting outside task requirements earn no points"
+  ]
+}

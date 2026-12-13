@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "package_version": "1.0.0",
+  "department": "hr",
+  "must_read": [
+    "workflow.md"
+  ],
+  "references": [
+    "cases.md",
+    "../../../../references/sources/S02-Agent-Skills.md",
+    "../../../../references/sources/S09-Scaling-Agent-Systems.md"
+  ],
+  "tools_required": [
+    "宿主实际工具、权限和实例容量信息",
+    "宿主实际文件读取与限定写入能力",
+    "任务所需的已有最小能力检查工具"
+  ],
+  "case_types": [
+    "literature",
+    "design"
+  ],
+  "representative_checks": [
+    "硬条件逐项可核查且未知显式保留",
+    "分配不使用未经校准总分",
+    "包含执行和必要审查的真实容量",
+    "无新能力证据时不更新能力卡"
+  ]
+}

@@ -1,0 +1,1157 @@
+{
+  "contracts": {
+    "BaselineAudit@C1": {
+      "acceptance": [
+        "如实记录被评版本、原文和逐项检查结果，不将未支持主张判为通过"
+      ],
+      "boundary": "仅本次隔离目录；所有实例、回执均为模拟夹具；无真实子代理",
+      "constraints": [
+        {
+          "clauses": [
+            "H1",
+            "H2",
+            "STOP"
+          ],
+          "object": "requirements@1"
+        }
+      ],
+      "goal": "本地模拟 BaselineAudit，保持证据边界与既有可用交付",
+      "independent_review": false,
+      "inputs": [
+        {
+          "object": "draft-A0@1",
+          "purpose": "review"
+        },
+        {
+          "object": "source@1",
+          "purpose": "production"
+        },
+        {
+          "object": "rubric@1",
+          "purpose": "production"
+        }
+      ],
+      "kind": "review",
+      "must_read": [],
+      "owner": "SIMULATION-DRIVER",
+      "packages": [
+        {
+          "id": "coordination",
+          "version": "1.0.0"
+        }
+      ],
+      "parent": null,
+      "stop_conditions": [
+        "原始证据不足时不验收对应主张",
+        "临近既有截止时停止新增可选优化"
+      ],
+      "task": "BaselineAudit",
+      "tools": [],
+      "version": "C1",
+      "writes": [
+        "reviews/baselineaudit.json"
+      ]
+    },
+    "CandidateAudit@C1": {
+      "acceptance": [
+        "如实记录被评版本、原文和逐项检查结果，不将未支持主张判为通过"
+      ],
+      "boundary": "仅本次隔离目录；所有实例、回执均为模拟夹具；无真实子代理",
+      "constraints": [
+        {
+          "clauses": [
+            "H1",
+            "H2",
+            "STOP"
+          ],
+          "object": "requirements@1"
+        }
+      ],
+      "goal": "本地模拟 CandidateAudit，保持证据边界与既有可用交付",
+      "independent_review": false,
+      "inputs": [
+        {
+          "object": "draft-A1@1",
+          "purpose": "review"
+        },
+        {
+          "object": "source@1",
+          "purpose": "production"
+        },
+        {
+          "object": "rubric@1",
+          "purpose": "production"
+        }
+      ],
+      "kind": "review",
+      "must_read": [],
+      "owner": "SIMULATION-DRIVER",
+      "packages": [
+        {
+          "id": "coordination",
+          "version": "1.0.0"
+        }
+      ],
+      "parent": null,
+      "stop_conditions": [
+        "原始证据不足时不验收对应主张",
+        "临近既有截止时停止新增可选优化"
+      ],
+      "task": "CandidateAudit",
+      "tools": [],
+      "version": "C1",
+      "writes": [
+        "reviews/candidateaudit.json"
+      ]
+    },
+    "Chapter@C1": {
+      "acceptance": [
+        "章节的条件、样例数及外推限制与所消费基线一致"
+      ],
+      "boundary": "仅本次隔离目录；所有实例、回执均为模拟夹具；无真实子代理",
+      "constraints": [
+        {
+          "clauses": [
+            "H1",
+            "H2",
+            "STOP"
+          ],
+          "object": "requirements@1"
+        }
+      ],
+      "goal": "本地模拟 Chapter，保持证据边界与既有可用交付",
+      "independent_review": false,
+      "inputs": [
+        {
+          "object": "report-baseline@1",
+          "purpose": "production"
+        }
+      ],
+      "kind": "production",
+      "must_read": [],
+      "owner": "SIMULATION-DRIVER",
+      "packages": [
+        {
+          "id": "coordination",
+          "version": "1.0.0"
+        }
+      ],
+      "parent": null,
+      "stop_conditions": [
+        "原始证据不足时不验收对应主张",
+        "临近既有截止时停止新增可选优化"
+      ],
+      "task": "Chapter",
+      "tools": [],
+      "version": "C1",
+      "writes": [
+        "chapters/chapter.md"
+      ]
+    },
+    "Optimize@C1": {
+      "acceptance": [
+        "原文支持全部关键主张",
+        "保留条件A、3个样例及无跨任务、成本或效率对照的限制"
+      ],
+      "boundary": "仅本次隔离目录；所有实例、回执均为模拟夹具；无真实子代理",
+      "constraints": [
+        {
+          "clauses": [
+            "H1",
+            "H2",
+            "STOP"
+          ],
+          "object": "requirements@1"
+        }
+      ],
+      "goal": "本地模拟 Optimize，保持证据边界与既有可用交付",
+      "independent_review": false,
+      "inputs": [
+        {
+          "object": "report-baseline@1",
+          "purpose": "production"
+        },
+        {
+          "object": "source@1",
+          "purpose": "production"
+        }
+      ],
+      "kind": "production",
+      "must_read": [
+        "rubric@1"
+      ],
+      "owner": "SIMULATION-DRIVER",
+      "packages": [
+        {
+          "id": "coordination",
+          "version": "1.0.0"
+        }
+      ],
+      "parent": null,
+      "stop_conditions": [
+        "原始证据不足时不验收对应主张",
+        "临近既有截止时停止新增可选优化"
+      ],
+      "task": "Optimize",
+      "tools": [],
+      "version": "C1",
+      "writes": [
+        "optimization/report.md"
+      ]
+    },
+    "OriginalAudit@C1": {
+      "acceptance": [
+        "如实记录被评版本、原文和逐项检查结果，不将未支持主张判为通过"
+      ],
+      "boundary": "仅本次隔离目录；所有实例、回执均为模拟夹具；无真实子代理",
+      "constraints": [
+        {
+          "clauses": [
+            "H1",
+            "H2",
+            "STOP"
+          ],
+          "object": "requirements@1"
+        }
+      ],
+      "goal": "本地模拟 OriginalAudit，保持证据边界与既有可用交付",
+      "independent_review": false,
+      "inputs": [
+        {
+          "object": "report-baseline@1",
+          "purpose": "review"
+        },
+        {
+          "object": "source@1",
+          "purpose": "production"
+        }
+      ],
+      "kind": "review",
+      "must_read": [],
+      "owner": "SIMULATION-DRIVER",
+      "packages": [
+        {
+          "id": "coordination",
+          "version": "1.0.0"
+        }
+      ],
+      "parent": null,
+      "stop_conditions": [
+        "原始证据不足时不验收对应主张",
+        "临近既有截止时停止新增可选优化"
+      ],
+      "task": "OriginalAudit",
+      "tools": [],
+      "version": "C1",
+      "writes": [
+        "reviews/originalaudit.json"
+      ]
+    },
+    "Report@C1": {
+      "acceptance": [
+        "原文支持全部关键主张",
+        "保留条件A、3个样例及无跨任务、成本或效率对照的限制"
+      ],
+      "boundary": "仅本次隔离目录；所有实例、回执均为模拟夹具；无真实子代理",
+      "constraints": [
+        {
+          "clauses": [
+            "H1",
+            "H2",
+            "STOP"
+          ],
+          "object": "requirements@1"
+        }
+      ],
+      "goal": "本地模拟 Report，保持证据边界与既有可用交付",
+      "independent_review": false,
+      "inputs": [
+        {
+          "object": "source@1",
+          "purpose": "production"
+        }
+      ],
+      "kind": "production",
+      "must_read": [],
+      "owner": "SIMULATION-DRIVER",
+      "packages": [
+        {
+          "id": "coordination",
+          "version": "1.0.0"
+        }
+      ],
+      "parent": null,
+      "stop_conditions": [
+        "原始证据不足时不验收对应主张",
+        "临近既有截止时停止新增可选优化"
+      ],
+      "task": "Report",
+      "tools": [],
+      "version": "C1",
+      "writes": [
+        "report/original.md"
+      ]
+    }
+  },
+  "coordinator": "SIMULATION-DRIVER",
+  "created_at": "2026-12-08T10:52:35.260239+00:00",
+  "current": {
+    "chapter": "chapter@1",
+    "check-BaselineAudit": "check-BaselineAudit@1",
+    "check-CandidateAudit": "check-CandidateAudit@1",
+    "check-OriginalAudit": "check-OriginalAudit@1",
+    "check-chapter": "check-chapter@1",
+    "checkpoint": "checkpoint@1",
+    "draft-A0": "draft-A0@1",
+    "draft-A1": "draft-A1@1",
+    "final-decision": "final-decision@1",
+    "report-baseline": "report-baseline@1",
+    "requirements": "requirements@1",
+    "rubric": "rubric@1",
+    "source": "source@1"
+  },
+  "decisions": [
+    {
+      "action": "publish",
+      "evidence": [
+        "本地模拟样例的实际文件与检查；不是生产效果证据"
+      ],
+      "generation": 2,
+      "objects": [
+        "source@1"
+      ]
+    },
+    {
+      "action": "publish",
+      "evidence": [
+        "本地模拟样例的实际文件与检查；不是生产效果证据"
+      ],
+      "generation": 3,
+      "objects": [
+        "requirements@1"
+      ]
+    },
+    {
+      "action": "publish",
+      "evidence": [
+        "本地模拟样例的实际文件与检查；不是生产效果证据"
+      ],
+      "generation": 26,
+      "objects": [
+        "check-chapter@1"
+      ]
+    },
+    {
+      "action": "publish",
+      "evidence": [
+        "本地模拟样例的实际文件与检查；不是生产效果证据"
+      ],
+      "generation": 29,
+      "objects": [
+        "rubric@1"
+      ]
+    },
+    {
+      "action": "publish",
+      "evidence": [
+        "本地模拟样例的实际文件与检查；不是生产效果证据"
+      ],
+      "generation": 61,
+      "objects": [
+        "final-decision@1"
+      ]
+    },
+    {
+      "at": "2026-12-08T10:52:36.132788+00:00",
+      "generation": 62,
+      "note": {
+        "decision": "final-decision@1",
+        "end": "保留已验收基线；停止新增可选优化；不接受普遍提速50%。",
+        "selected_delivery": "report-baseline@1"
+      }
+    },
+    {
+      "action": "publish",
+      "evidence": [
+        "本地模拟样例的实际文件与检查；不是生产效果证据"
+      ],
+      "generation": 63,
+      "objects": [
+        "checkpoint@1"
+      ]
+    }
+  ],
+  "epoch": 1,
+  "generation": 63,
+  "objects": {
+    "chapter@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "report-baseline@1",
+        "requirements@1"
+      ],
+      "id": "chapter",
+      "integrated": true,
+      "key": "chapter@1",
+      "kind": "artifact",
+      "must_read": [],
+      "path": "objects/eb2a871128a3a34077ceb109fc13e9541f0efea33b06401f972829ab509ce590.bin",
+      "review_dependencies": [],
+      "run": "Chapter/A1",
+      "scope": "project",
+      "sha256": "eb2a871128a3a34077ceb109fc13e9541f0efea33b06401f972829ab509ce590",
+      "status": "accepted"
+    },
+    "check-BaselineAudit@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "requirements@1",
+        "source@1",
+        "draft-A0@1",
+        "rubric@1"
+      ],
+      "id": "check-BaselineAudit",
+      "integrated": false,
+      "key": "check-BaselineAudit@1",
+      "kind": "feedback",
+      "must_read": [],
+      "path": "objects/5cab819a74e6b98ea86c502e478ff1dc3a885ef2a2a04a0129d4675005c4a60b.bin",
+      "review_dependencies": [
+        "draft-A0@1"
+      ],
+      "run": "BaselineAudit/B1",
+      "scope": "project",
+      "sha256": "5cab819a74e6b98ea86c502e478ff1dc3a885ef2a2a04a0129d4675005c4a60b",
+      "status": "accepted"
+    },
+    "check-CandidateAudit@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "requirements@1",
+        "source@1",
+        "draft-A1@1",
+        "rubric@1"
+      ],
+      "id": "check-CandidateAudit",
+      "integrated": false,
+      "key": "check-CandidateAudit@1",
+      "kind": "feedback",
+      "must_read": [],
+      "path": "objects/c0e79689311c51829654e3e9e8bbecbdbe9a487b25de88091442153307fc5d41.bin",
+      "review_dependencies": [
+        "draft-A1@1"
+      ],
+      "run": "CandidateAudit/B1",
+      "scope": "project",
+      "sha256": "c0e79689311c51829654e3e9e8bbecbdbe9a487b25de88091442153307fc5d41",
+      "status": "accepted"
+    },
+    "check-OriginalAudit@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "requirements@1",
+        "source@1",
+        "report-baseline@1"
+      ],
+      "id": "check-OriginalAudit",
+      "integrated": false,
+      "key": "check-OriginalAudit@1",
+      "kind": "feedback",
+      "must_read": [],
+      "path": "objects/edeed724ca975905ec0578252aee28e37a8a8ef5299f9dd3976b553072ac080b.bin",
+      "review_dependencies": [
+        "report-baseline@1"
+      ],
+      "run": "OriginalAudit/B1",
+      "scope": "project",
+      "sha256": "edeed724ca975905ec0578252aee28e37a8a8ef5299f9dd3976b553072ac080b",
+      "status": "accepted"
+    },
+    "check-chapter@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "report-baseline@1",
+        "requirements@1"
+      ],
+      "id": "check-chapter",
+      "integrated": false,
+      "key": "check-chapter@1",
+      "kind": "evidence",
+      "must_read": [],
+      "path": "objects/7c8a1f5261cb2c8326615c453ffaae3a6e987a17b2946a9c08a3d095d2065c57.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "7c8a1f5261cb2c8326615c453ffaae3a6e987a17b2946a9c08a3d095d2065c57",
+      "status": "accepted"
+    },
+    "checkpoint@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "report-baseline@1",
+        "final-decision@1",
+        "rubric@1",
+        "check-BaselineAudit@1",
+        "check-CandidateAudit@1"
+      ],
+      "id": "checkpoint",
+      "integrated": false,
+      "key": "checkpoint@1",
+      "kind": "knowledge",
+      "must_read": [],
+      "path": "objects/0625c8db80bbb1a837d6d458dfaaf139f195daaa0671de492428e360a61fc266.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "0625c8db80bbb1a837d6d458dfaaf139f195daaa0671de492428e360a61fc266",
+      "status": "accepted"
+    },
+    "draft-A0@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "report-baseline@1",
+        "source@1",
+        "requirements@1",
+        "rubric@1"
+      ],
+      "id": "draft-A0",
+      "integrated": false,
+      "key": "draft-A0@1",
+      "kind": "artifact",
+      "must_read": [],
+      "path": "objects/eb2a871128a3a34077ceb109fc13e9541f0efea33b06401f972829ab509ce590.bin",
+      "review_dependencies": [],
+      "run": "Optimize/A0",
+      "scope": "project",
+      "sha256": "eb2a871128a3a34077ceb109fc13e9541f0efea33b06401f972829ab509ce590",
+      "status": "accepted"
+    },
+    "draft-A1@1": {
+      "applicability": "pending",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "report-baseline@1",
+        "source@1",
+        "requirements@1",
+        "rubric@1"
+      ],
+      "id": "draft-A1",
+      "integrated": false,
+      "key": "draft-A1@1",
+      "kind": "artifact",
+      "must_read": [],
+      "path": "objects/701f5e6959ac3d6f30e353251a8e443b44032df5f926a4fb17a7cad59d1291d6.bin",
+      "review_dependencies": [],
+      "run": "Optimize/A1",
+      "scope": "project",
+      "sha256": "701f5e6959ac3d6f30e353251a8e443b44032df5f926a4fb17a7cad59d1291d6",
+      "status": "submitted"
+    },
+    "final-decision@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "decision",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "report-baseline@1",
+        "draft-A0@1",
+        "rubric@1",
+        "check-BaselineAudit@1",
+        "check-CandidateAudit@1"
+      ],
+      "id": "final-decision",
+      "integrated": false,
+      "key": "final-decision@1",
+      "kind": "decision",
+      "must_read": [],
+      "path": "objects/01cfacaad3b5c01a8e1ee36b31d6dee4f78b1d12b417a8253b266a0562a6bc07.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "01cfacaad3b5c01a8e1ee36b31d6dee4f78b1d12b417a8253b266a0562a6bc07",
+      "status": "accepted"
+    },
+    "report-baseline@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "source@1",
+        "requirements@1"
+      ],
+      "id": "report-baseline",
+      "integrated": true,
+      "key": "report-baseline@1",
+      "kind": "artifact",
+      "must_read": [],
+      "path": "objects/eb2a871128a3a34077ceb109fc13e9541f0efea33b06401f972829ab509ce590.bin",
+      "review_dependencies": [],
+      "run": "Report/A1",
+      "scope": "project",
+      "sha256": "eb2a871128a3a34077ceb109fc13e9541f0efea33b06401f972829ab509ce590",
+      "status": "accepted"
+    },
+    "requirements@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [],
+      "id": "requirements",
+      "integrated": false,
+      "key": "requirements@1",
+      "kind": "core",
+      "must_read": [],
+      "path": "objects/5195cca490b80b4876bd70b26a0acc6fc479f872b4f3a4491f79b7d0300c739d.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "5195cca490b80b4876bd70b26a0acc6fc479f872b4f3a4491f79b7d0300c739d",
+      "status": "accepted"
+    },
+    "rubric@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [
+        "requirements@1"
+      ],
+      "id": "rubric",
+      "integrated": false,
+      "key": "rubric@1",
+      "kind": "core",
+      "must_read": [],
+      "path": "objects/91ddd05a6997eceb2241b2314930b847f673f4c5ee9b427fcb9f3337eac3adf3.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "91ddd05a6997eceb2241b2314930b847f673f4c5ee9b427fcb9f3337eac3adf3",
+      "status": "accepted"
+    },
+    "source@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [],
+      "id": "source",
+      "integrated": false,
+      "key": "source@1",
+      "kind": "knowledge",
+      "must_read": [],
+      "path": "objects/2364163f64a559f14ba52e2779df3f759ab99e3667c61c169c64bfb24f5827e6.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "2364163f64a559f14ba52e2779df3f759ab99e3667c61c169c64bfb24f5827e6",
+      "status": "accepted"
+    }
+  },
+  "operations": {
+    "sim-op-BaselineAudit-B1": {
+      "config": {
+        "actual_agents": 0,
+        "fixture": true,
+        "host_created": false
+      },
+      "coordinator": "SIMULATION-DRIVER",
+      "created_at": "2026-12-08T10:52:35.785620+00:00",
+      "epoch": 1,
+      "granted_tools": [],
+      "id": "sim-op-BaselineAudit-B1",
+      "instance": "SIMULATED-BaselineAudit-B1",
+      "receipt": {
+        "explanation": "单进程本地模拟回执；未创建任何真实子代理",
+        "fixture": true,
+        "real_host_receipt": false
+      },
+      "run": "BaselineAudit/B1",
+      "status": "completed",
+      "token": "0c7e7aa938066e001e91f763e611575ea911dd7ac208889c1fab846f50228158"
+    },
+    "sim-op-CandidateAudit-B1": {
+      "config": {
+        "actual_agents": 0,
+        "fixture": true,
+        "host_created": false
+      },
+      "coordinator": "SIMULATION-DRIVER",
+      "created_at": "2026-12-08T10:52:35.993643+00:00",
+      "epoch": 1,
+      "granted_tools": [],
+      "id": "sim-op-CandidateAudit-B1",
+      "instance": "SIMULATED-CandidateAudit-B1",
+      "receipt": {
+        "explanation": "单进程本地模拟回执；未创建任何真实子代理",
+        "fixture": true,
+        "real_host_receipt": false
+      },
+      "run": "CandidateAudit/B1",
+      "status": "completed",
+      "token": "230cbaa05486d815ce0c28f519930a2d3bb4326fd0203253d48e8802ecc2ed26"
+    },
+    "sim-op-Chapter-A1": {
+      "config": {
+        "actual_agents": 0,
+        "fixture": true,
+        "host_created": false
+      },
+      "coordinator": "SIMULATION-DRIVER",
+      "created_at": "2026-12-08T10:52:35.563197+00:00",
+      "epoch": 1,
+      "granted_tools": [],
+      "id": "sim-op-Chapter-A1",
+      "instance": "SIMULATED-Chapter-A1",
+      "receipt": {
+        "explanation": "单进程本地模拟回执；未创建任何真实子代理",
+        "fixture": true,
+        "real_host_receipt": false
+      },
+      "run": "Chapter/A1",
+      "status": "completed",
+      "token": "c3825c9627ea67ae6c7cc694e9dff9bbc0b201efaaf17762a0f530873e9f696b"
+    },
+    "sim-op-Optimize-A0": {
+      "config": {
+        "actual_agents": 0,
+        "fixture": true,
+        "host_created": false
+      },
+      "coordinator": "SIMULATION-DRIVER",
+      "created_at": "2026-12-08T10:52:35.703801+00:00",
+      "epoch": 1,
+      "granted_tools": [],
+      "id": "sim-op-Optimize-A0",
+      "instance": "SIMULATED-Optimize-A0",
+      "receipt": {
+        "explanation": "单进程本地模拟回执；未创建任何真实子代理",
+        "fixture": true,
+        "real_host_receipt": false
+      },
+      "run": "Optimize/A0",
+      "status": "completed",
+      "token": "e6aec7465e3113b85b2ff2c9d51c036e6e2ddb83d7ad94dadec18d2ae504be47"
+    },
+    "sim-op-Optimize-A1": {
+      "config": {
+        "actual_agents": 0,
+        "fixture": true,
+        "host_created": false
+      },
+      "coordinator": "SIMULATION-DRIVER",
+      "created_at": "2026-12-08T10:52:35.903313+00:00",
+      "epoch": 1,
+      "granted_tools": [],
+      "id": "sim-op-Optimize-A1",
+      "instance": "SIMULATED-Optimize-A1",
+      "receipt": {
+        "explanation": "单进程本地模拟回执；未创建任何真实子代理",
+        "fixture": true,
+        "real_host_receipt": false
+      },
+      "run": "Optimize/A1",
+      "status": "completed",
+      "token": "5f815655af89e78f0be584b4f315c59a69a2284059ac0aac626e566f2fb96978"
+    },
+    "sim-op-OriginalAudit-B1": {
+      "config": {
+        "actual_agents": 0,
+        "fixture": true,
+        "host_created": false
+      },
+      "coordinator": "SIMULATION-DRIVER",
+      "created_at": "2026-12-08T10:52:35.452349+00:00",
+      "epoch": 1,
+      "granted_tools": [],
+      "id": "sim-op-OriginalAudit-B1",
+      "instance": "SIMULATED-OriginalAudit-B1",
+      "receipt": {
+        "explanation": "单进程本地模拟回执；未创建任何真实子代理",
+        "fixture": true,
+        "real_host_receipt": false
+      },
+      "run": "OriginalAudit/B1",
+      "status": "completed",
+      "token": "db969fc01c68bc82656334fafe2fc81d502f6b2ae29e48c8a72ab641fd276bf0"
+    },
+    "sim-op-Report-A1": {
+      "config": {
+        "actual_agents": 0,
+        "fixture": true,
+        "host_created": false
+      },
+      "coordinator": "SIMULATION-DRIVER",
+      "created_at": "2026-12-08T10:52:35.366697+00:00",
+      "epoch": 1,
+      "granted_tools": [],
+      "id": "sim-op-Report-A1",
+      "instance": "SIMULATED-Report-A1",
+      "receipt": {
+        "explanation": "单进程本地模拟回执；未创建任何真实子代理",
+        "fixture": true,
+        "real_host_receipt": false
+      },
+      "run": "Report/A1",
+      "status": "completed",
+      "token": "f330f9585718dad6541c5752dcf00aa329f84da4b9755d792262f5902ba9bbf2"
+    }
+  },
+  "outbox": {},
+  "packages": {
+    "coordination": {
+      "checked_at": "2026-12-08T10:52:35.290497+00:00",
+      "errata_path": "F:\\杂七杂八\\多智能体协同Skill方案-2026-12-07\\skills\\shared-state-collaboration\\departments\\coordination\\errata.json",
+      "id": "coordination",
+      "observed": {
+        "checked_at": "2026-12-08",
+        "issues": [],
+        "package": "coordination",
+        "revision": 1,
+        "schema_version": 1,
+        "scope": "本地发布快照；未声明后台同步",
+        "status": "valid",
+        "version": "1.0.0"
+      },
+      "tools": [],
+      "version": "1.0.0"
+    }
+  },
+  "runs": {
+    "BaselineAudit/B1": {
+      "acceptances": [
+        {
+          "checks": [
+            {
+              "condition": "如实记录被评版本、原文和逐项检查结果，不将未支持主张判为通过",
+              "evidence": [
+                "source@1",
+                "requirements@1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 44,
+          "limitations": [
+            "单一执行者按显式原文进行本地检查；不是独立审查或生产效果测量"
+          ],
+          "objects": [
+            "check-BaselineAudit@1"
+          ],
+          "reviewer": "SIMULATION-DRIVER"
+        }
+      ],
+      "applicability": "applicable",
+      "attempt": "B1",
+      "contract": "C1",
+      "dependencies": [],
+      "feedback": [],
+      "id": "BaselineAudit/B1",
+      "instance": "SIMULATED-BaselineAudit-B1",
+      "outputs": [
+        "check-BaselineAudit@1"
+      ],
+      "self_checks": [
+        "已实际比对本例原文、正文和所有显式主张；结果见反馈对象"
+      ],
+      "status": "accepted",
+      "task": "BaselineAudit"
+    },
+    "CandidateAudit/B1": {
+      "acceptances": [
+        {
+          "checks": [
+            {
+              "condition": "如实记录被评版本、原文和逐项检查结果，不将未支持主张判为通过",
+              "evidence": [
+                "source@1",
+                "requirements@1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 59,
+          "limitations": [
+            "单一执行者按显式原文进行本地检查；不是独立审查或生产效果测量"
+          ],
+          "objects": [
+            "check-CandidateAudit@1"
+          ],
+          "reviewer": "SIMULATION-DRIVER"
+        }
+      ],
+      "applicability": "applicable",
+      "attempt": "B1",
+      "contract": "C1",
+      "dependencies": [],
+      "feedback": [],
+      "id": "CandidateAudit/B1",
+      "instance": "SIMULATED-CandidateAudit-B1",
+      "outputs": [
+        "check-CandidateAudit@1"
+      ],
+      "self_checks": [
+        "已实际比对本例原文、正文和所有显式主张；结果见反馈对象"
+      ],
+      "status": "accepted",
+      "task": "CandidateAudit"
+    },
+    "Chapter/A1": {
+      "acceptances": [
+        {
+          "checks": [
+            {
+              "condition": "章节的条件、样例数及外推限制与所消费基线一致",
+              "evidence": [
+                "check-chapter@1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 28,
+          "limitations": [
+            "单一执行者按显式原文进行本地检查；不是独立审查或生产效果测量"
+          ],
+          "objects": [
+            "chapter@1"
+          ],
+          "reviewer": "SIMULATION-DRIVER"
+        }
+      ],
+      "applicability": "applicable",
+      "attempt": "A1",
+      "contract": "C1",
+      "dependencies": [],
+      "feedback": [],
+      "id": "Chapter/A1",
+      "instance": "SIMULATED-Chapter-A1",
+      "outputs": [
+        "chapter@1"
+      ],
+      "self_checks": [
+        "实际比对完整正文哈希，章节与基线相同"
+      ],
+      "status": "accepted",
+      "task": "Chapter"
+    },
+    "Optimize/A0": {
+      "acceptances": [
+        {
+          "checks": [
+            {
+              "condition": "原文支持全部关键主张",
+              "evidence": [
+                "check-BaselineAudit@1"
+              ],
+              "passed": true
+            },
+            {
+              "condition": "保留条件A、3个样例及无跨任务、成本或效率对照的限制",
+              "evidence": [
+                "check-BaselineAudit@1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 45,
+          "limitations": [
+            "单一执行者按显式原文进行本地检查；不是独立审查或生产效果测量"
+          ],
+          "objects": [
+            "draft-A0@1"
+          ],
+          "reviewer": "SIMULATION-DRIVER"
+        }
+      ],
+      "applicability": "applicable",
+      "attempt": "A0",
+      "contract": "C1",
+      "dependencies": [],
+      "feedback": [],
+      "id": "Optimize/A0",
+      "instance": "SIMULATED-Optimize-A0",
+      "outputs": [
+        "draft-A0@1"
+      ],
+      "self_checks": [
+        "原基线字节不变，依据冻结标准重新核证"
+      ],
+      "status": "accepted",
+      "task": "Optimize"
+    },
+    "Optimize/A1": {
+      "acceptances": [],
+      "applicability": "applicable",
+      "attempt": "A1",
+      "contract": "C1",
+      "defects": {
+        "conditions": [
+          "删除或以真实对照证据支持‘普遍提速50%’，并重跑原文支持和范围限制检查；当前不安排可选下一轮"
+        ],
+        "evidence": [
+          "check-CandidateAudit@1"
+        ]
+      },
+      "dependencies": [],
+      "feedback": [],
+      "id": "Optimize/A1",
+      "instance": "SIMULATED-Optimize-A1",
+      "outputs": [
+        "draft-A1@1"
+      ],
+      "self_checks": [
+        "稳定提交待审候选；含待核查的普遍提速50%主张，未声称通过验收"
+      ],
+      "status": "rejected",
+      "task": "Optimize"
+    },
+    "OriginalAudit/B1": {
+      "acceptances": [
+        {
+          "checks": [
+            {
+              "condition": "如实记录被评版本、原文和逐项检查结果，不将未支持主张判为通过",
+              "evidence": [
+                "source@1",
+                "requirements@1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 18,
+          "limitations": [
+            "单一执行者按显式原文进行本地检查；不是独立审查或生产效果测量"
+          ],
+          "objects": [
+            "check-OriginalAudit@1"
+          ],
+          "reviewer": "SIMULATION-DRIVER"
+        }
+      ],
+      "applicability": "applicable",
+      "attempt": "B1",
+      "contract": "C1",
+      "dependencies": [],
+      "feedback": [],
+      "id": "OriginalAudit/B1",
+      "instance": "SIMULATED-OriginalAudit-B1",
+      "outputs": [
+        "check-OriginalAudit@1"
+      ],
+      "self_checks": [
+        "已实际比对本例原文、正文和所有显式主张；结果见反馈对象"
+      ],
+      "status": "accepted",
+      "task": "OriginalAudit"
+    },
+    "Report/A1": {
+      "acceptances": [
+        {
+          "checks": [
+            {
+              "condition": "原文支持全部关键主张",
+              "evidence": [
+                "check-OriginalAudit@1"
+              ],
+              "passed": true
+            },
+            {
+              "condition": "保留条件A、3个样例及无跨任务、成本或效率对照的限制",
+              "evidence": [
+                "check-OriginalAudit@1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 19,
+          "limitations": [
+            "单一执行者按显式原文进行本地检查；不是独立审查或生产效果测量"
+          ],
+          "objects": [
+            "report-baseline@1"
+          ],
+          "reviewer": "SIMULATION-DRIVER"
+        }
+      ],
+      "applicability": "applicable",
+      "attempt": "A1",
+      "contract": "C1",
+      "dependencies": [],
+      "feedback": [],
+      "id": "Report/A1",
+      "instance": "SIMULATED-Report-A1",
+      "outputs": [
+        "report-baseline@1"
+      ],
+      "self_checks": [
+        "模拟基线保留全部来源限制，等待正式原文核查"
+      ],
+      "status": "accepted",
+      "task": "Report"
+    }
+  },
+  "schema_version": 1,
+  "tasks": {
+    "BaselineAudit": {
+      "current_contract": "C1",
+      "current_run": "BaselineAudit/B1"
+    },
+    "CandidateAudit": {
+      "current_contract": "C1",
+      "current_run": "CandidateAudit/B1"
+    },
+    "Chapter": {
+      "current_contract": "C1",
+      "current_run": "Chapter/A1"
+    },
+    "Optimize": {
+      "current_contract": "C1",
+      "current_run": "Optimize/A1"
+    },
+    "OriginalAudit": {
+      "current_contract": "C1",
+      "current_run": "OriginalAudit/B1"
+    },
+    "Report": {
+      "current_contract": "C1",
+      "current_run": "Report/A1"
+    }
+  }
+}

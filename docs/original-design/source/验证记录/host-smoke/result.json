@@ -1,0 +1,18 @@
+{
+  "accepted": {
+    "generation": 10,
+    "epoch": 1,
+    "result": {
+      "accepted": [
+        "result@1"
+      ]
+    }
+  },
+  "check": {
+    "ok": true,
+    "generation": 10,
+    "issues": []
+  },
+  "text": "现有材料仅表明一次本地样例通过工具校验。由于未做跨任务对照、全部token消耗未知，无法据此判断是否提效。\n\n任务：H；合同：H@C1；轮次：H/A1；操作：host-smoke-op；实例：/root/host_smoke；epoch：1；依据：E@1。\n",
+  "host_mode": "真实原生子代理；非故障恢复或效率实验"
+}

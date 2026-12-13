@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "department": "hr",
+  "package_version": "1.0.0",
+  "cards": [
+    {
+      "id": "match-capacity-before-dispatch",
+      "version": "1.0.0",
+      "path": "core.json",
+      "sha256": "3c433b14879048141e5467f00d96994ae5b92736a8147b4334d586dc44826e99"
+    }
+  ]
+}

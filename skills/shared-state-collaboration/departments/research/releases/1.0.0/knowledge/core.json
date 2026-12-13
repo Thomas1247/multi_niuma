@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "claim-source-boundary",
+  "version": "1.0.0",
+  "department": "research",
+  "title": "让主张绑定原文、条件与反例",
+  "summary": "检索命中只产生候选；每个关键主张都要回到来源范围核查。",
+  "content": "将问题拆成可证伪主张，给每项绑定原始来源、版本、定位、支持内容和反例/局限。先按标识与接口缩小查找，再沿引用读取原文；来源卡和检索词只负责定位。保留冲突证据和适用范围，记录未解决缺口。论文或软件文档中的数值、成功结论及作者声明不能自动外推到不同模型、领域或本地实现；无法复核时标未知，不以更多搜索结果掩盖缺失。",
+  "tags": [
+    "研究证据",
+    "原文定位",
+    "外推边界"
+  ],
+  "applies_to": [
+    "技术选型、文献核查或知识卡溯源",
+    "关键决策需要证据"
+  ],
+  "not_for": [
+    "来源摘要足以支撑关键结论",
+    "跨领域直接迁移论文效果"
+  ],
+  "evidence_type": "literature",
+  "visibility": "reusable",
+  "sources": [
+    {
+      "title": "S09-Scaling-Agent-Systems",
+      "url": "https://arxiv.org/abs/2512.08296v3",
+      "locator": "First-hand study, evidence scope and limits on external validity",
+      "snapshot_path": "../../../../../references/sources/S09-Scaling-Agent-Systems.md",
+      "snapshot_sha256": "4220c4cc61552008aba077609a0240e4e1e59380781e6c43a385a06c0b2a3cc2"
+    }
+  ],
+  "downloads": [
+    {
+      "title": "原始资料入口（可选，由使用者自行获取）",
+      "url": "https://arxiv.org/pdf/2512.08296v3",
+      "purpose": "按任务需要由使用者手动查阅或下载原始资料；发布包不携带大型原文。",
+      "size": "未估算；以上游页面为准",
+      "license_status": "由使用者下载前核验上游许可；本Skill不代为下载或再分发",
+      "sha256": null
+    }
+  ]
+}

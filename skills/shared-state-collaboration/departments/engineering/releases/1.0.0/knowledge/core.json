@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "content-addressed-memory-commit",
+  "version": "1.0.0",
+  "department": "engineering",
+  "title": "先稳定证据，再事务发布关系",
+  "summary": "稳定文件以内容哈希寻址；同一SQLite事务提交元数据引用、适用性、代次与待通知项。",
+  "content": "准备对象时先把产物写到稳定位置，检查字节并计算SHA-256；任何已有相同内容地址必须先核哈希。发布事务再记录对象版本、约束/实际消费关系、影响状态、代次和通知待办。读取者在使用和恢复时重核引用内容。该方法把数据库内部元数据转为原子提交，但文件系统、远端代理和用户外部动作不加入SQLite事务；网络盘、硬件故障、恶意进程和ACL不是本机制所保证。哈希证明字节一致，不证明来源可信或内容正确。",
+  "tags": [
+    "内容寻址",
+    "SQLite事务",
+    "关系记忆"
+  ],
+  "applies_to": [
+    "本地项目状态和稳定协作产物",
+    "需要追踪消费对象和变化传播"
+  ],
+  "not_for": [
+    "跨主机分布式原子事务",
+    "把协作路径当安全ACL"
+  ],
+  "evidence_type": "design",
+  "visibility": "reusable",
+  "sources": [
+    {
+      "title": "S08-SQLite-Atomic-Commit",
+      "url": "https://sqlite.org/atomiccommit.html",
+      "locator": "Atomic commit mechanism, hardware assumptions and things that can go wrong",
+      "snapshot_path": "../../../../../references/sources/S08-SQLite-Atomic-Commit.md",
+      "snapshot_sha256": "c2641ed46e3b90d7c14a4be4147a8f89daed76b4a285121dd68c4a1545688dde"
+    }
+  ],
+  "downloads": [
+    {
+      "title": "原始资料入口（可选，由使用者自行获取）",
+      "url": "https://sqlite.org/atomiccommit.html",
+      "purpose": "按任务需要由使用者手动查阅或下载原始资料；发布包不携带大型原文。",
+      "size": "未估算；以上游页面为准",
+      "license_status": "由使用者下载前核验上游许可；本Skill不代为下载或再分发",
+      "sha256": null
+    }
+  ]
+}

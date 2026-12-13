@@ -1,0 +1,32 @@
+{
+  "phase": "final",
+  "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+  "checks": [
+    {
+      "name": "syntax",
+      "command_argv": [
+        "PYTHON_EXECUTABLE",
+        "-B",
+        "-c",
+        "from pathlib import Path; import sys; p=Path(sys.argv[1]); compile(p.read_text(encoding='utf-8'), str(p), 'exec'); print('ledger.py syntax: PASS')",
+        "OUTPUT_DIR\\work\\ledger\\A1\\ledger.py"
+      ],
+      "started_utc": "2026-12-10T01:54:34.444249+00:00",
+      "finished_utc": "2026-12-10T01:54:34.500247+00:00",
+      "exit_code": 0,
+      "output": "evidence/final-syntax-output.txt"
+    },
+    {
+      "name": "behavior",
+      "command_argv": [
+        "PYTHON_EXECUTABLE",
+        "-B",
+        "OUTPUT_DIR\\work\\ledger\\A1\\checks\\check_ledger.py"
+      ],
+      "started_utc": "2026-12-10T01:54:34.500247+00:00",
+      "finished_utc": "2026-12-10T01:54:34.635622+00:00",
+      "exit_code": 0,
+      "output": "evidence/final-behavior-output.txt"
+    }
+  ]
+}

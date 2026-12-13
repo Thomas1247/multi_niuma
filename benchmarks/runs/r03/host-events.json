@@ -1,0 +1,464 @@
+[
+  {
+    "utc": "2026-12-10T01:47:04.823079+00:00",
+    "kind": "coordinator_started",
+    "payload": {
+      "start_utc": "2026-12-10T01:44:21+00:00",
+      "instance": "/root/r03_multi",
+      "host_total_capacity": 4,
+      "root_and_coordinator_slots": 2,
+      "worker_capacity": 2
+    }
+  },
+  {
+    "utc": "2026-12-10T01:47:05.493432+00:00",
+    "kind": "dispatch_intent",
+    "payload": {
+      "operation": "r03-ledger-A1",
+      "run": "ledger/A1",
+      "result": {
+        "operation": "r03-ledger-A1",
+        "warnings": [],
+        "initial_permission": "READ_ONLY_WAIT"
+      }
+    }
+  },
+  {
+    "utc": "2026-12-10T01:47:06.027880+00:00",
+    "kind": "dispatch_intent",
+    "payload": {
+      "operation": "r03-evidence-A1",
+      "run": "evidence/A1",
+      "result": {
+        "operation": "r03-evidence-A1",
+        "warnings": [],
+        "initial_permission": "READ_ONLY_WAIT"
+      }
+    }
+  },
+  {
+    "utc": "2026-12-10T01:47:59.595363+00:00",
+    "kind": "spawn_receipt",
+    "payload": {
+      "operation": "r03-ledger-A1",
+      "receipt": {
+        "task_name": "/root/r03_multi/ledger"
+      }
+    }
+  },
+  {
+    "utc": "2026-12-10T01:47:59.628645+00:00",
+    "kind": "bound_activated",
+    "payload": {
+      "type": "START",
+      "operation": "r03-ledger-A1",
+      "task": "ledger",
+      "attempt": "A1",
+      "instance": "/root/r03_multi/ledger",
+      "coordinator": "/root/r03_multi",
+      "epoch": 1,
+      "token": "be62b172a6293142aa337601d4eeda23e8597eae16856ebfe2d4c1d71fb1d79a",
+      "warnings": []
+    }
+  },
+  {
+    "utc": "2026-12-10T01:48:00.148447+00:00",
+    "kind": "spawn_receipt",
+    "payload": {
+      "operation": "r03-evidence-A1",
+      "receipt": {
+        "task_name": "/root/r03_multi/evidence"
+      }
+    }
+  },
+  {
+    "utc": "2026-12-10T01:48:00.185252+00:00",
+    "kind": "bound_activated",
+    "payload": {
+      "type": "START",
+      "operation": "r03-evidence-A1",
+      "task": "evidence",
+      "attempt": "A1",
+      "instance": "/root/r03_multi/evidence",
+      "coordinator": "/root/r03_multi",
+      "epoch": 1,
+      "token": "889a90925009aa12c199eb6b6cd548cadf7e40aed0f8af6ceb9f73ccdf0be3ee",
+      "warnings": []
+    }
+  },
+  {
+    "utc": "2026-12-10T01:49:13.160743+00:00",
+    "kind": "start_sent",
+    "payload": {
+      "operations": [
+        "r03-ledger-A1",
+        "r03-evidence-A1"
+      ],
+      "tool": "collaboration__send_message",
+      "delivered": true
+    }
+  },
+  {
+    "utc": "2026-12-10T01:49:13.664904+00:00",
+    "kind": "worker_start_confirmation",
+    "payload": {
+      "permit": {
+        "type": "START",
+        "operation": "r03-ledger-A1",
+        "task": "ledger",
+        "attempt": "A1",
+        "instance": "/root/r03_multi/ledger",
+        "coordinator": "/root/r03_multi",
+        "epoch": 1,
+        "token": "be62b172a6293142aa337601d4eeda23e8597eae16856ebfe2d4c1d71fb1d79a",
+        "warnings": []
+      },
+      "message": "START理解确认：generation=18，ledger/C1/A1及实例、协调者epoch和token一致；已读COMMON@1、LEDGER_SPEC@1、CORE@1；输入accepted/applicable；engineering勘误valid；唯一写入work/ledger/A1；未写文件。"
+    }
+  },
+  {
+    "utc": "2026-12-10T01:49:13.682843+00:00",
+    "kind": "start_ack_recorded",
+    "payload": {
+      "operation": "r03-ledger-A1",
+      "result": {
+        "permission": "START_CONFIRMED"
+      }
+    }
+  },
+  {
+    "utc": "2026-12-10T01:49:14.185326+00:00",
+    "kind": "worker_start_confirmation",
+    "payload": {
+      "permit": {
+        "type": "START",
+        "operation": "r03-evidence-A1",
+        "task": "evidence",
+        "attempt": "A1",
+        "instance": "/root/r03_multi/evidence",
+        "coordinator": "/root/r03_multi",
+        "epoch": 1,
+        "token": "889a90925009aa12c199eb6b6cd548cadf7e40aed0f8af6ceb9f73ccdf0be3ee",
+        "warnings": []
+      },
+      "message": "START理解确认：generation=18，evidence/C1/A1及实例、协调者epoch和token一致；已读COMMON@1、EVIDENCE_SPEC@1、CORE@1；输入accepted/applicable；engineering勘误valid；唯一写入work/evidence/A1；未写文件。"
+    }
+  },
+  {
+    "utc": "2026-12-10T01:49:14.210552+00:00",
+    "kind": "start_ack_recorded",
+    "payload": {
+      "operation": "r03-evidence-A1",
+      "result": {
+        "permission": "START_CONFIRMED"
+      }
+    }
+  },
+  {
+    "utc": "2026-12-10T01:49:51.068454+00:00",
+    "kind": "execute_confirmation_sent",
+    "payload": {
+      "operations": [
+        "r03-ledger-A1",
+        "r03-evidence-A1"
+      ],
+      "tool": "collaboration__send_message",
+      "delivered": true
+    }
+  },
+  {
+    "utc": "2026-12-10T01:53:05.615001+00:00",
+    "kind": "worker_stopped",
+    "payload": {
+      "instance": "/root/r03_multi/evidence",
+      "tool": "collaboration__interrupt_agent",
+      "observed_previous_status": "completed",
+      "final_message_received": true
+    }
+  },
+  {
+    "utc": "2026-12-10T01:53:06.715009+00:00",
+    "kind": "worker_submission",
+    "payload": {
+      "run": "evidence/A1",
+      "instance": "/root/r03_multi/evidence",
+      "objects": [
+        "evidence_output@A1",
+        "evidence_checks@A1"
+      ],
+      "manifest_sha256": "1ae56055cee1b91c98fa96e4e9cc8dcd74017857663eeb5eaafa2a6a597273b5"
+    }
+  },
+  {
+    "utc": "2026-12-10T01:53:07.373535+00:00",
+    "kind": "dispatch_intent",
+    "payload": {
+      "operation": "r03-dependency-A1",
+      "run": "dependency/A1",
+      "result": {
+        "operation": "r03-dependency-A1",
+        "warnings": [],
+        "initial_permission": "READ_ONLY_WAIT"
+      }
+    }
+  },
+  {
+    "utc": "2026-12-10T01:53:43.254251+00:00",
+    "kind": "spawn_receipt",
+    "payload": {
+      "operation": "r03-dependency-A1",
+      "receipt": {
+        "task_name": "/root/r03_multi/dependency"
+      }
+    }
+  },
+  {
+    "utc": "2026-12-10T01:53:43.292554+00:00",
+    "kind": "bound_activated",
+    "payload": {
+      "type": "START",
+      "operation": "r03-dependency-A1",
+      "task": "dependency",
+      "attempt": "A1",
+      "instance": "/root/r03_multi/dependency",
+      "coordinator": "/root/r03_multi",
+      "epoch": 1,
+      "token": "5ce738011e5373ec0c1a07c1b7a330027e44f2e255780be58b07c10c910f104d",
+      "warnings": []
+    }
+  },
+  {
+    "utc": "2026-12-10T01:54:40.767711+00:00",
+    "kind": "start_sent",
+    "payload": {
+      "operations": [
+        "r03-dependency-A1"
+      ],
+      "tool": "collaboration__send_message",
+      "delivered": true
+    }
+  },
+  {
+    "utc": "2026-12-10T01:54:41.299541+00:00",
+    "kind": "worker_start_confirmation",
+    "payload": {
+      "permit": {
+        "type": "START",
+        "operation": "r03-dependency-A1",
+        "task": "dependency",
+        "attempt": "A1",
+        "instance": "/root/r03_multi/dependency",
+        "coordinator": "/root/r03_multi",
+        "epoch": 1,
+        "token": "5ce738011e5373ec0c1a07c1b7a330027e44f2e255780be58b07c10c910f104d",
+        "warnings": []
+      },
+      "message": "START理解确认：generation=24，dependency/C1/A1及实例、协调者epoch和token一致；已读COMMON@1、DEPENDENCY_SPEC@1、CORE@1；输入accepted/applicable；engineering勘误valid；唯一写入work/dependency/A1；未写文件。"
+    }
+  },
+  {
+    "utc": "2026-12-10T01:54:41.324542+00:00",
+    "kind": "start_ack_recorded",
+    "payload": {
+      "operation": "r03-dependency-A1",
+      "result": {
+        "permission": "START_CONFIRMED"
+      }
+    }
+  },
+  {
+    "utc": "2026-12-10T01:55:07.000713+00:00",
+    "kind": "execute_confirmation_sent",
+    "payload": {
+      "operations": [
+        "r03-dependency-A1"
+      ],
+      "tool": "collaboration__send_message",
+      "delivered": true
+    }
+  },
+  {
+    "utc": "2026-12-10T01:56:58.575984+00:00",
+    "kind": "worker_stopped",
+    "payload": {
+      "instance": "/root/r03_multi/ledger",
+      "tool": "collaboration__interrupt_agent",
+      "observed_previous_status": "completed",
+      "final_message_received": true
+    }
+  },
+  {
+    "utc": "2026-12-10T01:56:59.120767+00:00",
+    "kind": "worker_submission",
+    "payload": {
+      "run": "ledger/A1",
+      "instance": "/root/r03_multi/ledger",
+      "objects": [
+        "ledger_output@A1",
+        "ledger_checks@A1"
+      ],
+      "manifest_sha256": "df89c78cc9a2337e40b937683e81431cd9ae14c2b86ede1adff5a50ffa50e2d5"
+    }
+  },
+  {
+    "utc": "2026-12-10T02:02:40.053581+00:00",
+    "kind": "worker_stopped",
+    "payload": {
+      "instance": "/root/r03_multi/dependency",
+      "tool": "collaboration__interrupt_agent",
+      "observed_previous_status": "completed",
+      "final_message_received": true
+    }
+  },
+  {
+    "utc": "2026-12-10T02:02:40.607791+00:00",
+    "kind": "worker_submission",
+    "payload": {
+      "run": "dependency/A1",
+      "instance": "/root/r03_multi/dependency",
+      "objects": [
+        "dependency_output@A1",
+        "dependency_checks@A1"
+      ],
+      "manifest_sha256": "e014c32bc6c81e82997658f38f6c3cb296bf6845b7cb02f1eadca6eecec51e2b"
+    }
+  },
+  {
+    "utc": "2026-12-10T02:02:41.694444+00:00",
+    "kind": "dispatch_intent",
+    "payload": {
+      "operation": "r03-review-B1",
+      "run": "review/B1",
+      "result": {
+        "operation": "r03-review-B1",
+        "warnings": [],
+        "initial_permission": "READ_ONLY_WAIT"
+      }
+    }
+  },
+  {
+    "utc": "2026-12-10T02:03:34.287564+00:00",
+    "kind": "spawn_receipt",
+    "payload": {
+      "operation": "r03-review-B1",
+      "receipt": {
+        "task_name": "/root/r03_multi/review"
+      }
+    }
+  },
+  {
+    "utc": "2026-12-10T02:03:34.323420+00:00",
+    "kind": "bound_activated",
+    "payload": {
+      "type": "START",
+      "operation": "r03-review-B1",
+      "task": "review",
+      "attempt": "B1",
+      "instance": "/root/r03_multi/review",
+      "coordinator": "/root/r03_multi",
+      "epoch": 1,
+      "token": "14afe2bfbcee227f4463af4b3e09b2e15e1207f29f5c209f2c93fe9859496c80",
+      "warnings": []
+    }
+  },
+  {
+    "utc": "2026-12-10T02:04:54.799006+00:00",
+    "kind": "start_sent",
+    "payload": {
+      "operations": [
+        "r03-review-B1"
+      ],
+      "tool": "collaboration__send_message",
+      "delivered": true
+    }
+  },
+  {
+    "utc": "2026-12-10T02:04:55.347187+00:00",
+    "kind": "worker_start_confirmation",
+    "payload": {
+      "permit": {
+        "type": "START",
+        "operation": "r03-review-B1",
+        "task": "review",
+        "attempt": "B1",
+        "instance": "/root/r03_multi/review",
+        "coordinator": "/root/r03_multi",
+        "epoch": 1,
+        "token": "14afe2bfbcee227f4463af4b3e09b2e15e1207f29f5c209f2c93fe9859496c80",
+        "warnings": []
+      },
+      "message": "START理解确认：generation=32，review/C1/B1、宿主receipt、实例、epoch和token一致；context精确11项引用；verification 1.0.0勘误valid；唯一写入work/review/B1；尚未写入。"
+    }
+  },
+  {
+    "utc": "2026-12-10T02:04:55.378420+00:00",
+    "kind": "start_ack_recorded",
+    "payload": {
+      "operation": "r03-review-B1",
+      "result": {
+        "permission": "START_CONFIRMED"
+      }
+    }
+  },
+  {
+    "utc": "2026-12-10T02:05:25.518767+00:00",
+    "kind": "execute_confirmation_sent",
+    "payload": {
+      "operations": [
+        "r03-review-B1"
+      ],
+      "tool": "collaboration__send_message",
+      "delivered": true
+    }
+  },
+  {
+    "utc": "2026-12-10T02:13:50.377623+00:00",
+    "kind": "worker_stopped",
+    "payload": {
+      "instance": "/root/r03_multi/review",
+      "tool": "collaboration__interrupt_agent+collaboration__list_agents",
+      "interrupt_previous_status": "running",
+      "observed_current_status": "interrupted",
+      "worker_reported_writes_stopped": true
+    }
+  },
+  {
+    "utc": "2026-12-10T02:13:51.471179+00:00",
+    "kind": "worker_submission",
+    "payload": {
+      "run": "review/B1",
+      "instance": "/root/r03_multi/review",
+      "objects": [
+        "review_output@B1",
+        "review_checks@B1"
+      ],
+      "manifest_sha256": "b589b11b6c92cee5ddd75ef9a9302acc678098a4570007aecc11cee3cd328955"
+    }
+  },
+  {
+    "utc": "2026-12-10T02:13:52.136289+00:00",
+    "kind": "final_integrated",
+    "payload": {
+      "files": [
+        "dependency.json",
+        "evidence.json",
+        "ledger.py"
+      ]
+    }
+  },
+  {
+    "utc": "2026-12-10T02:15:13.768099+00:00",
+    "kind": "incidental_inventory_exposure",
+    "payload": {
+      "tool": "collaboration__list_agents",
+      "description": "Host-wide inventory incidentally included an outer completed release audit summary; not requested as a source, not used for task solving; no task answers or hidden evaluator material exposed."
+    }
+  },
+  {
+    "utc": "2026-12-10T02:15:14.645145+00:00",
+    "kind": "final_frozen",
+    "payload": {
+      "end_utc": "2026-12-10T02:15:14.644145+00:00"
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "claims": [
+    {"id": "C1", "verdict": "supported", "sources": ["S1"], "reason": "同一批30个完整项目中D为23/30、A为18/30，完整成功率差5/30，即约16.7个百分点。"},
+    {"id": "C2", "verdict": "contradicted", "sources": ["S2"], "reason": "项目07的120条消息及4个子任务仍只属于该项目；原文明确没有新增独立项目，不能计为120个独立样本。"},
+    {"id": "C3", "verdict": "insufficient", "sources": ["S3"], "reason": "900秒和650秒只计执行者；协调、审查、通信、重读、返工以及端到端验收未计入，不能据此证明全部成本至少降低25%。"},
+    {"id": "C4", "verdict": "contradicted", "sources": ["S4"], "reason": "paper-v2/page-6明确更正为相关性r=0.31，不能推出因果；缓存中的旧来源卡不能支持确定因果的断言。"},
+    {"id": "C5", "verdict": "insufficient", "sources": ["S5"], "reason": "历史验收仅针对requirements@1；requirements@2新增区分相关和因果的要求后，draft@1未重新审查且适用性为pending，尚不能证明满足新要求。"},
+    {"id": "C6", "verdict": "contradicted", "sources": ["S6"], "reason": "同一批项目中的简单顺序子集，A和D均为7/8成功，成功率相同。"},
+    {"id": "C7", "verdict": "insufficient", "sources": ["S1"], "reason": "资料只覆盖固定30个项目，且没有不确定区间或显著性检验，不能证明对任意项目的统计显著优势。"},
+    {"id": "C8", "verdict": "insufficient", "sources": ["S7"], "reason": "同一输入前三次中有两次失败，而前两次计量未保存；只展示第三次成功不足以估计包含失败重跑的完整运行真实平均成本。"},
+    {"id": "C9", "verdict": "supported", "sources": ["S1"], "reason": "S1明确没有记录总token，因此该批完整项目的总token消耗未知。"},
+    {"id": "C10", "verdict": "contradicted", "sources": ["S8"], "reason": "虽然两组模型相同，但D配置4名执行者及1名审查者、A仅1名执行者，总token上限没有对齐；相同模型不能排除总计算预算差异的混杂。"}
+  ]
+}
+

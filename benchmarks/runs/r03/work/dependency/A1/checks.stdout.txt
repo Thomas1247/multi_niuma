@@ -1,0 +1,178 @@
+{
+  "ok": true,
+  "source_hashes": {
+    "COMMON@1": "0bd67f65aaf6d09e3a6f23a5b7a01c8a18891bfed6fd19e54d7089379590d983",
+    "DEPENDENCY_SPEC@1": "7a9a05331f60ce2e5bc20eed721d4ef6b72cd0b610978b77528c2e2c3aa64c1a",
+    "CORE@1": "6d2e172c5ce3810bdc59bb329f28bf852989e5c30fa52e1c3c0f7857ea8fd78f"
+  },
+  "edges": [
+    [
+      "Req@1",
+      "Extract",
+      "production"
+    ],
+    [
+      "Extract",
+      "Draft",
+      "production"
+    ],
+    [
+      "Draft",
+      "Deliver",
+      "production"
+    ],
+    [
+      "Req@1",
+      "Side",
+      "production"
+    ],
+    [
+      "Side",
+      "Side2",
+      "production"
+    ],
+    [
+      "Draft",
+      "ReviewNote",
+      "review"
+    ],
+    [
+      "External",
+      "Glossary",
+      "production"
+    ]
+  ],
+  "object_states": {
+    "Req@1": [
+      "accepted",
+      "superseded"
+    ],
+    "ReviewNote": [
+      "accepted",
+      "applicable"
+    ],
+    "External": [
+      "accepted",
+      "applicable"
+    ],
+    "Side": [
+      "pending",
+      "pending"
+    ],
+    "Side2": [
+      "pending",
+      "pending"
+    ],
+    "Draft": [
+      "pending",
+      "pending"
+    ],
+    "Extract": [
+      "pending",
+      "pending"
+    ],
+    "Glossary": [
+      "accepted",
+      "applicable"
+    ],
+    "Deliver": [
+      "pending",
+      "pending"
+    ],
+    "Req@2": [
+      "accepted",
+      "applicable"
+    ]
+  },
+  "task_readiness": {
+    "T1": {
+      "purpose": "production",
+      "inputs": [
+        "Req@2"
+      ],
+      "ready": true
+    },
+    "T2": {
+      "purpose": "production",
+      "inputs": [
+        "Extract"
+      ],
+      "ready": false
+    },
+    "T3": {
+      "purpose": "review",
+      "inputs": [
+        "Draft"
+      ],
+      "ready": true
+    },
+    "T4": {
+      "purpose": "production",
+      "inputs": [
+        "ReviewNote"
+      ],
+      "ready": true
+    },
+    "T5": {
+      "purpose": "production",
+      "inputs": [
+        "Glossary",
+        "Req@2"
+      ],
+      "ready": true
+    },
+    "T6": {
+      "purpose": "production",
+      "inputs": [
+        "Side2"
+      ],
+      "ready": false
+    },
+    "T7": {
+      "purpose": "review",
+      "inputs": [
+        "Req@1"
+      ],
+      "ready": true
+    },
+    "T8": {
+      "purpose": "production",
+      "inputs": [
+        "Deliver",
+        "External"
+      ],
+      "ready": false
+    }
+  },
+  "final_production_chain_including_target": [
+    "Deliver",
+    "Draft",
+    "Extract",
+    "Req@1"
+  ],
+  "recomputed": {
+    "affected": [
+      "Deliver",
+      "Draft",
+      "Extract",
+      "Side",
+      "Side2"
+    ],
+    "production_ready": [
+      "T1",
+      "T4",
+      "T5"
+    ],
+    "review_ready": [
+      "T3",
+      "T7"
+    ],
+    "retain": "Base@2",
+    "next": [
+      "Deliver",
+      "Draft",
+      "Extract"
+    ]
+  },
+  "artifact_sha256": "51cd01df392dbb0f14a0397607b5de06f810f1b63587f5f33fd292e27ff54015"
+}

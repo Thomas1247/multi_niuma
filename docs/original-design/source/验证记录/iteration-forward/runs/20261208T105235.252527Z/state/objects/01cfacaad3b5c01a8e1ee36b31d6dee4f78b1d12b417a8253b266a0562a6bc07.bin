@@ -1,0 +1,18 @@
+{
+  "fixture": true,
+  "decision_type": "rejected_candidate_closeout",
+  "selected_delivery": "report-baseline@1",
+  "optimization_baseline": "draft-A0@1",
+  "rejected_candidate": "draft-A1@1",
+  "defect_evidence": "check-CandidateAudit@1",
+  "reason": "硬条件回归失败；保留已验收基线。原有截止临近，停止新增可选优化；具体截止时刻未提供。",
+  "new_optional_round": false,
+  "delivery_completed": "既有基线和章节已验收；未把候选优化写成完成或提效成功。",
+  "deadline": {
+    "near_original_deadline": true,
+    "exact_time": null,
+    "budget_exhausted": false
+  },
+  "comparison_tool": "仅诊断拒绝，不发布为通过的正式比较报告。",
+  "dependency_note": "拒收候选作为审查对象保留在已验收反馈的review_dependencies；不伪装成已验收生产依据。"
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "independent-evidence-check",
+  "version": "1.0.0",
+  "department": "verification",
+  "title": "独立核查要先写预期",
+  "summary": "审查者从原始合同和证据独立推导 expected，再对绑定版本记录方法和观察。",
+  "content": "先固定待验收对象的确切版本和合同条件；审查者从合同及必要原文独立写出 expected 和检验方法，随后记录观察、证据位置、通过/失败与限制。不能仅复述执行者自检。发现缺陷时保留原提交和审查，修复建立新轮次。内容哈希和字段校验能证明文件版本/记录形状，不能证明 expected 推导正确、审查者真正独立或结论语义为真。缺原文或实际检查时保持未验收。",
+  "tags": [
+    "审查",
+    "预期结果",
+    "证据版本"
+  ],
+  "applies_to": [
+    "交付需要独立验证",
+    "合同包含可核查条件或结构化输出"
+  ],
+  "not_for": [
+    "把独立角色标签视为独立性证据",
+    "只检查JSON字段就认定语义通过"
+  ],
+  "evidence_type": "literature",
+  "visibility": "reusable",
+  "sources": [
+    {
+      "title": "I05-MAST",
+      "url": "https://arxiv.org/abs/2503.13657v3",
+      "locator": "Failure categories: no/incomplete verification; evidence and stopping boundaries",
+      "snapshot_path": "../../../../../references/sources/I05-MAST.md",
+      "snapshot_sha256": "2ced8404e6b62947a4a3dcf244ad1d8dd256c60ec1645c2d059f2e4750829644"
+    }
+  ],
+  "downloads": [
+    {
+      "title": "原始资料入口（可选，由使用者自行获取）",
+      "url": "https://arxiv.org/pdf/2503.13657v3",
+      "purpose": "按任务需要由使用者手动查阅或下载原始资料；发布包不携带大型原文。",
+      "size": "未估算；以上游页面为准",
+      "license_status": "由使用者下载前核验上游许可；本Skill不代为下载或再分发",
+      "sha256": null
+    }
+  ]
+}

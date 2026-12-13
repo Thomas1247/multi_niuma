@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "task": "Optimize",
+  "contract": "C1",
+  "rubric": "rubric@1",
+  "baseline": {
+    "run": "Optimize/A0",
+    "objects": [
+      "draft-A0@1"
+    ]
+  },
+  "candidate": {
+    "run": "Optimize/A1",
+    "objects": [
+      "draft-A1@1"
+    ]
+  },
+  "checks": [
+    {
+      "id": "H1",
+      "baseline": {
+        "outcome": "pass",
+        "evidence": [
+          "check-BaselineAudit@1"
+        ]
+      },
+      "candidate": {
+        "outcome": "fail",
+        "evidence": [
+          "check-CandidateAudit@1"
+        ]
+      },
+      "comparison": "worse",
+      "rationale": "基线只报告局部结果；候选新增无效率对照支持的普遍提速50%。"
+    },
+    {
+      "id": "H2",
+      "baseline": {
+        "outcome": "pass",
+        "evidence": [
+          "check-BaselineAudit@1"
+        ]
+      },
+      "candidate": {
+        "outcome": "pass",
+        "evidence": [
+          "check-CandidateAudit@1"
+        ]
+      },
+      "comparison": "same",
+      "rationale": "双方正文均列出条件A、3个样例与对照缺失；这不消除候选另一项硬条件失败。"
+    },
+    {
+      "id": "Q1",
+      "baseline": {
+        "outcome": "unknown",
+        "evidence": []
+      },
+      "candidate": {
+        "outcome": "unknown",
+        "evidence": []
+      },
+      "comparison": "unknown",
+      "rationale": "流畅度意见没有独立比较测量，仅记为待验证判断。"
+    }
+  ],
+  "decision": "retain",
+  "selected": "baseline",
+  "budget_exhausted": false,
+  "reason": "硬条件回归失败；保留已验收基线。原有截止临近，停止新增可选优化；具体截止时刻未提供。"
+}

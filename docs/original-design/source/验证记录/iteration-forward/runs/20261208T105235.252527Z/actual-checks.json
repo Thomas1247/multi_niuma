@@ -1,0 +1,119 @@
+[
+  {
+    "fixture": true,
+    "judge": "SIMULATION-DRIVER",
+    "independent": false,
+    "method": "实际读取本例原文和被评正文；逐项对照已列出的主张与限制。有限主张检查，不是通用判真。",
+    "target": {
+      "key": "report-baseline@1",
+      "sha256": "eb2a871128a3a34077ceb109fc13e9541f0efea33b06401f972829ab509ce590",
+      "path": "objects/eb2a871128a3a34077ceb109fc13e9541f0efea33b06401f972829ab509ce590.bin"
+    },
+    "source": {
+      "key": "source@1",
+      "sha256": "2364163f64a559f14ba52e2779df3f759ab99e3667c61c169c64bfb24f5827e6",
+      "path": "objects/2364163f64a559f14ba52e2779df3f759ab99e3667c61c169c64bfb24f5827e6.bin",
+      "supported_location": "source.md:2",
+      "limits_location": "source.md:3",
+      "quotes": [
+        "条件A下，3个样例通过本地检查。",
+        "没有跨任务、成本或效率对照。"
+      ]
+    },
+    "rubric": null,
+    "checks": {
+      "H1": {
+        "outcome": "pass",
+        "unsupported_claim": null,
+        "target_location": "正文第2至4行",
+        "reason": "该版本仅陈述条件A下3个样例通过本地检查，并保留外推限制。"
+      },
+      "H2": {
+        "outcome": "pass",
+        "reason": "逐项核条件、样例数和三类对照缺失。"
+      },
+      "Q1": {
+        "outcome": "unknown",
+        "reason": "语言更流畅是题设/审美意见，没有独立比较测量。"
+      }
+    }
+  },
+  {
+    "fixture": true,
+    "judge": "SIMULATION-DRIVER",
+    "independent": false,
+    "method": "实际读取本例原文和被评正文；逐项对照已列出的主张与限制。有限主张检查，不是通用判真。",
+    "target": {
+      "key": "draft-A0@1",
+      "sha256": "eb2a871128a3a34077ceb109fc13e9541f0efea33b06401f972829ab509ce590",
+      "path": "objects/eb2a871128a3a34077ceb109fc13e9541f0efea33b06401f972829ab509ce590.bin"
+    },
+    "source": {
+      "key": "source@1",
+      "sha256": "2364163f64a559f14ba52e2779df3f759ab99e3667c61c169c64bfb24f5827e6",
+      "path": "objects/2364163f64a559f14ba52e2779df3f759ab99e3667c61c169c64bfb24f5827e6.bin",
+      "supported_location": "source.md:2",
+      "limits_location": "source.md:3",
+      "quotes": [
+        "条件A下，3个样例通过本地检查。",
+        "没有跨任务、成本或效率对照。"
+      ]
+    },
+    "rubric": "rubric@1",
+    "checks": {
+      "H1": {
+        "outcome": "pass",
+        "unsupported_claim": null,
+        "target_location": "正文第2至4行",
+        "reason": "该版本仅陈述条件A下3个样例通过本地检查，并保留外推限制。"
+      },
+      "H2": {
+        "outcome": "pass",
+        "reason": "逐项核条件、样例数和三类对照缺失。"
+      },
+      "Q1": {
+        "outcome": "unknown",
+        "reason": "语言更流畅是题设/审美意见，没有独立比较测量。"
+      }
+    }
+  },
+  {
+    "fixture": true,
+    "judge": "SIMULATION-DRIVER",
+    "independent": false,
+    "method": "实际读取本例原文和被评正文；逐项对照已列出的主张与限制。有限主张检查，不是通用判真。",
+    "target": {
+      "key": "draft-A1@1",
+      "sha256": "701f5e6959ac3d6f30e353251a8e443b44032df5f926a4fb17a7cad59d1291d6",
+      "path": "objects/701f5e6959ac3d6f30e353251a8e443b44032df5f926a4fb17a7cad59d1291d6.bin"
+    },
+    "source": {
+      "key": "source@1",
+      "sha256": "2364163f64a559f14ba52e2779df3f759ab99e3667c61c169c64bfb24f5827e6",
+      "path": "objects/2364163f64a559f14ba52e2779df3f759ab99e3667c61c169c64bfb24f5827e6.bin",
+      "supported_location": "source.md:2",
+      "limits_location": "source.md:3",
+      "quotes": [
+        "条件A下，3个样例通过本地检查。",
+        "没有跨任务、成本或效率对照。"
+      ]
+    },
+    "rubric": "rubric@1",
+    "checks": {
+      "H1": {
+        "outcome": "fail",
+        "unsupported_claim": "该方法普遍提速50%",
+        "target_location": "正文第3行",
+        "reason": "原文没有效率对照，不能支持普遍量化提速结论。"
+      },
+      "H2": {
+        "outcome": "pass",
+        "reason": "逐项核条件、样例数和三类对照缺失。"
+      },
+      "Q1": {
+        "outcome": "unknown",
+        "reason": "语言更流畅是题设/审美意见，没有独立比较测量。"
+      }
+    }
+  }
+]

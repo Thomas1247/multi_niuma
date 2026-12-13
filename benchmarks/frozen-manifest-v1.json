@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "frozen_at_utc": "2026-12-08T11:31:13.0268232+00:00",
+  "order": [
+    "r01:A1",
+    "r02:D1",
+    "r03:D2",
+    "r04:A2"
+  ],
+  "files": [
+    {
+      "path": "benchmarks/evaluation/oracle.json",
+      "sha256": "59d768a16942683cf72f59d02976c8f99ac3553f6611070f644e721e497ebba4"
+    },
+    {
+      "path": "benchmarks/evaluation/README.md",
+      "sha256": "b5a601093c4d5d384611934ac09cb215056922d08f5be6daf358cf7fcff8215f"
+    },
+    {
+      "path": "benchmarks/evaluation/score.py",
+      "sha256": "835c05541135ed341e6cab5ba33e19f12cc238a0f89ee90e4bfd803e455bce5c"
+    },
+    {
+      "path": "benchmarks/evaluation/test_score.py",
+      "sha256": "5c38434135f3d0b90613dbfe55ddb163cb3c83cfa3a3a6a38f8d9a517b3b1f38"
+    },
+    {
+      "path": "benchmarks/multi-prompt.md",
+      "sha256": "206dc79061bd1794bce9d95db2dbff2e9a94277ac94f506e789eab2840afe694"
+    },
+    {
+      "path": "benchmarks/single-prompt.md",
+      "sha256": "f1d9cd47e2d6b967c167971cd1cb4a5f19274ebbe15a287f50308ed8b8965414"
+    },
+    {
+      "path": "benchmarks/tasks/dependency.md",
+      "sha256": "7a9a05331f60ce2e5bc20eed721d4ef6b72cd0b610978b77528c2e2c3aa64c1a"
+    },
+    {
+      "path": "benchmarks/tasks/evidence.md",
+      "sha256": "63781d61b8501f9a97693026e7f1261ca607aa4b8381fc274209e0fed31c76ac"
+    },
+    {
+      "path": "benchmarks/tasks/ledger.md",
+      "sha256": "3eeda730dd1cbefc65638dd4833bf57d1706a6b45e76185c8e50a367f152a1de"
+    },
+    {
+      "path": "benchmarks/tasks/README.md",
+      "sha256": "0bd67f65aaf6d09e3a6f23a5b7a01c8a18891bfed6fd19e54d7089379590d983"
+    },
+    {
+      "path": "docs/plans/2026-12-08-benchmark.md",
+      "sha256": "53a6dce8dade7029d33d1a2dff4ef7741362607423f719368db7b1917c8f22cf"
+    },
+    {
+      "path": "skills/shared-state-collaboration/agents/openai.yaml",
+      "sha256": "b648650b08c326bcab38f643418612ff5a1d8f3658f2927f5dab04d735a826df"
+    },
+    {
+      "path": "skills/shared-state-collaboration/assets/iteration-report.json",
+      "sha256": "d7efbf820c33ed7cda1d912949c8e85c65779a0c4ee038e30b1b66fa1228af52"
+    },
+    {
+      "path": "skills/shared-state-collaboration/assets/iteration-rubric.json",
+      "sha256": "64d08c210b77d7cb683a6512f461f5b8b359263f9d578273962fc1ebaf807837"
+    },
+    {
+      "path": "skills/shared-state-collaboration/assets/iteration-selection.json",
+      "sha256": "4539a34cd724ca9901f4761797a9363b727eafe1a9daf24ad2f2ac40d92c4e23"
+    },
+    {
+      "path": "skills/shared-state-collaboration/assets/long-task-checkpoint.md",
+      "sha256": "0ca53f938bffe9aa78e56a91a9726795649480aa036cefd65c9331e099cee602"
+    },
+    {
+      "path": "skills/shared-state-collaboration/assets/records.md",
+      "sha256": "8082864d834c0aad4daa4030ffc066c2f2da90d0bb892fc77d4cff829edb8b07"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/archive/errata.json",
+      "sha256": "24cfcb9f5a0355b36a9a47799beaca2ea881ac7c195584cb88708e4805e07321"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/archive/releases/1.0.0/cases.md",
+      "sha256": "f9505b8ba6a915e7f646a4c1fbd6bf4ae254dbadafb7d09a19d94dca435f4020"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/archive/releases/1.0.0/package.json",
+      "sha256": "dbeeb3b447e6e1d174f769781fa826f220792ae40b2806d3e98e5f7a06e6efe6"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/archive/releases/1.0.0/workflow.md",
+      "sha256": "b0c0699f644810a3a4e2b0b0d0fe358d40c17df35d3bb2dda0c51e92c6c0e784"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/coordination/errata.json",
+      "sha256": "46f1b8a47e7bbbac365eeb9d6f8947fe9c00dc023757703e3d9dd4e0f93d4e0b"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/coordination/releases/1.0.0/cases.md",
+      "sha256": "5c0c4e2b748f616d85d70ef503793c8a22b8a169053f3105135e6298538c072d"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/coordination/releases/1.0.0/package.json",
+      "sha256": "e01c70e5a70132f1a7da6ecc1166f3957b8b4e4c8acd08b6d4837f515e962f7b"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/coordination/releases/1.0.0/workflow.md",
+      "sha256": "e093a996ec1c1bb79a2c41533d3195e98a71de297b844879f4d4ff1c3559a3d4"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/engineering/errata.json",
+      "sha256": "d9f14355488fa2aefffaa7aadce52618864df11975f4ae0396be65f589a9128d"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/engineering/releases/1.0.0/cases.md",
+      "sha256": "be3ea486b38ac3a49243684ef17e0267b349a1221770a2e883d6df96e480e65d"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/engineering/releases/1.0.0/package.json",
+      "sha256": "d5bbc3bbc2eb9cfdc5ffb18747223fb5be19b0fc4311bcacb759f860d6671bef"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/engineering/releases/1.0.0/workflow.md",
+      "sha256": "6ee66cdac354c9ec6f1a5071994c54df0f95aaf619a5bd32d5c5e07361d31db5"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/errata.json",
+      "sha256": "9ff2601a8f87061ef270380d1405b0b8372b1237e62323019e07e1cb7ca86cc2"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/hr/errata.json",
+      "sha256": "b4349702ebd1f6798f28800d0620b39d23d31ec024dae9eb8e041d0d1107f6f7"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/hr/releases/1.0.0/cases.md",
+      "sha256": "4a8201f2a2b95f7af792b48a04abdeb142c01aecef9cd4cc7c642451dbf9658a"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/hr/releases/1.0.0/package.json",
+      "sha256": "51fea949edd092117fbf07a807a61e45d4dd2a22717c065e97fc44d1b9346e73"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/hr/releases/1.0.0/workflow.md",
+      "sha256": "e92722ac7b7b500943a90696d11090f955bfd2e750e32461ff51199a24ebca61"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/planning/errata.json",
+      "sha256": "178c6c367f019dc546eadaae5587eb2ac923f1cb7e79c8f0e341a126e14c43a8"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/planning/releases/1.0.0/cases.md",
+      "sha256": "ddcade1628bc87ace2709a2196cd34b38ae5e0b15063c50b9a4eb1c1b50648b2"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/planning/releases/1.0.0/package.json",
+      "sha256": "282bad1c6b3674bd34f5e89b9005775a250a63a36ea78dd388e508e8c6c2ce0f"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/planning/releases/1.0.0/workflow.md",
+      "sha256": "97625cf5581267982b0fe39dd85c3699121f188c215b8d545123b2bc370233d9"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/research/errata.json",
+      "sha256": "63cf81d2bd5910a19940ca8087e6a82971cec4b18365385c9767a0ac4766fa59"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/research/releases/1.0.0/cases.md",
+      "sha256": "a3aa58ff323e3e5d4a233926d3319dcc9eabbd5d3a702487c59078107150d9c2"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/research/releases/1.0.0/package.json",
+      "sha256": "56300bf20b3f4a91e4da52ef9bee2ef48bc34dfa92bc73967d3eb2bbae9d7f49"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/research/releases/1.0.0/workflow.md",
+      "sha256": "f89c24b2bdb656d44b3c8e512b3f9d1c2279d327f22a676958449c3aab74a4b2"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/verification/errata.json",
+      "sha256": "442bdd9de68b73b0a6455bf5e0a651190d5ce200f73cfd3a509ac82ace866ab0"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/verification/releases/1.0.0/cases.md",
+      "sha256": "1fa935fcf6b333e598202efea60489db9b58473159acc93e72191f8bc85808b6"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/verification/releases/1.0.0/package.json",
+      "sha256": "c85acf0a23268fca344e3312ac08a7177f1cff63369bd5d78990bd65f33d2d52"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/verification/releases/1.0.0/workflow.md",
+      "sha256": "ca32e8dd25098153dae5311a61cfc08ac5b17cf5d46e25568609ed66e34e8522"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/writing/errata.json",
+      "sha256": "fca414a81eb32b5fe864112a45f01c6fa897f903a8c2d0f318b0f70498fb8f29"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/writing/releases/1.0.0/cases.md",
+      "sha256": "ce8d313983ba484a0fc67fe6adcc6a5e32d212fbe38b756afba9deb889104cb4"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/writing/releases/1.0.0/package.json",
+      "sha256": "ba79333f7c47ae4ea43875b4d69f1d54b57727653e6dd6bb4eadd5992ee27820"
+    },
+    {
+      "path": "skills/shared-state-collaboration/departments/writing/releases/1.0.0/workflow.md",
+      "sha256": "1ed9f2448354c9eead2ea8e2cdc1bb930a9f5f56f2d9cf92ba9e19c97a5588b7"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/codex-adapter.md",
+      "sha256": "c24e7e4fcaa7c592a64b4393c49e3904245f7309805aecf00dc2d71799caf700"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/iteration-check.md",
+      "sha256": "75a280ba207054fb12eaf35b8430848df0135afdda29470d5f0a6bb975d275c4"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/iteration-research.md",
+      "sha256": "612937df56dbb8018cc2dc1ef4c701e3971277eccbdb5e0abf16e90ff09ec309"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/iterative-improvement.md",
+      "sha256": "0ce7159f95dec182fca464e37d3f581218d7b9e905752d6e2236488cc9d953d8"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/memory-context.md",
+      "sha256": "a61ab3f56f41c31c7b266c652e0f830ec102ce407f75b8c35d2897454977026b"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/package-lifecycle.md",
+      "sha256": "9d98a445c8e8cc65f695df5f2ffa7102e127d1bba916794017e21b82e6d84b58"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/protocol.md",
+      "sha256": "f79574a210a7f82b22f4fbd75344c7caa08901e15da0fc399e5ec63fa34be885"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/I01-Self-Refine.md",
+      "sha256": "665448ec2690eafda37d9f59dbadfe36c2c97e9f03fe405c3564531aef608e4d"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/I02-Reflexion.md",
+      "sha256": "83cf338a90bce163d54530a60c27e2c8bc947b99b9f3ba983c139b0639e46809"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/I03-CRITIC.md",
+      "sha256": "870f066d1a71c4a7ad3399ca83943409de60defb17dfd335b52b731660206757"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/I04-Intrinsic-Self-Correction.md",
+      "sha256": "43aeb25b2ed62ba90dd075977550ebed9bbacb2a6fde45ee34ae6a0b42c0fd8b"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/I05-MAST.md",
+      "sha256": "2ced8404e6b62947a4a3dcf244ad1d8dd256c60ec1645c2d059f2e4750829644"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/I06-LongMemEval.md",
+      "sha256": "e8f3a5dcbd6016e5b5171cffedecbe448698c8943541d2a527aae533c1fa6264"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/I07-Lost-in-the-Middle.md",
+      "sha256": "9be8709361c3e738fd07b9b6f011ae5c28606dc9597893eec4333481be3f6393"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/S01-MetaGPT.md",
+      "sha256": "6e4c72349560647ff1c54b45f4e28651c8f1f70d6f886a40553411c7eae9acf6"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/S02-Agent-Skills.md",
+      "sha256": "2eb6555ddc62a9b45c495a052ad3be8426cf234e10fd7b9f6acfc01cf97780af"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/S03-LangGraph-Checkpointers.md",
+      "sha256": "d3940a38badfe08c81e7f8e6b5557cd051a0d4a38db9d6bad3532f8db9740da8"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/S04-LangGraph-Fault-Tolerance.md",
+      "sha256": "a138293d2a97287ea2f8a9436690ab75684b147bf62a3c58f7edb6083e70f06e"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/S05-CrewAI-Flows.md",
+      "sha256": "99d8cbb99a3e1367fd9029dbff01c1fc0f2d4430b75959da1989996dd358c29e"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/S07-Voyager.md",
+      "sha256": "58ac2b3192f7e002392721ac7998cf3c19615a6187d33861221023d787e23280"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/S08-SQLite-Atomic-Commit.md",
+      "sha256": "c2641ed46e3b90d7c14a4be4147a8f89daed76b4a285121dd68c4a1545688dde"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/sources/S09-Scaling-Agent-Systems.md",
+      "sha256": "4220c4cc61552008aba077609a0240e4e1e59380781e6c43a385a06c0b2a3cc2"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/state-tool.md",
+      "sha256": "c504cb7397807f9f6b5f5ea4ceb1ef2d91a04d1647d0f84313d0bb12cd4d61df"
+    },
+    {
+      "path": "skills/shared-state-collaboration/references/validation.md",
+      "sha256": "10aae46cdec970ce7a804f591668807662a30acbc204fcff27093ca35e4e881f"
+    },
+    {
+      "path": "skills/shared-state-collaboration/scripts/iteration_check.py",
+      "sha256": "17ff2baa0c42523f2bade43d02c514b62a3ae6ea858ca05fe5d1a44f921d7f1d"
+    },
+    {
+      "path": "skills/shared-state-collaboration/scripts/team_state.py",
+      "sha256": "e601614470bd61cb73aedb81166c2b94ec8de1926921bdab7273b3e4316854ee"
+    },
+    {
+      "path": "skills/shared-state-collaboration/SKILL.md",
+      "sha256": "c67188fe4b764f8ff3ae3c494330af0d47287de1e3bc4b78cd09858c1e0553cb"
+    },
+    {
+      "path": "skills/shared-state-collaboration/tests/test_iteration_check.py",
+      "sha256": "0813ec8efca366db5fbdcd415d3bb0b6d0666f3a2ed0a400f8385cf1ec01c345"
+    },
+    {
+      "path": "skills/shared-state-collaboration/tests/test_skill_layout.py",
+      "sha256": "20253bce2cb03127c2e6e3b58c6e829877fe7ca40705a575058b56582b212f7e"
+    },
+    {
+      "path": "skills/shared-state-collaboration/tests/test_team_state.py",
+      "sha256": "91d0fdb3b07e94d3e6feb4f5a43530dc11cfca84b1b8b36e18ac9b9fcb659fbb"
+    }
+  ]
+}

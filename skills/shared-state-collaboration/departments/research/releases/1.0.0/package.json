@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "package_version": "1.0.0",
+  "department": "research",
+  "must_read": [
+    "workflow.md"
+  ],
+  "references": [
+    "cases.md",
+    "../../../../references/sources/S02-Agent-Skills.md",
+    "../../../../references/sources/S07-Voyager.md",
+    "../../../../references/sources/S09-Scaling-Agent-Systems.md",
+    "knowledge/index.json",
+    "knowledge/core.json"
+  ],
+  "tools_required": [
+    "宿主实际来源文件读取与证据表写入能力",
+    "已有文档检索和解析工具（对应材料需要时）",
+    "已授权的一手来源检索能力（需要新增外部证据时）"
+  ],
+  "case_types": [
+    "literature",
+    "design"
+  ],
+  "representative_checks": [
+    "每项关键主张实际读取必要原文",
+    "支持证据与有效反例均记录",
+    "来源版本读取范围和适用边界可追溯",
+    "未知或未复现结果不伪装为本地实测"
+  ],
+  "knowledge_catalog": {
+    "path": "knowledge/index.json",
+    "sha256": "425145a348ae4565b7acd1cceed714856556cfce6078ae0cf6ce9832661d0d92",
+    "cards": 1
+  }
+}

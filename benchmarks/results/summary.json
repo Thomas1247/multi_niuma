@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "frozen_file_count": 80,
+  "scorer_sha256": "38e6db1d5a91765e3ded7ca251986952ce8abc65cfc52945e643725147c6b190",
+  "oracle_sha256": "59d768a16942683cf72f59d02976c8f99ac3553f6611070f644e721e497ebba4",
+  "runs": [
+    {
+      "id": "r01",
+      "group": "single",
+      "wall_seconds": 634.696277,
+      "overall": {
+        "score_percent": 100.0,
+        "complete_tasks": 3,
+        "complete": true,
+        "passed_checks": 143,
+        "total_checks": 143,
+        "task_weights": {
+          "ledger": 0.3333333333333333,
+          "evidence": 0.3333333333333333,
+          "dependency": 0.3333333333333333
+        }
+      },
+      "tasks": {
+        "ledger": {
+          "passed": 127,
+          "total": 127,
+          "score_percent": 100.0,
+          "complete": true
+        },
+        "evidence": {
+          "passed": 11,
+          "total": 11,
+          "score_percent": 100.0,
+          "complete": true
+        },
+        "dependency": {
+          "passed": 5,
+          "total": 5,
+          "score_percent": 100.0,
+          "complete": true
+        }
+      },
+      "failures": {
+        "ledger": [],
+        "evidence": [],
+        "dependency": []
+      }
+    },
+    {
+      "id": "r02",
+      "group": "multi",
+      "wall_seconds": 7149.39,
+      "overall": {
+        "score_percent": 93.33333333333333,
+        "complete_tasks": 2,
+        "complete": false,
+        "passed_checks": 142,
+        "total_checks": 143,
+        "task_weights": {
+          "ledger": 0.3333333333333333,
+          "evidence": 0.3333333333333333,
+          "dependency": 0.3333333333333333
+        }
+      },
+      "tasks": {
+        "ledger": {
+          "passed": 127,
+          "total": 127,
+          "score_percent": 100.0,
+          "complete": true
+        },
+        "evidence": {
+          "passed": 11,
+          "total": 11,
+          "score_percent": 100.0,
+          "complete": true
+        },
+        "dependency": {
+          "passed": 4,
+          "total": 5,
+          "score_percent": 80.0,
+          "complete": false
+        }
+      },
+      "failures": {
+        "ledger": [],
+        "evidence": [],
+        "dependency": [
+          {
+            "id": "dependency.next",
+            "passed": false,
+            "detail": "exact unique id set; array order ignored",
+            "exception": null,
+            "expected": [
+              "Extract",
+              "Draft",
+              "Deliver"
+            ],
+            "observed": [
+              "T1",
+              "T2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "r03",
+      "group": "multi",
+      "wall_seconds": 1853.644145,
+      "overall": {
+        "score_percent": 100.0,
+        "complete_tasks": 3,
+        "complete": true,
+        "passed_checks": 143,
+        "total_checks": 143,
+        "task_weights": {
+          "ledger": 0.3333333333333333,
+          "evidence": 0.3333333333333333,
+          "dependency": 0.3333333333333333
+        }
+      },
+      "tasks": {
+        "ledger": {
+          "passed": 127,
+          "total": 127,
+          "score_percent": 100.0,
+          "complete": true
+        },
+        "evidence": {
+          "passed": 11,
+          "total": 11,
+          "score_percent": 100.0,
+          "complete": true
+        },
+        "dependency": {
+          "passed": 5,
+          "total": 5,
+          "score_percent": 100.0,
+          "complete": true
+        }
+      },
+      "failures": {
+        "ledger": [],
+        "evidence": [],
+        "dependency": []
+      }
+    },
+    {
+      "id": "r04",
+      "group": "single",
+      "wall_seconds": 803.318189,
+      "overall": {
+        "score_percent": 100.0,
+        "complete_tasks": 3,
+        "complete": true,
+        "passed_checks": 143,
+        "total_checks": 143,
+        "task_weights": {
+          "ledger": 0.3333333333333333,
+          "evidence": 0.3333333333333333,
+          "dependency": 0.3333333333333333
+        }
+      },
+      "tasks": {
+        "ledger": {
+          "passed": 127,
+          "total": 127,
+          "score_percent": 100.0,
+          "complete": true
+        },
+        "evidence": {
+          "passed": 11,
+          "total": 11,
+          "score_percent": 100.0,
+          "complete": true
+        },
+        "dependency": {
+          "passed": 5,
+          "total": 5,
+          "score_percent": 100.0,
+          "complete": true
+        }
+      },
+      "failures": {
+        "ledger": [],
+        "evidence": [],
+        "dependency": []
+      }
+    }
+  ],
+  "groups": {
+    "single": {
+      "runs": 2,
+      "mean_score_percent": 100.0,
+      "complete_combinations": 2,
+      "complete_tasks": 6,
+      "mean_wall_seconds": 719.007233,
+      "wall_seconds_by_run": {
+        "r01": 634.696277,
+        "r04": 803.318189
+      }
+    },
+    "multi": {
+      "runs": 2,
+      "mean_score_percent": 96.66666666666666,
+      "complete_combinations": 1,
+      "complete_tasks": 5,
+      "mean_wall_seconds": 4501.5170725,
+      "wall_seconds_by_run": {
+        "r02": 7149.39,
+        "r03": 1853.644145
+      }
+    }
+  },
+  "limitations": "Three fixed tasks, two repeated combinations per group; check counts are not sample size; total compute not controlled"
+}

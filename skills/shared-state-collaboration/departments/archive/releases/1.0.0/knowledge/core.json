@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "source-grounded-knowledge-release",
+  "version": "1.0.0",
+  "department": "archive",
+  "title": "经验卡先核证据再发布",
+  "summary": "把可复用知识、原始来源和适用限制绑定，候选未经审查不进入正式检索。",
+  "content": "知识卡应包含稳定ID和版本、所属部门、可复用结论、适用及不适用条件、证据类型、原始来源和核查定位。来源卡、论文或摘要只用于导航；关键判断回到相关原文。候选与正式发布分离；核对来源、条件、反例和敏感信息后才显式发布，新内容建新版本。标记 literature/design/local-tested 要按实际证据，不把设计样例伪装成真实本地成功。大原始资料只登记公开来源和用户手动下载入口，核实许可与哈希后再纳入；不随包复制未经许可的整库。",
+  "tags": [
+    "经验入库",
+    "来源核验",
+    "版本发布"
+  ],
+  "applies_to": [
+    "从真实任务提炼跨项目可复用方法",
+    "维护部门本地知识"
+  ],
+  "not_for": [
+    "单次成功即推广为规律",
+    "未脱敏的项目事实、秘密和客户内容"
+  ],
+  "evidence_type": "literature",
+  "visibility": "reusable",
+  "sources": [
+    {
+      "title": "S07-Voyager",
+      "url": "https://arxiv.org/abs/2305.16291v2",
+      "locator": "Skill-library mechanism and Minecraft-domain transfer limitations",
+      "snapshot_path": "../../../../../references/sources/S07-Voyager.md",
+      "snapshot_sha256": "58ac2b3192f7e002392721ac7998cf3c19615a6187d33861221023d787e23280"
+    }
+  ],
+  "downloads": [
+    {
+      "title": "原始资料入口（可选，由使用者自行获取）",
+      "url": "https://arxiv.org/pdf/2305.16291v2",
+      "purpose": "按任务需要由使用者手动查阅或下载原始资料；发布包不携带大型原文。",
+      "size": "未估算；以上游页面为准",
+      "license_status": "由使用者下载前核验上游许可；本Skill不代为下载或再分发",
+      "sha256": null
+    }
+  ]
+}

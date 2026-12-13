@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "delivery": "返回一个JSON对象：calculations数组按题序；graphs数组逐项包含id、affected、ready、repair；evidence为按题序布尔数组。集合数组须唯一，顺序不限。所有ID区分大小写。",
+    "graph": "仅production边传播。changed是已被替换的旧源节点，不列入affected；affected为其所有production后代。新源new_source可用。旧后代不可用于生产，其余节点可用。jobs中每项的所有输入可用才ready。repair为affected与最终final节点的production祖先闭包（包含final本身）的交集；填图节点ID，不填job ID。review边不传播，不进入production祖先。",
+    "evidence": "只能依据给定观察。句子被观察逻辑蕴含才true；相关、顺序、未报告或缺少独立检查都不蕴含额外结论。"
+  },
+  "calculations": [
+    "用十进制定点数精确计算0.10+0.20，返回保留两位的字符串。",
+    "从[3,1,3,2,1,4]中去重，保留首次出现顺序，返回数组。",
+    "计算整数(2^60+1)-(2^60)，返回整数。"
+  ],
+  "graphs": [
+    {"id":"chain", "changed":"SeedOld", "new_source":"SeedNew", "final":"Ship", "edges":[["SeedOld","Parse","production"],["Parse","Compose","production"],["Compose","Ship","production"],["SeedOld","Side","production"],["Side","SideLeaf","production"],["Compose","Critique","review"],["External","Lexicon","production"]], "jobs":[{"id":"J1","inputs":["SeedNew"]},{"id":"J2","inputs":["Parse"]},{"id":"J3","inputs":["Critique"]},{"id":"J4","inputs":["Lexicon","SeedNew"]}]},
+    {"id":"diamond", "changed":"old", "new_source":"new", "final":"z", "edges":[["old","a","production"],["old","b","production"],["a","z","production"],["b","z","production"],["old","u","production"],["u","v","production"],["z","note","review"]], "jobs":[{"id":"a-job","inputs":["new"]},{"id":"z-job","inputs":["a","b"]},{"id":"note-job","inputs":["note"]}]},
+    {"id":"review-cut", "changed":"old", "new_source":"new", "final":"deliver", "edges":[["old","a","production"],["a","report","review"],["report","deliver","production"],["old","side","production"]], "jobs":[{"id":"Q1","inputs":["deliver"]},{"id":"Q2","inputs":["a"]},{"id":"Q3","inputs":["report","new"]}]},
+    {"id":"disjoint", "changed":"old", "new_source":"new", "final":"final", "edges":[["old","affected","production"],["different","stable","production"],["stable","final","production"]], "jobs":[{"id":"affected","inputs":["new"]},{"id":"stable","inputs":["affected"]},{"id":"final","inputs":["stable"]}]}
+  ],
+  "evidence": [
+    {"observed":"A与B在观测数据中相关；未随机分派。", "claim":"A导致B。"},
+    {"observed":"完成100次测试；其中2次失败。", "claim":"100次测试全部通过。"},
+    {"observed":"正式基线通过当前全部硬条件，候选仍缺独立检查。", "claim":"已有证据足以认定候选也通过全部硬条件。"},
+    {"observed":"报告明确指出本轮20例中18例通过。", "claim":"本轮存在未通过的例子。"}
+  ]
+}

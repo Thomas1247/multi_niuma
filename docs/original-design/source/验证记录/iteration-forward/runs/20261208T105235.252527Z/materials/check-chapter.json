@@ -1,0 +1,7 @@
+{
+  "fixture": true,
+  "method": "对比模拟章节与已验收基线的完整字节哈希，两者相同",
+  "chapter_sha256": "eb2a871128a3a34077ceb109fc13e9541f0efea33b06401f972829ab509ce590",
+  "baseline": "report-baseline@1",
+  "same_bytes": true
+}

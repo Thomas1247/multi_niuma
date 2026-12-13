@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-12-10T02:26:41.802825+00:00",
+  "finished_utc": "2026-12-10T02:26:41.853184+00:00",
+  "command": "python -B self_check.py",
+  "working_directory": "OUTPUT_DIR",
+  "python": "3.12.4",
+  "tests_run": 20,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "duration_seconds": 0.05096620001131669,
+  "random_batches": 100,
+  "steps_per_random_batch": 40,
+  "transcript": "test_dependency_rules_computed_from_graph (__main__.ArtifactChecks.test_dependency_rules_computed_from_graph) ... ok\ntest_evidence_shape_and_minimal_closed_sources (__main__.ArtifactChecks.test_evidence_shape_and_minimal_closed_sources) ... ok\ntest_account_and_id_types (__main__.LedgerChecks.test_account_and_id_types) ... ok\ntest_allowed_plain_decimal_forms (__main__.LedgerChecks.test_allowed_plain_decimal_forms) ... ok\ntest_chained_transfers_follow_input_order (__main__.LedgerChecks.test_chained_transfers_follow_input_order) ... ok\ntest_deterministic_random_valid_batches (__main__.LedgerChecks.test_deterministic_random_valid_batches) ... ok\ntest_empty_batch_and_account_retention (__main__.LedgerChecks.test_empty_batch_and_account_retention) ... ok\ntest_invalid_decimal_forms (__main__.LedgerChecks.test_invalid_decimal_forms) ... ok\ntest_late_failure_is_atomic (__main__.LedgerChecks.test_late_failure_is_atomic) ... ok\ntest_missing_fields (__main__.LedgerChecks.test_missing_fields) ... ok\ntest_more_than_python_default_integer_digit_limit (__main__.LedgerChecks.test_more_than_python_default_integer_digit_limit) ... ok\ntest_outer_shapes (__main__.LedgerChecks.test_outer_shapes) ... ok\ntest_precision_above_decimal_default (__main__.LedgerChecks.test_precision_above_decimal_default) ... ok\ntest_replay_conflicts_in_each_field (__main__.LedgerChecks.test_replay_conflicts_in_each_field) ... ok\ntest_replay_is_normalized_and_does_not_recheck_spent_funds (__main__.LedgerChecks.test_replay_is_normalized_and_does_not_recheck_spent_funds) ... ok\ntest_replay_must_validate_before_deduplicating (__main__.LedgerChecks.test_replay_must_validate_before_deduplicating) ... ok\ntest_self_transfer_requires_funds (__main__.LedgerChecks.test_self_transfer_requires_funds) ... ok\ntest_success_never_mutates_input (__main__.LedgerChecks.test_success_never_mutates_input) ... ok\ntest_unknown_accounts (__main__.LedgerChecks.test_unknown_accounts) ... ok\ntest_zero_transfer_rejected (__main__.LedgerChecks.test_zero_transfer_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.051s\n\nOK\n"
+}

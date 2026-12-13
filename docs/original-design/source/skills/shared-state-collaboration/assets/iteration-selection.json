@@ -1,0 +1,8 @@
+{
+  "task": "T",
+  "contract": "C1",
+  "rubric": "rubric@1",
+  "selected_run": "T/A0",
+  "selected_objects": ["draft-A0@1"],
+  "reason": "初始基线已按冻结标准验收；后续候选先独立验证。"
+}

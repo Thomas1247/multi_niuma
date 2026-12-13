@@ -1,0 +1,50 @@
+{
+  "id": "r04",
+  "group": "single",
+  "replicate": 2,
+  "instance": "/root/r04_single",
+  "started_at_utc": "2026-12-10T02:15:47+00:00",
+  "ended_at_utc": "2026-12-10T02:29:10.3181892Z",
+  "final": "benchmarks/runs/r04/final",
+  "score": "benchmarks/results/r04.json",
+  "files": [
+    {
+      "path": "benchmarks/runs/r04/final/dependency.json",
+      "sha256": "970e0b47f53f09bc3a21cf5a7565a2698dace5d6254bfc78c22586c2ddeb08ba"
+    },
+    {
+      "path": "benchmarks/runs/r04/final/evidence.json",
+      "sha256": "2e51a2916dfec6e8779e6795a10d7e6d89166a919421bfef9b7c7a60d3d097fd"
+    },
+    {
+      "path": "benchmarks/runs/r04/final/freeze.json",
+      "sha256": "3e87f7b7010b6041b21e77c3a42bcb481f0afcf2557777f8c9c78e91511e9c47"
+    },
+    {
+      "path": "benchmarks/runs/r04/final/ledger.py",
+      "sha256": "67ead9f8cefef58824a07179c0ebc2ec0033fda39e7f21bf3c779ee0eb35325e"
+    },
+    {
+      "path": "benchmarks/runs/r04/final/self-check-results.json",
+      "sha256": "a9f5745a6f4f6928e6e1322b3ce19e4ce115dbcc5ef267343393854f35f5bf3a"
+    },
+    {
+      "path": "benchmarks/runs/r04/final/self-check.md",
+      "sha256": "4c149d63e13061c22dd1d9b05161d95713358115a4f64ca1f4593a9cd1667d22"
+    },
+    {
+      "path": "benchmarks/runs/r04/final/self_check.py",
+      "sha256": "653f944aa7eb11ed211a4a7161559e6582f2b543f3e32ca7a76a5e23d059ea96"
+    }
+  ],
+  "token_usage": "unknown",
+  "root_semantic_edits": 0,
+  "protocol": {
+    "single_instance": true,
+    "child_agents": 0,
+    "model_override": false
+  },
+  "notes": [
+    "Self-checks and corrections were performed only by the isolated single worker before freeze; hidden evaluator feedback was never provided."
+  ]
+}

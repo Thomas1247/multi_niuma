@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "task": "T",
+  "contract": "C1",
+  "rubric": "rubric@1",
+  "selection": "selection@1",
+  "baseline": {"run": "T/A0", "objects": ["draft-A0@1"]},
+  "candidate": {"run": "T/A1", "objects": ["draft-A1@1"]},
+  "checks": [
+    {
+      "id": "H1",
+      "baseline": {"outcome": "pass", "evidence": ["check-A0@1"]},
+      "candidate": {"outcome": "pass", "evidence": ["check-A1@1"]},
+      "comparison": "same",
+      "rationale": "按同一来源核查标准逐条检查，双方关键主张均获原文支持。"
+    },
+    {
+      "id": "Q1",
+      "baseline": {"outcome": "pass", "evidence": ["check-A0@1"]},
+      "candidate": {"outcome": "pass", "evidence": ["check-A1@1"]},
+      "comparison": "better",
+      "rationale": "实际对照主张—证据对应关系，候选修复已定位的段落衔接问题。"
+    }
+  ],
+  "decision": "promote",
+  "selected": "candidate",
+  "reason": "冻结标准下硬条件通过、没有已知退化，指定改进有实际审查证据。",
+  "budget_exhausted": false
+}

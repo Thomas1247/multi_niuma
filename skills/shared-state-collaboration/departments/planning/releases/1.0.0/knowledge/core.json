@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "contract-and-dependency-graph",
+  "version": "1.0.0",
+  "department": "planning",
+  "title": "合同先于依赖图",
+  "summary": "以可验收合同表达工作，再把真实数据消费与执行顺序分开建模。",
+  "content": "每个任务先写目标、适用硬约束及其原文出处、输入对象和用途、授权边界、工具、文件归属、验收证据及停止条件。执行图表示先后次序；对象依赖表示产物实际消费了哪些版本。两者不等价：一个先发生的任务未必是版本依赖；修复与审查可用不同轮次表达。合同或依赖更新应创建新版本，不回写历史运行。闭包只保证展开已登记关系，仍须人工检查语义消费是否漏登。不要凭标题相似自动制造依赖。",
+  "tags": [
+    "任务合同",
+    "DAG",
+    "实际消费"
+  ],
+  "applies_to": [
+    "多任务协作、版本依赖或交接",
+    "需要判断上游变化影响哪些产物"
+  ],
+  "not_for": [
+    "只有一个简单子步骤",
+    "没有实际消费证据的语义相似任务"
+  ],
+  "evidence_type": "literature",
+  "visibility": "reusable",
+  "sources": [
+    {
+      "title": "S01-MetaGPT",
+      "url": "https://arxiv.org/html/2308.00352v7",
+      "locator": "Mechanism and cited structured role products; scope and limits",
+      "snapshot_path": "../../../../../references/sources/S01-MetaGPT.md",
+      "snapshot_sha256": "6e4c72349560647ff1c54b45f4e28651c8f1f70d6f886a40553411c7eae9acf6"
+    }
+  ],
+  "downloads": [
+    {
+      "title": "原始资料入口（可选，由使用者自行获取）",
+      "url": "https://arxiv.org/pdf/2308.00352v7",
+      "purpose": "按任务需要由使用者手动查阅或下载原始资料；发布包不携带大型原文。",
+      "size": "未估算；以上游页面为准",
+      "license_status": "由使用者下载前核验上游许可；本Skill不代为下载或再分发",
+      "sha256": null
+    }
+  ]
+}

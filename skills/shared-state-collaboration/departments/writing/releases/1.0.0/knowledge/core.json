@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "evidence-linked-structure",
+  "version": "1.0.0",
+  "department": "writing",
+  "title": "先立证据结构再写正文",
+  "summary": "章节、主张、证据和限制逐项对应，避免摘要取代原始材料。",
+  "content": "写作前建立目标读者、交付形式和合同约束；按结论所需证据组织章节，逐项记录主张、来源版本与原文位置、适用前提和反例。摘要只用于导航，关键断言回查原文。信息不足时缩小主张或明确限制，不为流畅补造事实。跨轮修订保留原结论来源、失效条件与更新理由；引用格式完整不等于内容准确，文字质量也须按独立验收条件检查。",
+  "tags": [
+    "文档结构",
+    "论点证据",
+    "版本连续性"
+  ],
+  "applies_to": [
+    "报告、研究文档和跨轮交付",
+    "内容含多个来源和硬约束"
+  ],
+  "not_for": [
+    "无证据的事实陈述",
+    "把格式完整当作语义准确"
+  ],
+  "evidence_type": "design",
+  "visibility": "reusable",
+  "sources": [
+    {
+      "title": "S02-Agent-Skills",
+      "url": "https://agentskills.io/specification",
+      "locator": "Progressive disclosure and format scope; specification is not an effect evaluation",
+      "snapshot_path": "../../../../../references/sources/S02-Agent-Skills.md",
+      "snapshot_sha256": "2eb6555ddc62a9b45c495a052ad3be8426cf234e10fd7b9f6acfc01cf97780af"
+    }
+  ],
+  "downloads": [
+    {
+      "title": "原始资料入口（可选，由使用者自行获取）",
+      "url": "https://agentskills.io/specification",
+      "purpose": "按任务需要由使用者手动查阅或下载原始资料；发布包不携带大型原文。",
+      "size": "未估算；以上游页面为准",
+      "license_status": "由使用者下载前核验上游许可；本Skill不代为下载或再分发",
+      "sha256": null
+    }
+  ]
+}

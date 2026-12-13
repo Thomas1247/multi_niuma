@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "match-capacity-before-dispatch",
+  "version": "1.0.0",
+  "department": "hr",
+  "title": "派工先匹配真实容量",
+  "summary": "岗位名称不是代理能力；只有宿主可用工具、容量和边界确认后才派工。",
+  "content": "从合同验收项反推所需专长、独立性和实际工具，再查当前宿主能否提供这些能力及可用容量。岗位资料只是工作指导，不证明存在对应实例。把写权限和交付路径约定清楚；没有代理身份ACL时，这些是合作约定而非强制权限。独立审查须由不同且确实独立的实例执行；同实例换角色名不能满足。能力与任务不匹配或回执缺失时明确阻塞，而不是假报创建成功。",
+  "tags": [
+    "能力匹配",
+    "宿主容量",
+    "权限边界"
+  ],
+  "applies_to": [
+    "需要创建、绑定或恢复代理实例",
+    "任务需要独立执行或审查"
+  ],
+  "not_for": [
+    "当前实例可直接完成且无需委派",
+    "把技能包名称当作可调用API"
+  ],
+  "evidence_type": "literature",
+  "visibility": "reusable",
+  "sources": [
+    {
+      "title": "S04-LangGraph-Fault-Tolerance",
+      "url": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
+      "locator": "Retry/idempotency, missing acknowledgement and limitations",
+      "snapshot_path": "../../../../../references/sources/S04-LangGraph-Fault-Tolerance.md",
+      "snapshot_sha256": "a138293d2a97287ea2f8a9436690ab75684b147bf62a3c58f7edb6083e70f06e"
+    }
+  ],
+  "downloads": [
+    {
+      "title": "原始资料入口（可选，由使用者自行获取）",
+      "url": "https://docs.langchain.com/oss/python/langgraph/fault-tolerance",
+      "purpose": "按任务需要由使用者手动查阅或下载原始资料；发布包不携带大型原文。",
+      "size": "未估算；以上游页面为准",
+      "license_status": "由使用者下载前核验上游许可；本Skill不代为下载或再分发",
+      "sha256": null
+    }
+  ]
+}

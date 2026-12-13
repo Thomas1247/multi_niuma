@@ -1,0 +1,10 @@
+id,type,title,version_or_date,checked_at,card
+S01,paper,MetaGPT,v7 2024-11-01,2026-12-08,sources/S01-MetaGPT.md
+S02,specification,Agent Skills Specification,dynamic,2026-12-08,sources/S02-Agent-Skills.md
+S03,official-doc,LangGraph Checkpointers,dynamic,2026-12-08,sources/S03-LangGraph-Checkpointers.md
+S04,official-doc,LangGraph Fault tolerance,dynamic,2026-12-08,sources/S04-LangGraph-Fault-Tolerance.md
+S05,official-doc,CrewAI Flows,v1.15.50 documentation,2026-12-08,sources/S05-CrewAI-Flows.md
+S06,excluded-candidate,Microsoft Agent Framework Checkpoints,final fetch 404,2026-12-08,sources/S06-Microsoft-Checkpoints.md
+S07,paper,Voyager,v2 2023-10-19,2026-12-08,sources/S07-Voyager.md
+S08,official-doc,SQLite Atomic Commit,dynamic,2026-12-08,sources/S08-SQLite-Atomic-Commit.md
+S09,paper,Towards a Science of Scaling Agent Systems,v3 2026-04-08,2026-12-08,sources/S09-Scaling-Agent-Systems.md

@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-08",
+  "source": "F:\\杂七杂八\\多智能体协同Skill方案-2026-12-07\\skills\\shared-state-collaboration",
+  "target": "C:\\Users\\46813\\.codex\\skills\\shared-state-collaboration",
+  "count": 53,
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "6294E13F3A36CAFDB878C8B878128B579AFC40D0E8C534D19863FE350DEC736E"
+    },
+    {
+      "path": "agents\\openai.yaml",
+      "sha256": "B648650B08C326BCAB38F643418612FF5A1D8F3658F2927F5DAB04D735A826DF"
+    },
+    {
+      "path": "assets\\records.md",
+      "sha256": "8082864D834C0AAD4DAA4030FFC066C2F2DA90D0BB892FC77D4CFF829EDB8B07"
+    },
+    {
+      "path": "departments\\errata.json",
+      "sha256": "9FF2601A8F87061EF270380D1405B0B8372B1237E62323019E07E1CB7CA86CC2"
+    },
+    {
+      "path": "departments\\archive\\errata.json",
+      "sha256": "24CFCB9F5A0355B36A9A47799BEACA2EA881AC7C195584CB88708E4805E07321"
+    },
+    {
+      "path": "departments\\archive\\releases\\1.0.0\\cases.md",
+      "sha256": "F9505B8BA6A915E7F646A4C1FBD6BF4AE254DBADAFB7D09A19D94DCA435F4020"
+    },
+    {
+      "path": "departments\\archive\\releases\\1.0.0\\package.json",
+      "sha256": "DBEEB3B447E6E1D174F769781FA826F220792AE40B2806D3E98E5F7A06E6EFE6"
+    },
+    {
+      "path": "departments\\archive\\releases\\1.0.0\\workflow.md",
+      "sha256": "B0C0699F644810A3A4E2B0B0D0FE358D40C17DF35D3BB2DDA0C51E92C6C0E784"
+    },
+    {
+      "path": "departments\\coordination\\errata.json",
+      "sha256": "46F1B8A47E7BBBAC365EEB9D6F8947FE9C00DC023757703E3D9DD4E0F93D4E0B"
+    },
+    {
+      "path": "departments\\coordination\\releases\\1.0.0\\cases.md",
+      "sha256": "5C0C4E2B748F616D85D70EF503793C8A22B8A169053F3105135E6298538C072D"
+    },
+    {
+      "path": "departments\\coordination\\releases\\1.0.0\\package.json",
+      "sha256": "E01C70E5A70132F1A7DA6ECC1166F3957B8B4E4C8ACD08B6D4837F515E962F7B"
+    },
+    {
+      "path": "departments\\coordination\\releases\\1.0.0\\workflow.md",
+      "sha256": "E093A996EC1C1BB79A2C41533D3195E98A71DE297B844879F4D4FF1C3559A3D4"
+    },
+    {
+      "path": "departments\\engineering\\errata.json",
+      "sha256": "D9F14355488FA2AEFFFAA7AADCE52618864DF11975F4AE0396BE65F589A9128D"
+    },
+    {
+      "path": "departments\\engineering\\releases\\1.0.0\\cases.md",
+      "sha256": "BE3EA486B38AC3A49243684EF17E0267B349A1221770A2E883D6DF96E480E65D"
+    },
+    {
+      "path": "departments\\engineering\\releases\\1.0.0\\package.json",
+      "sha256": "D5BBC3BBC2EB9CFDC5FFB18747223FB5BE19B0FC4311BCACB759F860D6671BEF"
+    },
+    {
+      "path": "departments\\engineering\\releases\\1.0.0\\workflow.md",
+      "sha256": "6EE66CDAC354C9EC6F1A5071994C54DF0F95AAF619A5BD32D5C5E07361D31DB5"
+    },
+    {
+      "path": "departments\\hr\\errata.json",
+      "sha256": "B4349702EBD1F6798F28800D0620B39D23D31EC024DAE9EB8E041D0D1107F6F7"
+    },
+    {
+      "path": "departments\\hr\\releases\\1.0.0\\cases.md",
+      "sha256": "4A8201F2A2B95F7AF792B48A04ABDEB142C01AECEF9CD4CC7C642451DBF9658A"
+    },
+    {
+      "path": "departments\\hr\\releases\\1.0.0\\package.json",
+      "sha256": "51FEA949EDD092117FBF07A807A61E45D4DD2A22717C065E97FC44D1B9346E73"
+    },
+    {
+      "path": "departments\\hr\\releases\\1.0.0\\workflow.md",
+      "sha256": "E92722AC7B7B500943A90696D11090F955BFD2E750E32461FF51199A24EBCA61"
+    },
+    {
+      "path": "departments\\planning\\errata.json",
+      "sha256": "178C6C367F019DC546EADAAE5587EB2AC923F1CB7E79C8F0E341A126E14C43A8"
+    },
+    {
+      "path": "departments\\planning\\releases\\1.0.0\\cases.md",
+      "sha256": "DDCADE1628BC87ACE2709A2196CD34B38AE5E0B15063C50B9A4EB1C1B50648B2"
+    },
+    {
+      "path": "departments\\planning\\releases\\1.0.0\\package.json",
+      "sha256": "282BAD1C6B3674BD34F5E89B9005775A250A63A36EA78DD388E508E8C6C2CE0F"
+    },
+    {
+      "path": "departments\\planning\\releases\\1.0.0\\workflow.md",
+      "sha256": "97625CF5581267982B0FE39DD85C3699121F188C215B8D545123B2BC370233D9"
+    },
+    {
+      "path": "departments\\research\\errata.json",
+      "sha256": "63CF81D2BD5910A19940CA8087E6A82971CEC4B18365385C9767A0AC4766FA59"
+    },
+    {
+      "path": "departments\\research\\releases\\1.0.0\\cases.md",
+      "sha256": "A3AA58FF323E3E5D4A233926D3319DCC9EABBD5D3A702487C59078107150D9C2"
+    },
+    {
+      "path": "departments\\research\\releases\\1.0.0\\package.json",
+      "sha256": "56300BF20B3F4A91E4DA52EF9BEE2EF48BC34DFA92BC73967D3EB2BBAE9D7F49"
+    },
+    {
+      "path": "departments\\research\\releases\\1.0.0\\workflow.md",
+      "sha256": "F89C24B2BDB656D44B3C8E512B3F9D1C2279D327F22A676958449C3AAB74A4B2"
+    },
+    {
+      "path": "departments\\verification\\errata.json",
+      "sha256": "442BDD9DE68B73B0A6455BF5E0A651190D5CE200F73CFD3A509AC82ACE866AB0"
+    },
+    {
+      "path": "departments\\verification\\releases\\1.0.0\\cases.md",
+      "sha256": "1FA935FCF6B333E598202EFEA60489DB9B58473159ACC93E72191F8BC85808B6"
+    },
+    {
+      "path": "departments\\verification\\releases\\1.0.0\\package.json",
+      "sha256": "C85ACF0A23268FCA344E3312AC08A7177F1CFF63369BD5D78990BD65F33D2D52"
+    },
+    {
+      "path": "departments\\verification\\releases\\1.0.0\\workflow.md",
+      "sha256": "CA32E8DD25098153DAE5311A61CFC08AC5B17CF5D46E25568609ED66E34E8522"
+    },
+    {
+      "path": "departments\\writing\\errata.json",
+      "sha256": "FCA414A81EB32B5FE864112A45F01C6FA897F903A8C2D0F318B0F70498FB8F29"
+    },
+    {
+      "path": "departments\\writing\\releases\\1.0.0\\cases.md",
+      "sha256": "CE8D313983BA484A0FC67FE6ADCC6A5E32D212FBE38B756AFBA9DEB889104CB4"
+    },
+    {
+      "path": "departments\\writing\\releases\\1.0.0\\package.json",
+      "sha256": "BA79333F7C47AE4EA43875B4D69F1D54B57727653E6DD6BB4EADD5992EE27820"
+    },
+    {
+      "path": "departments\\writing\\releases\\1.0.0\\workflow.md",
+      "sha256": "1ED9F2448354C9EEAD2EA8E2CDC1BB930A9F5F56F2D9CF92BA9E19C97A5588B7"
+    },
+    {
+      "path": "references\\codex-adapter.md",
+      "sha256": "C24E7E4FCAA7C592A64B4393C49E3904245F7309805AECF00DC2D71799CAF700"
+    },
+    {
+      "path": "references\\memory-context.md",
+      "sha256": "6ADEB1B77BD8DCFC1E544F6CA070B5CE87EC42A4BB05DA068C251599CCF4A133"
+    },
+    {
+      "path": "references\\package-lifecycle.md",
+      "sha256": "9D98A445C8E8CC65F695DF5F2FFA7102E127D1BBA916794017E21B82E6D84B58"
+    },
+    {
+      "path": "references\\protocol.md",
+      "sha256": "5D7A1A9E081E6C5BC2550BA0EC4C67FA396D079E44378DC00557F1BD125E3C3E"
+    },
+    {
+      "path": "references\\state-tool.md",
+      "sha256": "618F438CC8111226B78FCA15E124F5445FC5551467E23B669AAF7EB80E6F6861"
+    },
+    {
+      "path": "references\\validation.md",
+      "sha256": "0ADA3D7C032F44A0824C21A8865312A6D346A38CE29309918285D8AF839DB645"
+    },
+    {
+      "path": "references\\sources\\S01-MetaGPT.md",
+      "sha256": "6E4C72349560647FF1C54B45F4E28651C8F1F70D6F886A40553411C7EAE9ACF6"
+    },
+    {
+      "path": "references\\sources\\S02-Agent-Skills.md",
+      "sha256": "2EB6555DDC62A9B45C495A052AD3BE8426CF234E10FD7B9F6ACFC01CF97780AF"
+    },
+    {
+      "path": "references\\sources\\S03-LangGraph-Checkpointers.md",
+      "sha256": "D3940A38BADFE08C81E7F8E6B5557CD051A0D4A38DB9D6BAD3532F8DB9740DA8"
+    },
+    {
+      "path": "references\\sources\\S04-LangGraph-Fault-Tolerance.md",
+      "sha256": "A138293D2A97287EA2F8A9436690AB75684B147BF62A3C58F7EDB6083E70F06E"
+    },
+    {
+      "path": "references\\sources\\S05-CrewAI-Flows.md",
+      "sha256": "99D8CBB99A3E1367FD9029DBFF01C1FC0F2D4430B75959DA1989996DD358C29E"
+    },
+    {
+      "path": "references\\sources\\S07-Voyager.md",
+      "sha256": "58AC2B3192F7E002392721AC7998CF3C19615A6187D33861221023D787E23280"
+    },
+    {
+      "path": "references\\sources\\S08-SQLite-Atomic-Commit.md",
+      "sha256": "C2641ED46E3B90D7C14A4BE4147A8F89DAED76B4A285121DD68C4A1545688DDE"
+    },
+    {
+      "path": "references\\sources\\S09-Scaling-Agent-Systems.md",
+      "sha256": "4220C4CC61552008ABA077609A0240E4E1E59380781E6C43A385A06C0B2A3CC2"
+    },
+    {
+      "path": "scripts\\team_state.py",
+      "sha256": "59AEEE5B7507BCACEED86912EE1C501ABAB150D7D1D24742A37BD78D7388F5B0"
+    },
+    {
+      "path": "tests\\test_skill_layout.py",
+      "sha256": "20253BCE2CB03127C2E6E3B58C6E829877FE7CA40705A575058B56582B212F7E"
+    },
+    {
+      "path": "tests\\test_team_state.py",
+      "sha256": "A24B841CEDAD9ACA2B02B0CF056C415C9564ED31155168EB9BA011003E801B7D"
+    }
+  ]
+}

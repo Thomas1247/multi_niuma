@@ -1,0 +1,61 @@
+{
+  "run_id": "r03",
+  "group": "multi",
+  "start_utc": "2026-12-10T01:44:21+00:00",
+  "end_utc": "2026-12-10T02:15:14.644145+00:00",
+  "elapsed_seconds": 1853.644145,
+  "token_usage": "unknown",
+  "final_hashes": {
+    "dependency.json": "51cd01df392dbb0f14a0397607b5de06f810f1b63587f5f33fd292e27ff54015",
+    "evidence.json": "f18272079668f47743fcb3a7859e7f0480e28d000d5844350406217e2385ecc4",
+    "ledger.py": "b39b7ea1bd25013d9150f6b217f29c895ee45b2195ee572bb359844e27ed4376"
+  },
+  "generation": 39,
+  "protocol": {
+    "real_spawn": true,
+    "fork_turns_none": true,
+    "model_override": false,
+    "reasoning_override": false,
+    "max_parallel_workers": 2,
+    "start_ack_before_execute": true,
+    "independent_review": true,
+    "semantic_coordinator_edits": false,
+    "network_used": false,
+    "all_operations_completed": true,
+    "all_workers_stopped": true,
+    "current_state_check_ok": true,
+    "incidental_host_inventory_exposure": true
+  },
+  "sanitization": "Public snapshot/state-check/host-events replace individual path prefixes with OUTPUT_DIR/TASKS_DIR/SKILL_DIR/PRIVATE_STATE; original state remains PRIVATE_STATE.",
+  "limitations": [
+    "No hidden evaluator was read or executed.",
+    "No model/token metering available; token usage is unknown.",
+    "Cooperative scopes are not file ACLs; native receipts are not strong authentication.",
+    "A host-wide agent inventory incidentally returned an outer completed release audit summary; it was not requested as task material or used for solving, and contained no task answers or hidden evaluator data."
+  ],
+  "id": "r03",
+  "replicate": 2,
+  "instance": "/root/r03_multi",
+  "started_at_utc": "2026-12-10T01:44:21+00:00",
+  "ended_at_utc": "2026-12-10T02:15:14.644145+00:00",
+  "final": "benchmarks/runs/r03/final",
+  "files": [
+    {
+      "path": "benchmarks/runs/r03/final/dependency.json",
+      "sha256": "51cd01df392dbb0f14a0397607b5de06f810f1b63587f5f33fd292e27ff54015"
+    },
+    {
+      "path": "benchmarks/runs/r03/final/evidence.json",
+      "sha256": "f18272079668f47743fcb3a7859e7f0480e28d000d5844350406217e2385ecc4"
+    },
+    {
+      "path": "benchmarks/runs/r03/final/ledger.py",
+      "sha256": "b39b7ea1bd25013d9150f6b217f29c895ee45b2195ee572bb359844e27ed4376"
+    },
+    {
+      "path": "benchmarks/runs/r03/final/self-check.md",
+      "sha256": "fa0f0c125a4523e0298fd4dafc019e9fdc6cdc1be10eb46ee592cca004d22232"
+    }
+  ],
+  "metadata_amendment": "Root mechanically copied run-root self-check.md into final/self-check.md after answer freeze for a uniform archive layout; three scored answers and end timestamp unchanged."
+}

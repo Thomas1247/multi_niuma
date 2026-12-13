@@ -1,0 +1,9 @@
+{
+  "generation": 4,
+  "epoch": 1,
+  "result": {
+    "operation": "host-smoke-op",
+    "warnings": [],
+    "initial_permission": "READ_ONLY_WAIT"
+  }
+}

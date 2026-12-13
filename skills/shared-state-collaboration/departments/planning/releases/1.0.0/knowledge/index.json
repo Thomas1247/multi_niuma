@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "department": "planning",
+  "package_version": "1.0.0",
+  "cards": [
+    {
+      "id": "contract-and-dependency-graph",
+      "version": "1.0.0",
+      "path": "core.json",
+      "sha256": "f393d7ede939940d62f0098f30ef7a3c58bd6cdfe206bd8c37e8fa7fef29befa"
+    }
+  ]
+}

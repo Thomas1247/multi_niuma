@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "department": "verification",
+  "package_version": "1.0.0",
+  "cards": [
+    {
+      "id": "independent-evidence-check",
+      "version": "1.0.0",
+      "path": "core.json",
+      "sha256": "8b7dcd0fa3d7608e9a5926d3d014c07591caff4d02e18caa64bc5b728ee2a577"
+    }
+  ]
+}

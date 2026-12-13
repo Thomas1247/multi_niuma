@@ -1,0 +1,18 @@
+{
+  "phase": "baseline",
+  "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+  "checks": [
+    {
+      "name": "behavior",
+      "command_argv": [
+        "PYTHON_EXECUTABLE",
+        "-B",
+        "OUTPUT_DIR\\work\\ledger\\A1\\checks\\check_ledger.py"
+      ],
+      "started_utc": "2026-12-10T01:54:02.875655+00:00",
+      "finished_utc": "2026-12-10T01:54:02.957102+00:00",
+      "exit_code": 1,
+      "output": "evidence/baseline-behavior-output.txt"
+    }
+  ]
+}

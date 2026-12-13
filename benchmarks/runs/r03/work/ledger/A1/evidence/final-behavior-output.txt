@@ -1,0 +1,21 @@
+test_conflicting_replay (__main__.LedgerChecks.test_conflicting_replay) ... ok
+test_decimal_spellings_and_whitespace (__main__.LedgerChecks.test_decimal_spellings_and_whitespace) ... ok
+test_empty_and_all_accounts_retained (__main__.LedgerChecks.test_empty_and_all_accounts_retained) ... ok
+test_huge_integers_exact_cents_and_context_independence (__main__.LedgerChecks.test_huge_integers_exact_cents_and_context_independence) ... ok
+test_invalid_amounts_in_both_positions (__main__.LedgerChecks.test_invalid_amounts_in_both_positions) ... ok
+test_invalid_outer_shapes (__main__.LedgerChecks.test_invalid_outer_shapes) ... ok
+test_missing_and_invalid_fields (__main__.LedgerChecks.test_missing_and_invalid_fields) ... ok
+test_more_than_interpreter_decimal_conversion_limit (__main__.LedgerChecks.test_more_than_interpreter_decimal_conversion_limit) ... ok
+test_nonempty_names_and_extra_fields (__main__.LedgerChecks.test_nonempty_names_and_extra_fields) ... ok
+test_normalized_replay_once_without_rechecking_spent_funds (__main__.LedgerChecks.test_normalized_replay_once_without_rechecking_spent_funds) ... ok
+test_ordered_funding_and_late_failure (__main__.LedgerChecks.test_ordered_funding_and_late_failure) ... ok
+test_replay_fields_validated_before_deduplication (__main__.LedgerChecks.test_replay_fields_validated_before_deduplication) ... ok
+test_seeded_conservation_and_replay_sequences (__main__.LedgerChecks.test_seeded_conservation_and_replay_sequences) ... ok
+test_self_transfers_require_funds (__main__.LedgerChecks.test_self_transfers_require_funds) ... ok
+test_transfer_must_be_strictly_positive (__main__.LedgerChecks.test_transfer_must_be_strictly_positive) ... ok
+test_unknown_accounts (__main__.LedgerChecks.test_unknown_accounts) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.049s
+
+OK

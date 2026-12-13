@@ -1,0 +1,25 @@
+{
+  "before": {
+    "SKILL.md": "c67188fe4b764f8ff3ae3c494330af0d47287de1e3bc4b78cd09858c1e0553cb",
+    "references/iterative-improvement.md": "b3610dc1ee1c802256dc62c1a3df1765a853550c590c073edf9dd88d875d9889",
+    "references/iteration-check.md": "9d2e46eb79f93be90d2e162e8bafbe84cc48ee73bed536444e45d3e3867d1532",
+    "references/state-tool.md": "618f438cc8111226b78fca15e124f5445fc5551467e23b669aaf7eb80e6f6861",
+    "references/protocol.md": "f79574a210a7f82b22f4fbd75344c7caa08901e15da0fc399e5ec63fa34be885",
+    "references/memory-context.md": "a61ab3f56f41c31c7b266c652e0f830ec102ce407f75b8c35d2897454977026b",
+    "references/codex-adapter.md": "c24e7e4fcaa7c592a64b4393c49e3904245f7309805aecf00dc2d71799caf700",
+    "scripts/team_state.py": "59aeee5b7507bcaceed86912ee1c501abab150d7d1d24742a37bd78d7388f5b0",
+    "scripts/iteration_check.py": "17ff2baa0c42523f2bade43d02c514b62a3ae6ea858ca05fe5d1a44f921d7f1d"
+  },
+  "after": {
+    "SKILL.md": "c67188fe4b764f8ff3ae3c494330af0d47287de1e3bc4b78cd09858c1e0553cb",
+    "references/iterative-improvement.md": "b3610dc1ee1c802256dc62c1a3df1765a853550c590c073edf9dd88d875d9889",
+    "references/iteration-check.md": "9d2e46eb79f93be90d2e162e8bafbe84cc48ee73bed536444e45d3e3867d1532",
+    "references/state-tool.md": "618f438cc8111226b78fca15e124f5445fc5551467e23b669aaf7eb80e6f6861",
+    "references/protocol.md": "f79574a210a7f82b22f4fbd75344c7caa08901e15da0fc399e5ec63fa34be885",
+    "references/memory-context.md": "a61ab3f56f41c31c7b266c652e0f830ec102ce407f75b8c35d2897454977026b",
+    "references/codex-adapter.md": "c24e7e4fcaa7c592a64b4393c49e3904245f7309805aecf00dc2d71799caf700",
+    "scripts/team_state.py": "59aeee5b7507bcaceed86912ee1c501abab150d7d1d24742a37bd78d7388f5b0",
+    "scripts/iteration_check.py": "17ff2baa0c42523f2bade43d02c514b62a3ae6ea858ca05fe5d1a44f921d7f1d"
+  },
+  "unchanged_during_run": true
+}

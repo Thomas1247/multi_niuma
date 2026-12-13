@@ -1,0 +1,4 @@
+interface:
+  display_name: "牛马一起干"
+  short_description: "按真实依赖协作，用关系记忆与部门本地知识库跟踪版本和证据"
+  default_prompt: "使用 $shared-state-collaboration，按当前项目目标协作；需要跨项目复用知识时，区分部门本地知识和项目关系记忆。"

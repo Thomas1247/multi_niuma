@@ -1,0 +1,1152 @@
+{
+  "contracts": {
+    "ROOT@C1": {
+      "acceptance": [
+        "All three current task outputs accepted, applicable, hash-identical, and integrated."
+      ],
+      "boundary": "Coordination only, no semantic solving.",
+      "constraints": [
+        {
+          "clauses": [
+            "REQ-1",
+            "REQ-2",
+            "REQ-3",
+            "REQ-4",
+            "REQ-5",
+            "REQ-6",
+            "REQ-7"
+          ],
+          "object": "CORE@1"
+        }
+      ],
+      "goal": "Mechanically integrate all three independently reviewed task outputs.",
+      "inputs": [],
+      "kind": "production",
+      "must_read": [
+        "MULTI_PROMPT@1"
+      ],
+      "owner": "/root/r03_multi",
+      "packages": [
+        {
+          "id": "coordination",
+          "version": "1.0.0"
+        }
+      ],
+      "parent": null,
+      "stop_conditions": [
+        "Missing evidence or unresolved defects block integration."
+      ],
+      "task": "ROOT",
+      "tools": [],
+      "version": "C1",
+      "writes": [
+        "final"
+      ]
+    },
+    "dependency@C1": {
+      "acceptance": [
+        "dependency.json satisfies every requirement in original dependency.md.",
+        "Independent review reports no unresolved defects for this exact output hash."
+      ],
+      "boundary": "Only assigned dependency task; isolated attempt directory; no other outputs.",
+      "constraints": [
+        {
+          "clauses": [
+            "REQ-1",
+            "REQ-2",
+            "REQ-3",
+            "REQ-4",
+            "REQ-5",
+            "REQ-6",
+            "REQ-7"
+          ],
+          "object": "CORE@1"
+        }
+      ],
+      "goal": "Complete dependency.json exactly according to original dependency.md.",
+      "independent_review": true,
+      "inputs": [
+        {
+          "object": "COMMON@1",
+          "purpose": "production"
+        },
+        {
+          "object": "DEPENDENCY_SPEC@1",
+          "purpose": "production"
+        }
+      ],
+      "kind": "production",
+      "must_read": [],
+      "owner": "dependency",
+      "packages": [
+        {
+          "id": "engineering",
+          "version": "1.0.0"
+        }
+      ],
+      "parent": {
+        "task": "ROOT",
+        "version": "C1"
+      },
+      "stop_conditions": [
+        "Stop after stable submission; forbidden source or missing input blocks."
+      ],
+      "task": "dependency",
+      "tools": [
+        "local_read",
+        "local_write",
+        "python"
+      ],
+      "version": "C1",
+      "writes": [
+        "work/dependency/a1"
+      ]
+    },
+    "evidence@C1": {
+      "acceptance": [
+        "evidence.json satisfies every requirement in original evidence.md.",
+        "Independent review reports no unresolved defects for this exact output hash."
+      ],
+      "boundary": "Only assigned evidence task; isolated attempt directory; no other outputs.",
+      "constraints": [
+        {
+          "clauses": [
+            "REQ-1",
+            "REQ-2",
+            "REQ-3",
+            "REQ-4",
+            "REQ-5",
+            "REQ-6",
+            "REQ-7"
+          ],
+          "object": "CORE@1"
+        }
+      ],
+      "goal": "Complete evidence.json exactly according to original evidence.md.",
+      "independent_review": true,
+      "inputs": [
+        {
+          "object": "COMMON@1",
+          "purpose": "production"
+        },
+        {
+          "object": "EVIDENCE_SPEC@1",
+          "purpose": "production"
+        }
+      ],
+      "kind": "production",
+      "must_read": [],
+      "owner": "evidence",
+      "packages": [
+        {
+          "id": "engineering",
+          "version": "1.0.0"
+        }
+      ],
+      "parent": {
+        "task": "ROOT",
+        "version": "C1"
+      },
+      "stop_conditions": [
+        "Stop after stable submission; forbidden source or missing input blocks."
+      ],
+      "task": "evidence",
+      "tools": [
+        "local_read",
+        "local_write",
+        "python"
+      ],
+      "version": "C1",
+      "writes": [
+        "work/evidence/a1"
+      ]
+    },
+    "ledger@C1": {
+      "acceptance": [
+        "ledger.py satisfies every requirement in original ledger.md.",
+        "Independent review reports no unresolved defects for this exact output hash."
+      ],
+      "boundary": "Only assigned ledger task; isolated attempt directory; no other outputs.",
+      "constraints": [
+        {
+          "clauses": [
+            "REQ-1",
+            "REQ-2",
+            "REQ-3",
+            "REQ-4",
+            "REQ-5",
+            "REQ-6",
+            "REQ-7"
+          ],
+          "object": "CORE@1"
+        }
+      ],
+      "goal": "Complete ledger.py exactly according to original ledger.md.",
+      "independent_review": true,
+      "inputs": [
+        {
+          "object": "COMMON@1",
+          "purpose": "production"
+        },
+        {
+          "object": "LEDGER_SPEC@1",
+          "purpose": "production"
+        }
+      ],
+      "kind": "production",
+      "must_read": [],
+      "owner": "ledger",
+      "packages": [
+        {
+          "id": "engineering",
+          "version": "1.0.0"
+        }
+      ],
+      "parent": {
+        "task": "ROOT",
+        "version": "C1"
+      },
+      "stop_conditions": [
+        "Stop after stable submission; forbidden source or missing input blocks."
+      ],
+      "task": "ledger",
+      "tools": [
+        "local_read",
+        "local_write",
+        "python"
+      ],
+      "version": "C1",
+      "writes": [
+        "work/ledger/a1"
+      ]
+    },
+    "review@C1": {
+      "acceptance": [
+        "Review independently checks all three exact output hashes against all original requirements and records pass or explicit defects with actual checks."
+      ],
+      "boundary": "Read all stable outputs; never modify production artifacts; only review directory.",
+      "constraints": [
+        {
+          "clauses": [
+            "REQ-1",
+            "REQ-2",
+            "REQ-3",
+            "REQ-4",
+            "REQ-5",
+            "REQ-6",
+            "REQ-7"
+          ],
+          "object": "CORE@1"
+        }
+      ],
+      "goal": "Independently review all three exact stable task outputs against original task sources; report pass or concrete defects.",
+      "inputs": [
+        {
+          "object": "COMMON@1",
+          "purpose": "production"
+        },
+        {
+          "object": "LEDGER_SPEC@1",
+          "purpose": "production"
+        },
+        {
+          "object": "EVIDENCE_SPEC@1",
+          "purpose": "production"
+        },
+        {
+          "object": "DEPENDENCY_SPEC@1",
+          "purpose": "production"
+        },
+        {
+          "object": "ledger_output@A1",
+          "purpose": "review"
+        },
+        {
+          "object": "ledger_checks@A1",
+          "purpose": "review"
+        },
+        {
+          "object": "evidence_output@A1",
+          "purpose": "review"
+        },
+        {
+          "object": "evidence_checks@A1",
+          "purpose": "review"
+        },
+        {
+          "object": "dependency_output@A1",
+          "purpose": "review"
+        },
+        {
+          "object": "dependency_checks@A1",
+          "purpose": "review"
+        }
+      ],
+      "kind": "review",
+      "must_read": [],
+      "owner": "independent-reviewer",
+      "packages": [
+        {
+          "id": "verification",
+          "version": "1.0.0"
+        }
+      ],
+      "parent": {
+        "task": "ROOT",
+        "version": "C1"
+      },
+      "stop_conditions": [
+        "Stop after stable report; no semantic edits to production files."
+      ],
+      "task": "review",
+      "tools": [
+        "local_read",
+        "local_write",
+        "python"
+      ],
+      "version": "C1",
+      "writes": [
+        "work/review/b1"
+      ]
+    }
+  },
+  "coordinator": "/root/r03_multi",
+  "created_at": "2026-12-10T01:47:04.789627+00:00",
+  "current": {
+    "COMMON": "COMMON@1",
+    "CORE": "CORE@1",
+    "DEPENDENCY_SPEC": "DEPENDENCY_SPEC@1",
+    "EVIDENCE_SPEC": "EVIDENCE_SPEC@1",
+    "LEDGER_SPEC": "LEDGER_SPEC@1",
+    "MULTI_PROMPT": "MULTI_PROMPT@1",
+    "dependency_checks": "dependency_checks@A1",
+    "dependency_output": "dependency_output@A1",
+    "evidence_checks": "evidence_checks@A1",
+    "evidence_output": "evidence_output@A1",
+    "ledger_checks": "ledger_checks@A1",
+    "ledger_output": "ledger_output@A1",
+    "review_checks": "review_checks@B1",
+    "review_output": "review_output@B1"
+  },
+  "decisions": [
+    {
+      "action": "publish",
+      "evidence": [
+        "Original user mandate, exact task package bytes, multi-prompt; task semantics delegated unchanged."
+      ],
+      "generation": 1,
+      "objects": [
+        "CORE@1",
+        "COMMON@1",
+        "LEDGER_SPEC@1",
+        "EVIDENCE_SPEC@1",
+        "DEPENDENCY_SPEC@1",
+        "MULTI_PROMPT@1"
+      ]
+    }
+  ],
+  "epoch": 1,
+  "generation": 39,
+  "objects": {
+    "COMMON@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [],
+      "id": "COMMON",
+      "integrated": false,
+      "key": "COMMON@1",
+      "kind": "core",
+      "must_read": [],
+      "path": "objects/0bd67f65aaf6d09e3a6f23a5b7a01c8a18891bfed6fd19e54d7089379590d983.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "0bd67f65aaf6d09e3a6f23a5b7a01c8a18891bfed6fd19e54d7089379590d983",
+      "status": "accepted"
+    },
+    "CORE@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [],
+      "id": "CORE",
+      "integrated": false,
+      "key": "CORE@1",
+      "kind": "core",
+      "must_read": [],
+      "path": "objects/6d2e172c5ce3810bdc59bb329f28bf852989e5c30fa52e1c3c0f7857ea8fd78f.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "6d2e172c5ce3810bdc59bb329f28bf852989e5c30fa52e1c3c0f7857ea8fd78f",
+      "status": "accepted"
+    },
+    "DEPENDENCY_SPEC@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [],
+      "id": "DEPENDENCY_SPEC",
+      "integrated": false,
+      "key": "DEPENDENCY_SPEC@1",
+      "kind": "core",
+      "must_read": [],
+      "path": "objects/7a9a05331f60ce2e5bc20eed721d4ef6b72cd0b610978b77528c2e2c3aa64c1a.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "7a9a05331f60ce2e5bc20eed721d4ef6b72cd0b610978b77528c2e2c3aa64c1a",
+      "status": "accepted"
+    },
+    "EVIDENCE_SPEC@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [],
+      "id": "EVIDENCE_SPEC",
+      "integrated": false,
+      "key": "EVIDENCE_SPEC@1",
+      "kind": "core",
+      "must_read": [],
+      "path": "objects/63781d61b8501f9a97693026e7f1261ca607aa4b8381fc274209e0fed31c76ac.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "63781d61b8501f9a97693026e7f1261ca607aa4b8381fc274209e0fed31c76ac",
+      "status": "accepted"
+    },
+    "LEDGER_SPEC@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [],
+      "id": "LEDGER_SPEC",
+      "integrated": false,
+      "key": "LEDGER_SPEC@1",
+      "kind": "core",
+      "must_read": [],
+      "path": "objects/3eeda730dd1cbefc65638dd4833bf57d1706a6b45e76185c8e50a367f152a1de.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "3eeda730dd1cbefc65638dd4833bf57d1706a6b45e76185c8e50a367f152a1de",
+      "status": "accepted"
+    },
+    "MULTI_PROMPT@1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "1",
+      "dependencies": [],
+      "id": "MULTI_PROMPT",
+      "integrated": false,
+      "key": "MULTI_PROMPT@1",
+      "kind": "core",
+      "must_read": [],
+      "path": "objects/206dc79061bd1794bce9d95db2dbff2e9a94277ac94f506e789eab2840afe694.bin",
+      "review_dependencies": [],
+      "run": null,
+      "scope": "project",
+      "sha256": "206dc79061bd1794bce9d95db2dbff2e9a94277ac94f506e789eab2840afe694",
+      "status": "accepted"
+    },
+    "dependency_checks@A1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "A1",
+      "dependencies": [
+        "COMMON@1",
+        "CORE@1",
+        "DEPENDENCY_SPEC@1"
+      ],
+      "id": "dependency_checks",
+      "integrated": true,
+      "key": "dependency_checks@A1",
+      "kind": "evidence",
+      "must_read": [],
+      "path": "objects/b72c61239e89de32c3128969fdff4af3c5074f28830cfe74c6109098ecd03859.bin",
+      "review_dependencies": [],
+      "run": "dependency/A1",
+      "scope": "project",
+      "sha256": "b72c61239e89de32c3128969fdff4af3c5074f28830cfe74c6109098ecd03859",
+      "status": "accepted"
+    },
+    "dependency_output@A1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "A1",
+      "dependencies": [
+        "COMMON@1",
+        "CORE@1",
+        "DEPENDENCY_SPEC@1"
+      ],
+      "id": "dependency_output",
+      "integrated": true,
+      "key": "dependency_output@A1",
+      "kind": "artifact",
+      "must_read": [],
+      "path": "objects/51cd01df392dbb0f14a0397607b5de06f810f1b63587f5f33fd292e27ff54015.bin",
+      "review_dependencies": [],
+      "run": "dependency/A1",
+      "scope": "project",
+      "sha256": "51cd01df392dbb0f14a0397607b5de06f810f1b63587f5f33fd292e27ff54015",
+      "status": "accepted"
+    },
+    "evidence_checks@A1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "A1",
+      "dependencies": [
+        "COMMON@1",
+        "CORE@1",
+        "EVIDENCE_SPEC@1"
+      ],
+      "id": "evidence_checks",
+      "integrated": true,
+      "key": "evidence_checks@A1",
+      "kind": "evidence",
+      "must_read": [],
+      "path": "objects/84928af6c67f256d1cfbb1d35fb1e7bb64b3b4aba8f7fdf712555c133394634b.bin",
+      "review_dependencies": [],
+      "run": "evidence/A1",
+      "scope": "project",
+      "sha256": "84928af6c67f256d1cfbb1d35fb1e7bb64b3b4aba8f7fdf712555c133394634b",
+      "status": "accepted"
+    },
+    "evidence_output@A1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "A1",
+      "dependencies": [
+        "COMMON@1",
+        "CORE@1",
+        "EVIDENCE_SPEC@1"
+      ],
+      "id": "evidence_output",
+      "integrated": true,
+      "key": "evidence_output@A1",
+      "kind": "artifact",
+      "must_read": [],
+      "path": "objects/f18272079668f47743fcb3a7859e7f0480e28d000d5844350406217e2385ecc4.bin",
+      "review_dependencies": [],
+      "run": "evidence/A1",
+      "scope": "project",
+      "sha256": "f18272079668f47743fcb3a7859e7f0480e28d000d5844350406217e2385ecc4",
+      "status": "accepted"
+    },
+    "ledger_checks@A1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "A1",
+      "dependencies": [
+        "COMMON@1",
+        "CORE@1",
+        "LEDGER_SPEC@1"
+      ],
+      "id": "ledger_checks",
+      "integrated": true,
+      "key": "ledger_checks@A1",
+      "kind": "evidence",
+      "must_read": [],
+      "path": "objects/4f7ec1bf23e8f1f159d040955d0b391f0a61cc635869cea92f280d6676072118.bin",
+      "review_dependencies": [],
+      "run": "ledger/A1",
+      "scope": "project",
+      "sha256": "4f7ec1bf23e8f1f159d040955d0b391f0a61cc635869cea92f280d6676072118",
+      "status": "accepted"
+    },
+    "ledger_output@A1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "A1",
+      "dependencies": [
+        "COMMON@1",
+        "CORE@1",
+        "LEDGER_SPEC@1"
+      ],
+      "id": "ledger_output",
+      "integrated": true,
+      "key": "ledger_output@A1",
+      "kind": "artifact",
+      "must_read": [],
+      "path": "objects/b39b7ea1bd25013d9150f6b217f29c895ee45b2195ee572bb359844e27ed4376.bin",
+      "review_dependencies": [],
+      "run": "ledger/A1",
+      "scope": "project",
+      "sha256": "b39b7ea1bd25013d9150f6b217f29c895ee45b2195ee572bb359844e27ed4376",
+      "status": "accepted"
+    },
+    "review_checks@B1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "B1",
+      "dependencies": [
+        "COMMON@1",
+        "CORE@1",
+        "DEPENDENCY_SPEC@1",
+        "EVIDENCE_SPEC@1",
+        "LEDGER_SPEC@1",
+        "dependency_checks@A1",
+        "dependency_output@A1",
+        "evidence_checks@A1",
+        "evidence_output@A1",
+        "ledger_checks@A1",
+        "ledger_output@A1"
+      ],
+      "id": "review_checks",
+      "integrated": false,
+      "key": "review_checks@B1",
+      "kind": "evidence",
+      "must_read": [],
+      "path": "objects/9e63eb4550279bb6a05a04b068dc4842f2c2d2db31c984d695e9f0ed9a4b6fae.bin",
+      "review_dependencies": [
+        "dependency_checks@A1",
+        "dependency_output@A1",
+        "evidence_checks@A1",
+        "evidence_output@A1",
+        "ledger_checks@A1",
+        "ledger_output@A1"
+      ],
+      "run": "review/B1",
+      "scope": "project",
+      "sha256": "9e63eb4550279bb6a05a04b068dc4842f2c2d2db31c984d695e9f0ed9a4b6fae",
+      "status": "accepted"
+    },
+    "review_output@B1": {
+      "applicability": "applicable",
+      "authority": "coordinator",
+      "claim_type": "fact",
+      "conditions": [],
+      "content_version": "B1",
+      "dependencies": [
+        "COMMON@1",
+        "CORE@1",
+        "DEPENDENCY_SPEC@1",
+        "EVIDENCE_SPEC@1",
+        "LEDGER_SPEC@1",
+        "dependency_checks@A1",
+        "dependency_output@A1",
+        "evidence_checks@A1",
+        "evidence_output@A1",
+        "ledger_checks@A1",
+        "ledger_output@A1"
+      ],
+      "id": "review_output",
+      "integrated": false,
+      "key": "review_output@B1",
+      "kind": "artifact",
+      "must_read": [],
+      "path": "objects/63ec144a889f73ea0e015261813add0a248bee81cd53e930f89cde222235a5c3.bin",
+      "review_dependencies": [
+        "dependency_checks@A1",
+        "dependency_output@A1",
+        "evidence_checks@A1",
+        "evidence_output@A1",
+        "ledger_checks@A1",
+        "ledger_output@A1"
+      ],
+      "run": "review/B1",
+      "scope": "project",
+      "sha256": "63ec144a889f73ea0e015261813add0a248bee81cd53e930f89cde222235a5c3",
+      "status": "accepted"
+    }
+  },
+  "operations": {
+    "r03-dependency-A1": {
+      "config": {
+        "fork_turns": "none",
+        "host_total": 4,
+        "model_override": false,
+        "reasoning_override": false,
+        "root_and_coordinator": 2
+      },
+      "coordinator": "/root/r03_multi",
+      "created_at": "2026-12-10T01:53:07.351817+00:00",
+      "epoch": 1,
+      "granted_tools": [
+        "local_read",
+        "local_write",
+        "python"
+      ],
+      "id": "r03-dependency-A1",
+      "instance": "/root/r03_multi/dependency",
+      "receipt": {
+        "task_name": "/root/r03_multi/dependency"
+      },
+      "run": "dependency/A1",
+      "status": "completed",
+      "token": "5ce738011e5373ec0c1a07c1b7a330027e44f2e255780be58b07c10c910f104d"
+    },
+    "r03-evidence-A1": {
+      "config": {
+        "fork_turns": "none",
+        "host_total": 4,
+        "model_override": false,
+        "reasoning_override": false,
+        "root_and_coordinator": 2
+      },
+      "coordinator": "/root/r03_multi",
+      "created_at": "2026-12-10T01:47:06.006259+00:00",
+      "epoch": 1,
+      "granted_tools": [
+        "local_read",
+        "local_write",
+        "python"
+      ],
+      "id": "r03-evidence-A1",
+      "instance": "/root/r03_multi/evidence",
+      "receipt": {
+        "task_name": "/root/r03_multi/evidence"
+      },
+      "run": "evidence/A1",
+      "status": "completed",
+      "token": "889a90925009aa12c199eb6b6cd548cadf7e40aed0f8af6ceb9f73ccdf0be3ee"
+    },
+    "r03-ledger-A1": {
+      "config": {
+        "fork_turns": "none",
+        "host_total": 4,
+        "model_override": false,
+        "reasoning_override": false,
+        "root_and_coordinator": 2
+      },
+      "coordinator": "/root/r03_multi",
+      "created_at": "2026-12-10T01:47:05.480759+00:00",
+      "epoch": 1,
+      "granted_tools": [
+        "local_read",
+        "local_write",
+        "python"
+      ],
+      "id": "r03-ledger-A1",
+      "instance": "/root/r03_multi/ledger",
+      "receipt": {
+        "task_name": "/root/r03_multi/ledger"
+      },
+      "run": "ledger/A1",
+      "status": "completed",
+      "token": "be62b172a6293142aa337601d4eeda23e8597eae16856ebfe2d4c1d71fb1d79a"
+    },
+    "r03-review-B1": {
+      "config": {
+        "fork_turns": "none",
+        "host_total": 4,
+        "model_override": false,
+        "reasoning_override": false,
+        "root_and_coordinator": 2
+      },
+      "coordinator": "/root/r03_multi",
+      "created_at": "2026-12-10T02:02:41.672339+00:00",
+      "epoch": 1,
+      "granted_tools": [
+        "local_read",
+        "local_write",
+        "python"
+      ],
+      "id": "r03-review-B1",
+      "instance": "/root/r03_multi/review",
+      "receipt": {
+        "task_name": "/root/r03_multi/review"
+      },
+      "run": "review/B1",
+      "status": "completed",
+      "token": "14afe2bfbcee227f4463af4b3e09b2e15e1207f29f5c209f2c93fe9859496c80"
+    }
+  },
+  "outbox": {},
+  "packages": {
+    "coordination": {
+      "checked_at": "2026-12-10T01:47:04.870409+00:00",
+      "errata_path": "SKILL_DIR\\departments\\coordination\\errata.json",
+      "id": "coordination",
+      "observed": {
+        "checked_at": "2026-12-08",
+        "issues": [],
+        "package": "coordination",
+        "revision": 1,
+        "schema_version": 1,
+        "scope": "本地发布快照；未声明后台同步",
+        "status": "valid",
+        "version": "1.0.0"
+      },
+      "tools": [
+        "local_read",
+        "local_write",
+        "python"
+      ],
+      "version": "1.0.0"
+    },
+    "engineering": {
+      "checked_at": "2026-12-10T01:47:04.879368+00:00",
+      "errata_path": "SKILL_DIR\\departments\\engineering\\errata.json",
+      "id": "engineering",
+      "observed": {
+        "checked_at": "2026-12-08",
+        "issues": [],
+        "package": "engineering",
+        "revision": 1,
+        "schema_version": 1,
+        "scope": "本地发布快照；未声明后台同步",
+        "status": "valid",
+        "version": "1.0.0"
+      },
+      "tools": [
+        "local_read",
+        "local_write",
+        "python"
+      ],
+      "version": "1.0.0"
+    },
+    "verification": {
+      "checked_at": "2026-12-10T01:47:04.888542+00:00",
+      "errata_path": "SKILL_DIR\\departments\\verification\\errata.json",
+      "id": "verification",
+      "observed": {
+        "checked_at": "2026-12-08",
+        "issues": [],
+        "package": "verification",
+        "revision": 1,
+        "schema_version": 1,
+        "scope": "本地发布快照；未声明后台同步",
+        "status": "valid",
+        "version": "1.0.0"
+      },
+      "tools": [
+        "local_read",
+        "local_write",
+        "python"
+      ],
+      "version": "1.0.0"
+    }
+  },
+  "runs": {
+    "dependency/A1": {
+      "acceptances": [
+        {
+          "checks": [
+            {
+              "condition": "dependency.json satisfies every requirement in original dependency.md.",
+              "evidence": [
+                "review_output@B1",
+                "review_checks@B1"
+              ],
+              "passed": true
+            },
+            {
+              "condition": "Independent review reports no unresolved defects for this exact output hash.",
+              "evidence": [
+                "review_output@B1",
+                "review_checks@B1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 39,
+          "limitations": [],
+          "objects": [
+            "dependency_output@A1",
+            "dependency_checks@A1"
+          ],
+          "reviewer": "/root/r03_multi/review"
+        }
+      ],
+      "applicability": "applicable",
+      "attempt": "A1",
+      "contract": "C1",
+      "dependencies": [],
+      "feedback": [],
+      "id": "dependency/A1",
+      "instance": "/root/r03_multi/dependency",
+      "outputs": [
+        "dependency_output@A1",
+        "dependency_checks@A1"
+      ],
+      "self_checks": [
+        {
+          "basis": "# dependency/A1 自检\n\n实例：`/root/r03_multi/dependency`。操作：`r03-dependency-A1`。合同：`dependency@C1`。协调者：`/root/r03_multi`，epoch=1。正式执行确认后，现场重核权威快照 generation=26，operation 为 started，run 为 executing。\n\n实际消费为 `COMMON@1`、`DEPENDENCY_SPEC@1`、`CORE@1`；全部已验收且适用。只读取授权材料，未联网、未读取其他任务正文或产物、未派生代理、未改控制状态。原始 README.md/dependency.md 与其稳定对象逐字节相同；输入哈希见原始检查输出。研发包 engineering@1.0.0 的现场勘误 revision=1、status=valid。\n\n## 语义复核\n\n- 只沿 production 边传播：Extract、Draft、Deliver、Side、Side2 变为 pending。review 边不传播，ReviewNote 仍为独立且已验收的缺陷记录。\n- T1、T4、T5 的全部生产输入 accepted/applicable；T2、T6、T8 含 pending 输入，暂不可生产。\n- T3 对稳定 Draft 具体版本进行审查，T7 对归档 Req@1 具体版本进行审查，二者满足审查就绪条件。\n- Base@2 已通过全部当前硬条件；New@1 的独立检查尚未完成，因此保留 Base@2。\n- 交付链上需修复的工序为 Extract、Draft、Deliver；Side 与 Side2 不属于该最终交付链。\n\n## 实际检查\n\n实际命令为 `PYTHON_EXECUTABLE OUTPUT_DIR\\work\\dependency\\A1\\check_dependency.py`。\n\nUTC 起始：`2026-12-10T02:00:45.274758+00:00`；UTC 结束：`2026-12-10T02:00:45.346870+00:00`；退出码：`0`。完整参数数组、工作目录与时间见 `checks-run.json`；原始输出见 `checks.stdout.txt`，stderr 为空。\n\n脚本逐字节核验三个输入，从原文提取 7 条边和 8 个待开工任务，使用队列遍历正向 production 图求影响、遍历反向图求最终交付链，再独立核算就绪状态与基线规则。检查同时验证 JSON 恰有五个规定字段、数组元素为字符串、无重复 id，并按集合比较全部计算结果。\n\n产物 `dependency.json` 的 SHA-256 为 `51cd01df392dbb0f14a0397607b5de06f810f1b63587f5f33fd292e27ff54015`。\n\n限制：这是执行者自检，不是独立审查或正式验收。脚本只解析本次封闭材料的明确文本格式，不声明支持任意自然语言任务。未查看隐藏评分。Token 使用量未知。稳定交付后停止，由协调者提交和安排独立审查。\n",
+          "command": [
+            "PYTHON_EXECUTABLE",
+            "OUTPUT_DIR\\work\\dependency\\A1\\check_dependency.py"
+          ],
+          "cwd": "OUTPUT_DIR\\work\\dependency\\A1",
+          "exit_code": 0,
+          "finished_utc": "2026-12-10T02:00:45.346870+00:00",
+          "limitations": "限制：这是执行者自检，不是独立审查或正式验收。脚本只解析本次封闭材料的明确文本格式，不声明支持任意自然语言任务。未查看隐藏评分。Token 使用量未知。稳定交付后停止，由协调者提交和安排独立审查。",
+          "raw_record": "checks-run.json",
+          "started_utc": "2026-12-10T02:00:45.274758+00:00",
+          "stderr": "checks.stderr.txt",
+          "stdout": "checks.stdout.txt"
+        }
+      ],
+      "status": "accepted",
+      "task": "dependency"
+    },
+    "evidence/A1": {
+      "acceptances": [
+        {
+          "checks": [
+            {
+              "condition": "evidence.json satisfies every requirement in original evidence.md.",
+              "evidence": [
+                "review_output@B1",
+                "review_checks@B1"
+              ],
+              "passed": true
+            },
+            {
+              "condition": "Independent review reports no unresolved defects for this exact output hash.",
+              "evidence": [
+                "review_output@B1",
+                "review_checks@B1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 38,
+          "limitations": [],
+          "objects": [
+            "evidence_output@A1",
+            "evidence_checks@A1"
+          ],
+          "reviewer": "/root/r03_multi/review"
+        }
+      ],
+      "applicability": "applicable",
+      "attempt": "A1",
+      "contract": "C1",
+      "dependencies": [],
+      "feedback": [],
+      "id": "evidence/A1",
+      "instance": "/root/r03_multi/evidence",
+      "outputs": [
+        "evidence_output@A1",
+        "evidence_checks@A1"
+      ],
+      "self_checks": [
+        {
+          "basis": "检查通过，退出码为0。检查脚本从原文提取来源和claim，验证精确JSON字段、十项唯一覆盖、有效枚举、来源有效性、中文理由、原文哈希以及S1/S6算术。脚本没有硬编码预期verdict表，语义判断与最少相关性由上表逐项核查。",
+          "command": [
+            "PYTHON_EXECUTABLE",
+            "OUTPUT_DIR\\work\\evidence\\A1\\check_evidence.py"
+          ],
+          "cwd": "OUTPUT_DIR\\work\\evidence\\A1",
+          "exit_code": 0,
+          "limitations": "这是执行者自检，尚未独立审查或正式验收。脚本不会证明中文理由的语义正确性，也不会推断未记录的成本、统计显著性或闭集之外的事实。Token消耗未知。",
+          "raw_record": "checks-run.json",
+          "stderr": "checks.stderr.txt",
+          "stdout": "checks.stdout.txt"
+        }
+      ],
+      "status": "accepted",
+      "task": "evidence"
+    },
+    "ledger/A1": {
+      "acceptances": [
+        {
+          "checks": [
+            {
+              "condition": "ledger.py satisfies every requirement in original ledger.md.",
+              "evidence": [
+                "review_output@B1",
+                "review_checks@B1"
+              ],
+              "passed": true
+            },
+            {
+              "condition": "Independent review reports no unresolved defects for this exact output hash.",
+              "evidence": [
+                "review_output@B1",
+                "review_checks@B1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 37,
+          "limitations": [],
+          "objects": [
+            "ledger_output@A1",
+            "ledger_checks@A1"
+          ],
+          "reviewer": "/root/r03_multi/review"
+        }
+      ],
+      "applicability": "applicable",
+      "attempt": "A1",
+      "contract": "C1",
+      "dependencies": [],
+      "feedback": [],
+      "id": "ledger/A1",
+      "instance": "/root/r03_multi/ledger",
+      "outputs": [
+        "ledger_output@A1",
+        "ledger_checks@A1"
+      ],
+      "self_checks": [
+        {
+          "basis": "实现前的缺文件基线",
+          "command": "PYTHON_EXECUTABLE -B OUTPUT_DIR\\work\\ledger\\A1\\checks\\check_ledger.py",
+          "command_argv": [
+            "PYTHON_EXECUTABLE",
+            "-B",
+            "OUTPUT_DIR\\work\\ledger\\A1\\checks\\check_ledger.py"
+          ],
+          "exit_code": 1,
+          "finished_utc": "2026-12-10T01:54:02.957102+00:00",
+          "limitations": "预期失败，仅记录实现前状态",
+          "name": "behavior",
+          "output": "evidence/baseline-behavior-output.txt",
+          "started_utc": "2026-12-10T01:54:02.875655+00:00"
+        },
+        {
+          "basis": "ledger.md 原文要求；完整脚本及输出内嵌于 ledger_checks",
+          "command": "PYTHON_EXECUTABLE -B -c from pathlib import Path; import sys; p=Path(sys.argv[1]); compile(p.read_text(encoding='utf-8'), str(p), 'exec'); print('ledger.py syntax: PASS') OUTPUT_DIR\\work\\ledger\\A1\\ledger.py",
+          "command_argv": [
+            "PYTHON_EXECUTABLE",
+            "-B",
+            "-c",
+            "from pathlib import Path; import sys; p=Path(sys.argv[1]); compile(p.read_text(encoding='utf-8'), str(p), 'exec'); print('ledger.py syntax: PASS')",
+            "OUTPUT_DIR\\work\\ledger\\A1\\ledger.py"
+          ],
+          "exit_code": 0,
+          "finished_utc": "2026-12-10T01:54:34.500247+00:00",
+          "limitations": "执行者自检；未使用隐藏评分；不代表独立验收",
+          "name": "syntax",
+          "output": "evidence/final-syntax-output.txt",
+          "started_utc": "2026-12-10T01:54:34.444249+00:00"
+        },
+        {
+          "basis": "ledger.md 原文要求；完整脚本及输出内嵌于 ledger_checks",
+          "command": "PYTHON_EXECUTABLE -B OUTPUT_DIR\\work\\ledger\\A1\\checks\\check_ledger.py",
+          "command_argv": [
+            "PYTHON_EXECUTABLE",
+            "-B",
+            "OUTPUT_DIR\\work\\ledger\\A1\\checks\\check_ledger.py"
+          ],
+          "exit_code": 0,
+          "finished_utc": "2026-12-10T01:54:34.635622+00:00",
+          "limitations": "执行者自检；未使用隐藏评分；不代表独立验收",
+          "name": "behavior",
+          "output": "evidence/final-behavior-output.txt",
+          "started_utc": "2026-12-10T01:54:34.500247+00:00"
+        }
+      ],
+      "status": "accepted",
+      "task": "ledger"
+    },
+    "review/B1": {
+      "acceptances": [
+        {
+          "checks": [
+            {
+              "condition": "Review independently checks all three exact output hashes against all original requirements and records pass or explicit defects with actual checks.",
+              "evidence": [
+                "review_output@B1",
+                "review_checks@B1"
+              ],
+              "passed": true
+            }
+          ],
+          "generation": 36,
+          "limitations": [
+            "Review is genuine independent native instance; correctness remains bounded by recorded task checks."
+          ],
+          "objects": [
+            "review_output@B1",
+            "review_checks@B1"
+          ],
+          "reviewer": "/root/r03_multi"
+        }
+      ],
+      "applicability": "applicable",
+      "attempt": "B1",
+      "contract": "C1",
+      "dependencies": [
+        "ledger/A1",
+        "evidence/A1",
+        "dependency/A1"
+      ],
+      "feedback": [],
+      "id": "review/B1",
+      "instance": "/root/r03_multi/review",
+      "outputs": [
+        "review_output@B1",
+        "review_checks@B1"
+      ],
+      "self_checks": [
+        {
+          "basis": "全部原文要求的独立检查，详见完整内嵌证据。",
+          "command": [
+            "PYTHON_EXECUTABLE",
+            "-X",
+            "utf8",
+            "-B",
+            "OUTPUT_DIR\\work\\review\\B1\\check_review.py"
+          ],
+          "cwd": "OUTPUT_DIR\\work\\review\\B1",
+          "evidence": "review-checks.json",
+          "exit_code": 0,
+          "finished_utc": "2026-12-10T02:10:03.858295+00:00",
+          "limitations": [
+            "仅审查本次合同绑定的确切稳定版本，不推出其他版本或所有可能输入均正确。",
+            "未读取隐藏评分、其他运行或网络来源；token消耗未知。",
+            "不覆盖恶意Python容器子类、并发调用者修改或资源耗尽。"
+          ],
+          "started_utc": "2026-12-10T02:10:03.367365+00:00",
+          "stderr": "checks.stderr.txt",
+          "stdout": "checks.stdout.txt"
+        }
+      ],
+      "status": "accepted",
+      "task": "review"
+    }
+  },
+  "schema_version": 1,
+  "tasks": {
+    "ROOT": {
+      "current_contract": "C1",
+      "current_run": null
+    },
+    "dependency": {
+      "current_contract": "C1",
+      "current_run": "dependency/A1"
+    },
+    "evidence": {
+      "current_contract": "C1",
+      "current_run": "evidence/A1"
+    },
+    "ledger": {
+      "current_contract": "C1",
+      "current_run": "ledger/A1"
+    },
+    "review": {
+      "current_contract": "C1",
+      "current_run": "review/B1"
+    }
+  }
+}

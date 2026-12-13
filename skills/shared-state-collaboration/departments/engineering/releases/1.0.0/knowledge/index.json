@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "department": "engineering",
+  "package_version": "1.0.0",
+  "cards": [
+    {
+      "id": "content-addressed-memory-commit",
+      "version": "1.0.0",
+      "path": "core.json",
+      "sha256": "8f83cdcf6c07085431d153df5a12fe08e34bbdf57c7f7ae329dd6e176aa0ec03"
+    }
+  ]
+}

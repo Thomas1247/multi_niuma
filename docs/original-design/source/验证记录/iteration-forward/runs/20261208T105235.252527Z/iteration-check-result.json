@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "validated_generation": 60,
+  "issues": [
+    "candidate轮次未验收或待重判"
+  ],
+  "expected_rejection": true,
+  "published_as_formal_comparison": false,
+  "note": "候选已拒收，按文档不属于正式择优校验适用域；本JSON仅记录诊断调用，未伪造验收。"
+}

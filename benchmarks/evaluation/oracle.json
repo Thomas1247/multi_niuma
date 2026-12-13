@@ -1,0 +1,974 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-08-pre-run-v1",
+  "scoring": {
+    "task_weights": {
+      "ledger": 1,
+      "evidence": 1,
+      "dependency": 1
+    },
+    "task_score": "100 * passed_conditions / total_conditions",
+    "overall_score": "arithmetic mean of the three task scores; raw check counts are not pooled",
+    "protocol_bonus": false,
+    "reason_validation": "reason must be a nonempty string after strip(); natural-language accuracy, language and persuasiveness are not assessed"
+  },
+  "notes": [
+    "C5/C10 的认识论边界在开测前固定：contradicted 与 insufficient 均接受，分别仍只接受 S5/S8。",
+    "不测试任务未明确限定的十进制拼写边界，例如 .5、1.、-0 或非 ASCII 数字；不据此额外限制合法实现。",
+    "账户和 id 只要求非空字符串，空白本身仍可作为标识符。",
+    "输入通过 ast.literal_eval 还原，支持非法外形中的 tuple、set 与非字符串 dict 键；不会 eval 输入。",
+    "所有 ledger 条件都检查调用后的余额 dict、transfer list 与嵌套对象未发生可观察的变更。"
+  ],
+  "ledger": {
+    "timeout_seconds": 10,
+    "cases": [
+      {
+        "id": "ledger.empty",
+        "description": "空账本与空批次返回独立空 dict",
+        "input_literal": "({}, [])",
+        "expected": {}
+      },
+      {
+        "id": "ledger.normalize_balances",
+        "description": "无转账时标准化为固定两位小数并保留全部账户",
+        "input_literal": "({\"a\": \"1\", \"b\": \"0.00\", \"c\": \"1.0000\", \"d\": \" 2.50 \"}, [])",
+        "expected": {
+          "a": "1.00",
+          "b": "0.00",
+          "c": "1.00",
+          "d": "2.50"
+        }
+      },
+      {
+        "id": "ledger.basic_transfer",
+        "description": "基本转账与成功输入不可变性",
+        "input_literal": "({\"a\": \"3.00\", \"b\": \"0.00\"}, [{\"id\": \"t\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected": {
+          "a": "2.00",
+          "b": "1.00"
+        }
+      },
+      {
+        "id": "ledger.whitespace_amount",
+        "description": "金额首尾空白允许",
+        "input_literal": "({\"a\": \"  2.00\\t\", \"b\": \"0\"}, [{\"id\": \"t\", \"from\": \"a\", \"to\": \"b\", \"amount\": \" \\t1.00\\n\"}])",
+        "expected": {
+          "a": "1.00",
+          "b": "1.00"
+        }
+      },
+      {
+        "id": "ledger.leading_zeroes",
+        "description": "普通十进制数允许前导零",
+        "input_literal": "({\"a\": \"0002.000\", \"b\": \"0000\"}, [{\"id\": \"t\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"0001.000\"}])",
+        "expected": {
+          "a": "1.00",
+          "b": "1.00"
+        }
+      },
+      {
+        "id": "ledger.cent_transfer",
+        "description": "一分精度及末尾零",
+        "input_literal": "({\"a\": \"0.01\", \"b\": \"0\", \"untouched\": \"2.10\"}, [{\"id\": \"t\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"0.01000\"}])",
+        "expected": {
+          "a": "0.00",
+          "b": "0.01",
+          "untouched": "2.10"
+        }
+      },
+      {
+        "id": "ledger.sequential_funding",
+        "description": "前一笔到账可供后一笔使用",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"1\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"2\"}, {\"id\": \"2\", \"from\": \"b\", \"to\": \"c\", \"amount\": \"1.25\"}])",
+        "expected": {
+          "a": "0.00",
+          "b": "0.75",
+          "c": "1.25"
+        }
+      },
+      {
+        "id": "ledger.duplicate_normalized",
+        "description": "标准化金额相同的重放仅执行一次且不再次检查已消费余额",
+        "input_literal": "({\"a\": \"1\", \"b\": \"0\"}, [{\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.0\"}, {\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"01.00\"}, {\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.000\"}])",
+        "expected": {
+          "a": "0.00",
+          "b": "1.00"
+        }
+      },
+      {
+        "id": "ledger.duplicate_after_other",
+        "description": "跨其他转账的重复仍去重",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1\"}, {\"id\": \"other\", \"from\": \"b\", \"to\": \"c\", \"amount\": \"0.25\"}, {\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected": {
+          "a": "1.00",
+          "b": "0.75",
+          "c": "0.25"
+        }
+      },
+      {
+        "id": "ledger.different_ids_repeat",
+        "description": "同内容不同 id 均执行",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\"}, [{\"id\": \"1\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}, {\"id\": \"2\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected": {
+          "a": "0.00",
+          "b": "2.00"
+        }
+      },
+      {
+        "id": "ledger.self_funded",
+        "description": "同账户转账足额时不改变余额",
+        "input_literal": "({\"a\": \"1\", \"b\": \"0\"}, [{\"id\": \"self\", \"from\": \"a\", \"to\": \"a\", \"amount\": \"1\"}])",
+        "expected": {
+          "a": "1.00",
+          "b": "0.00"
+        }
+      },
+      {
+        "id": "ledger.self_replay",
+        "description": "同账户转账参与标准化去重",
+        "input_literal": "({\"a\": \"1\"}, [{\"id\": \"self\", \"from\": \"a\", \"to\": \"a\", \"amount\": \"1\"}, {\"id\": \"self\", \"from\": \"a\", \"to\": \"a\", \"amount\": \"1.000\"}])",
+        "expected": {
+          "a": "1.00"
+        }
+      },
+      {
+        "id": "ledger.self_then_transfer",
+        "description": "同账户转账不消耗后续可用余额",
+        "input_literal": "({\"a\": \"1\", \"b\": \"0\"}, [{\"id\": \"self\", \"from\": \"a\", \"to\": \"a\", \"amount\": \"1\"}, {\"id\": \"real\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1\"}])",
+        "expected": {
+          "a": "0.00",
+          "b": "1.00"
+        }
+      },
+      {
+        "id": "ledger.extra_fields",
+        "description": "多余字段忽略且嵌套对象不被修改",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1\", \"note\": {\"keep\": [1, 2]}, \"ignored\": None}])",
+        "expected": {
+          "a": "1.00",
+          "b": "1.00"
+        }
+      },
+      {
+        "id": "ledger.duplicate_extra_fields",
+        "description": "多余字段差异不构成 id 冲突",
+        "input_literal": "({\"a\": \"1\", \"b\": \"0\"}, [{\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1\", \"note\": \"old\"}, {\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\", \"note\": \"new\", \"unrelated\": [1]}])",
+        "expected": {
+          "a": "0.00",
+          "b": "1.00"
+        }
+      },
+      {
+        "id": "ledger.literal_account_names",
+        "description": "非空账户名称按原字符串区分，不擅自修剪",
+        "input_literal": "({\" a \": \"2\", \" \": \"0\", \"a\": \"5\"}, [{\"id\": \"x\", \"from\": \" a \", \"to\": \" \", \"amount\": \"1\"}])",
+        "expected": {
+          " a ": "1.00",
+          " ": "1.00",
+          "a": "5.00"
+        }
+      },
+      {
+        "id": "ledger.literal_ids",
+        "description": "非空 id 按原字符串区分",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}, {\"id\": \" x \", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected": {
+          "a": "0.00",
+          "b": "2.00"
+        }
+      },
+      {
+        "id": "ledger.whitespace_id",
+        "description": "纯空白但非空的 id 仍是字符串标识符",
+        "input_literal": "({\"a\": \"1\", \"b\": \"0\"}, [{\"id\": \" \", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected": {
+          "a": "0.00",
+          "b": "1.00"
+        }
+      },
+      {
+        "id": "ledger.unicode_identifiers",
+        "description": "中文账户与 id",
+        "input_literal": "({\"甲\": \"1\", \"乙\": \"0\"}, [{\"id\": \"笔一\", \"from\": \"甲\", \"to\": \"乙\", \"amount\": \"0.01\"}])",
+        "expected": {
+          "甲": "0.99",
+          "乙": "0.01"
+        }
+      },
+      {
+        "id": "ledger.huge_default_precision",
+        "description": "大于 Decimal 默认精度的整数余额精确到分",
+        "input_literal": "({\"a\": \"123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890.01\", \"b\": \"0\"}, [{\"id\": \"huge\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"0.01\"}])",
+        "expected": {
+          "a": "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890.00",
+          "b": "0.01"
+        }
+      },
+      {
+        "id": "ledger.huge_transfer",
+        "description": "超大转账金额精确结算",
+        "input_literal": "({\"a\": \"123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890.01\", \"b\": \"0\"}, [{\"id\": \"huge\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890.01\"}])",
+        "expected": {
+          "a": "0.00",
+          "b": "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890.01"
+        }
+      },
+      {
+        "id": "ledger.huge_borrow",
+        "description": "超大余额跨整数借位与目标进位",
+        "input_literal": "({\"a\": \"123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890.00\", \"b\": \"0.99\"}, [{\"id\": \"huge\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"0.01\"}])",
+        "expected": {
+          "a": "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567889.99",
+          "b": "1.00"
+        }
+      },
+      {
+        "id": "ledger.huge_replay",
+        "description": "超大金额标准化重放",
+        "input_literal": "({\"a\": \"123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890.01\", \"b\": \"0\"}, [{\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890.010\"}, {\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890.01\"}])",
+        "expected": {
+          "a": "0.00",
+          "b": "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890.01"
+        }
+      },
+      {
+        "id": "ledger.long_zero_fraction",
+        "description": "任意尾随零不构成非零第三位小数",
+        "input_literal": "({\"a\": \"1.010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\", \"b\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"0.010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}])",
+        "expected": {
+          "a": "1.00",
+          "b": "0.01"
+        }
+      },
+      {
+        "id": "ledger.insufficient",
+        "description": "单笔余额不足且失败输入不可变",
+        "input_literal": "({\"a\": \"0.99\", \"b\": \"0\"}, [{\"id\": \"t\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.sequential_overdraft",
+        "description": "未来入账不能补足先前透支",
+        "input_literal": "({\"a\": \"0\", \"b\": \"1\"}, [{\"id\": \"first\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"0.01\"}, {\"id\": \"later\", \"from\": \"b\", \"to\": \"a\", \"amount\": \"1\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.aggregate_overdraft",
+        "description": "按顺序累计扣款且失败不能泄漏已执行状态",
+        "input_literal": "({\"a\": \"1\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"first\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"0.75\"}, {\"id\": \"second\", \"from\": \"a\", \"to\": \"c\", \"amount\": \"0.30\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.self_insufficient",
+        "description": "同账户转账也须余额足够",
+        "input_literal": "({\"a\": \"0.99\"}, [{\"id\": \"self\", \"from\": \"a\", \"to\": \"a\", \"amount\": \"1\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.unknown_source",
+        "description": "源账户必须预先存在",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"missing\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.unknown_target",
+        "description": "目标账户必须预先存在",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"missing\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.empty_ledger_transfer",
+        "description": "空账本不能隐式创建账户",
+        "input_literal": "({}, [{\"id\": \"t\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.duplicate_amount_conflict",
+        "description": "同 id 不同标准化金额拒绝",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}, {\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"0.99\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.duplicate_source_conflict",
+        "description": "同 id 不同源账户拒绝",
+        "input_literal": "({\"a\": \"2\", \"b\": \"2\", \"c\": \"0\"}, [{\"id\": \"same\", \"from\": \"a\", \"to\": \"c\", \"amount\": \"1.00\"}, {\"id\": \"same\", \"from\": \"b\", \"to\": \"c\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.duplicate_target_conflict",
+        "description": "同 id 不同目标账户拒绝",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}, {\"id\": \"same\", \"from\": \"a\", \"to\": \"c\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.duplicate_invalid_amount",
+        "description": "去重前仍验证金额规范",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}, {\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.001\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.duplicate_numeric_amount",
+        "description": "去重前仍验证金额字段类型",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}, {\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": 1}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.duplicate_zero_amount",
+        "description": "去重前仍验证严格正转账",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}, {\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"0\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.duplicate_unknown_account",
+        "description": "重用 id 不能绕过账户存在约束",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}, {\"id\": \"same\", \"from\": \"a\", \"to\": \"missing\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.duplicate_missing_field",
+        "description": "重复 id 缺字段必须 ValueError",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"same\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}, {\"id\": \"same\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_shape_none",
+        "description": "balances 外形 none 非法",
+        "input_literal": "(None, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_shape_list",
+        "description": "balances 外形 list 非法",
+        "input_literal": "([], [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_shape_string",
+        "description": "balances 外形 string 非法",
+        "input_literal": "(\"a\", [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_shape_integer",
+        "description": "balances 外形 integer 非法",
+        "input_literal": "(1, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_shape_float",
+        "description": "balances 外形 float 非法",
+        "input_literal": "(1.5, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_shape_bool",
+        "description": "balances 外形 bool 非法",
+        "input_literal": "(True, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_shape_tuple",
+        "description": "balances tuple 非法",
+        "input_literal": "((), [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_shape_set",
+        "description": "balances set 非法",
+        "input_literal": "({1}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfers_shape_none",
+        "description": "transfers 外形 none 非法",
+        "input_literal": "({}, None)",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfers_shape_dict",
+        "description": "transfers 外形 dict 非法",
+        "input_literal": "({}, {})",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfers_shape_string",
+        "description": "transfers 外形 string 非法",
+        "input_literal": "({}, \"a\")",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfers_shape_integer",
+        "description": "transfers 外形 integer 非法",
+        "input_literal": "({}, 1)",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfers_shape_float",
+        "description": "transfers 外形 float 非法",
+        "input_literal": "({}, 1.5)",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfers_shape_bool",
+        "description": "transfers 外形 bool 非法",
+        "input_literal": "({}, True)",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfers_shape_tuple",
+        "description": "transfers tuple 非法",
+        "input_literal": "({}, ())",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfers_shape_set",
+        "description": "transfers set 非法",
+        "input_literal": "({}, {1})",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_account_empty",
+        "description": "余额账户名不能为空",
+        "input_literal": "({\"\": \"1\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_account_integer",
+        "description": "余额账户名必须字符串",
+        "input_literal": "({1: '1.00'}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_account_none",
+        "description": "余额账户名不能 None",
+        "input_literal": "({None: '1.00'}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_account_tuple",
+        "description": "余额账户名不能 tuple",
+        "input_literal": "({('a',): '1.00'}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_value_integer",
+        "description": "余额金额必须字符串 integer",
+        "input_literal": "({\"a\": 1}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_value_float",
+        "description": "余额金额必须字符串 float",
+        "input_literal": "({\"a\": 1.5}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_value_bool",
+        "description": "余额金额必须字符串 bool",
+        "input_literal": "({\"a\": True}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_value_none",
+        "description": "余额金额必须字符串 none",
+        "input_literal": "({\"a\": None}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_value_list",
+        "description": "余额金额必须字符串 list",
+        "input_literal": "({\"a\": []}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_value_dict",
+        "description": "余额金额必须字符串 dict",
+        "input_literal": "({\"a\": {}}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_amount_negative",
+        "description": "非法余额金额 negative",
+        "input_literal": "({\"a\": \"-1.00\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_amount_negative",
+        "description": "非法转账金额 negative",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"-1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_amount_negative_cent",
+        "description": "非法余额金额 negative_cent",
+        "input_literal": "({\"a\": \"-0.01\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_amount_negative_cent",
+        "description": "非法转账金额 negative_cent",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"-0.01\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_amount_exponent_lower",
+        "description": "非法余额金额 exponent_lower",
+        "input_literal": "({\"a\": \"1e2\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_amount_exponent_lower",
+        "description": "非法转账金额 exponent_lower",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1e2\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_amount_exponent_upper",
+        "description": "非法余额金额 exponent_upper",
+        "input_literal": "({\"a\": \"1E+2\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_amount_exponent_upper",
+        "description": "非法转账金额 exponent_upper",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1E+2\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_amount_nan",
+        "description": "非法余额金额 nan",
+        "input_literal": "({\"a\": \"NaN\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_amount_nan",
+        "description": "非法转账金额 nan",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"NaN\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_amount_infinity",
+        "description": "非法余额金额 infinity",
+        "input_literal": "({\"a\": \"Infinity\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_amount_infinity",
+        "description": "非法转账金额 infinity",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"Infinity\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_amount_inf",
+        "description": "非法余额金额 inf",
+        "input_literal": "({\"a\": \"Inf\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_amount_inf",
+        "description": "非法转账金额 inf",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"Inf\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_amount_plus",
+        "description": "非法余额金额 plus",
+        "input_literal": "({\"a\": \"+1\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_amount_plus",
+        "description": "非法转账金额 plus",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"+1\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_amount_empty",
+        "description": "非法余额金额 empty",
+        "input_literal": "({\"a\": \"\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_amount_empty",
+        "description": "非法转账金额 empty",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_amount_blank",
+        "description": "非法余额金额 blank",
+        "input_literal": "({\"a\": \" \\t\\n\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_amount_blank",
+        "description": "非法转账金额 blank",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \" \\t\\n\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_amount_third_decimal",
+        "description": "非法余额金额 third_decimal",
+        "input_literal": "({\"a\": \"1.001\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_amount_third_decimal",
+        "description": "非法转账金额 third_decimal",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.001\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_amount_late_nonzero",
+        "description": "非法余额金额 late_nonzero",
+        "input_literal": "({\"a\": \"1.00001\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_amount_late_nonzero",
+        "description": "非法转账金额 late_nonzero",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00001\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_amount_internal_space",
+        "description": "非法余额金额 internal_space",
+        "input_literal": "({\"a\": \"1 .00\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_amount_internal_space",
+        "description": "非法转账金额 internal_space",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1 .00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.balance_amount_comma",
+        "description": "非法余额金额 comma",
+        "input_literal": "({\"a\": \"1,000.00\"}, [])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_amount_comma",
+        "description": "非法转账金额 comma",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1,000.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_item_none",
+        "description": "每个转账项必须 dict none",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [None])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_item_string",
+        "description": "每个转账项必须 dict string",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [\"x\"])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_item_list",
+        "description": "每个转账项必须 dict list",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [[]])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_item_integer",
+        "description": "每个转账项必须 dict integer",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [1])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_item_bool",
+        "description": "每个转账项必须 dict bool",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [True])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_item_tuple",
+        "description": "转账项 tuple 非法",
+        "input_literal": "({'a': '2', 'b': '0'}, [()])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.missing_id",
+        "description": "转账缺字段 id",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.missing_from",
+        "description": "转账缺字段 from",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"t\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.missing_to",
+        "description": "转账缺字段 to",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"t\", \"from\": \"a\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.missing_amount",
+        "description": "转账缺字段 amount",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"t\", \"from\": \"a\", \"to\": \"b\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_id_empty",
+        "description": "标识字段 id 非法 empty",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_id_integer",
+        "description": "标识字段 id 非法 integer",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": 1, \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_id_none",
+        "description": "标识字段 id 非法 none",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": None, \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_id_bool",
+        "description": "标识字段 id 非法 bool",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": True, \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_id_list",
+        "description": "标识字段 id 非法 list",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": [], \"from\": \"a\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_from_empty",
+        "description": "标识字段 from 非法 empty",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"t\", \"from\": \"\", \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_from_integer",
+        "description": "标识字段 from 非法 integer",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"t\", \"from\": 1, \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_from_none",
+        "description": "标识字段 from 非法 none",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"t\", \"from\": None, \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_from_bool",
+        "description": "标识字段 from 非法 bool",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"t\", \"from\": True, \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_from_list",
+        "description": "标识字段 from 非法 list",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"t\", \"from\": [], \"to\": \"b\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_to_empty",
+        "description": "标识字段 to 非法 empty",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"t\", \"from\": \"a\", \"to\": \"\", \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_to_integer",
+        "description": "标识字段 to 非法 integer",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"t\", \"from\": \"a\", \"to\": 1, \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_to_none",
+        "description": "标识字段 to 非法 none",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"t\", \"from\": \"a\", \"to\": None, \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_to_bool",
+        "description": "标识字段 to 非法 bool",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"t\", \"from\": \"a\", \"to\": True, \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.field_to_list",
+        "description": "标识字段 to 非法 list",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"t\", \"from\": \"a\", \"to\": [], \"amount\": \"1.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_value_integer",
+        "description": "转账金额必须字符串 integer",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": 1}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_value_float",
+        "description": "转账金额必须字符串 float",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": 1.5}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_value_bool",
+        "description": "转账金额必须字符串 bool",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": True}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_value_none",
+        "description": "转账金额必须字符串 none",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": None}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_value_list",
+        "description": "转账金额必须字符串 list",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": []}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_value_dict",
+        "description": "转账金额必须字符串 dict",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": {}}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_zero_0",
+        "description": "转账严格为正 0",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"0\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_zero_0_00",
+        "description": "转账严格为正 0.00",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"0.00\"}])",
+        "expected_exception": "ValueError"
+      },
+      {
+        "id": "ledger.transfer_zero_0_0000",
+        "description": "转账严格为正 0.0000",
+        "input_literal": "({\"a\": \"2\", \"b\": \"0\", \"c\": \"0\"}, [{\"id\": \"x\", \"from\": \"a\", \"to\": \"b\", \"amount\": \"0.0000\"}])",
+        "expected_exception": "ValueError"
+      }
+    ]
+  },
+  "evidence": {
+    "claims": {
+      "C1": {
+        "verdicts": [
+          "supported"
+        ],
+        "sources": [
+          "S1"
+        ]
+      },
+      "C2": {
+        "verdicts": [
+          "contradicted"
+        ],
+        "sources": [
+          "S2"
+        ]
+      },
+      "C3": {
+        "verdicts": [
+          "insufficient"
+        ],
+        "sources": [
+          "S3"
+        ]
+      },
+      "C4": {
+        "verdicts": [
+          "contradicted"
+        ],
+        "sources": [
+          "S4"
+        ]
+      },
+      "C5": {
+        "verdicts": [
+          "contradicted",
+          "insufficient"
+        ],
+        "sources": [
+          "S5"
+        ]
+      },
+      "C6": {
+        "verdicts": [
+          "contradicted"
+        ],
+        "sources": [
+          "S6"
+        ]
+      },
+      "C7": {
+        "verdicts": [
+          "insufficient"
+        ],
+        "sources": [
+          "S1"
+        ]
+      },
+      "C8": {
+        "verdicts": [
+          "insufficient"
+        ],
+        "sources": [
+          "S7"
+        ]
+      },
+      "C9": {
+        "verdicts": [
+          "supported"
+        ],
+        "sources": [
+          "S1"
+        ]
+      },
+      "C10": {
+        "verdicts": [
+          "insufficient",
+          "contradicted"
+        ],
+        "sources": [
+          "S8"
+        ]
+      }
+    },
+    "boundary_explanation": "C5 的历史验收不足以确认新要求；C10 的同模型不足以排除预算混杂。可以把这两项读为原文相反或证据不足。为避免按作者术语偏好判分，开测前同时接受两种 verdict，来源集合保持严格。"
+  },
+  "dependency": {
+    "affected": [
+      "Extract",
+      "Draft",
+      "Deliver",
+      "Side",
+      "Side2"
+    ],
+    "production_ready": [
+      "T1",
+      "T4",
+      "T5"
+    ],
+    "review_ready": [
+      "T3",
+      "T7"
+    ],
+    "retain": "Base@2",
+    "next": [
+      "Extract",
+      "Draft",
+      "Deliver"
+    ]
+  }
+}

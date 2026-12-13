@@ -1,0 +1,44 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run required test suites
+        run: |
+          python - <<'PY'
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          suites = (
+              'tests',
+              'skills/shared-state-collaboration/tests',
+              'benchmarks/evaluation',
+          )
+          for suite in suites:
+              if not Path(suite).is_dir():
+                  raise SystemExit(f'Required test suite is missing: {suite}')
+              subprocess.run([sys.executable, '-m', 'unittest', 'discover',
+                              '-s', suite, '-p', 'test_*.py', '-v'], check=True)
+          PY
+      - name: Verify department knowledge packages
+        run: python scripts/package.py
+      - name: Replay registered benchmark results
+        if: ${{ hashFiles('benchmarks/run-registry.json') != '' }}
+        run: python -X utf8 -B scripts/replay.py

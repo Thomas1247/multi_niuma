@@ -1,0 +1,6 @@
+{
+  "fixture": true,
+  "claim_type": "hypothesis",
+  "opinion": "题设认为候选更流畅；本执行者未进行独立盲评或可复现的语言质量测量。",
+  "consequence": "只能作为修订假设，不能抵消原文检查失败或证明改进。"
+}

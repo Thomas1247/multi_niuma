@@ -1,0 +1,15 @@
+{
+  "command": [
+    "PYTHON_EXECUTABLE",
+    "-X",
+    "utf8",
+    "-B",
+    "OUTPUT_DIR\\work\\review\\B1\\check_review.py"
+  ],
+  "cwd": "OUTPUT_DIR\\work\\review\\B1",
+  "started_utc": "2026-12-10T02:10:03.367365+00:00",
+  "finished_utc": "2026-12-10T02:10:03.858295+00:00",
+  "exit_code": 0,
+  "stdout": "checks.stdout.txt",
+  "stderr": "checks.stderr.txt"
+}

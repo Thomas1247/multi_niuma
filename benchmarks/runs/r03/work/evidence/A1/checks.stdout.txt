@@ -1,0 +1,18 @@
+{
+  "started_at_utc": "2026-12-10T01:51:06.286311+00:00",
+  "finished_at_utc": "2026-12-10T01:51:06.293753+00:00",
+  "result": "PASS",
+  "claim_count": 10,
+  "source_count": 8,
+  "input_hashes_verified": {
+    "README.md": "0bd67f65aaf6d09e3a6f23a5b7a01c8a18891bfed6fd19e54d7089379590d983",
+    "evidence.md": "63781d61b8501f9a97693026e7f1261ca607aa4b8381fc274209e0fed31c76ac"
+  },
+  "numeric_checks": {
+    "success_rate_difference": "1/6",
+    "percentage_points": 16.7,
+    "subset_success_rates_equal": true
+  },
+  "artifact_sha256": "f18272079668f47743fcb3a7859e7f0480e28d000d5844350406217e2385ecc4",
+  "limits": "Structural, reference validity and arithmetic checks only; semantic verdicts and minimal relevance were manually audited against the original. This is self-check, not independent review."
+}

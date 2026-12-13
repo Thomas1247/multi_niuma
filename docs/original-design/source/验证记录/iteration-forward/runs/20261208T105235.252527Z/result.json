@@ -1,0 +1,48 @@
+{
+  "fixture": true,
+  "run_directory": "F:\\杂七杂八\\多智能体协同Skill方案-2026-12-07\\验证记录\\iteration-forward\\runs\\20261208T105235.252527Z",
+  "generation": 63,
+  "selected_delivery": "report-baseline@1",
+  "consumer": "chapter@1",
+  "baseline_and_consumer_unchanged": true,
+  "candidate_run_status": "rejected",
+  "candidate_object_status": "submitted",
+  "candidate_applicability": "pending",
+  "candidate_hard_failure": "普遍提速50%没有效率对照支持",
+  "optional_iteration_stopped": true,
+  "formal_comparison_passed": false,
+  "comparison_diagnostic": {
+    "ok": false,
+    "validated_generation": 60,
+    "issues": [
+      "candidate轮次未验收或待重判"
+    ],
+    "expected_rejection": true,
+    "published_as_formal_comparison": false,
+    "note": "候选已拒收，按文档不属于正式择优校验适用域；本JSON仅记录诊断调用，未伪造验收。"
+  },
+  "integrity_check": {
+    "ok": true,
+    "generation": 63,
+    "issues": []
+  },
+  "pending_outbox": 0,
+  "real_agents_created": 0,
+  "final_decision": "final-decision@1",
+  "checkpoint": "checkpoint@1",
+  "backup": {
+    "destination": "F:\\杂七杂八\\多智能体协同Skill方案-2026-12-07\\验证记录\\iteration-forward\\runs\\20261208T105235.252527Z\\backup",
+    "generation": 63,
+    "note": "备份仅含权威状态及已引用稳定对象；不含在途工作目录和外部勘误文件。"
+  },
+  "elapsed_seconds": 0.9801,
+  "token_usage": null,
+  "cost": null,
+  "limitations": [
+    "仅本地协议与有限主张检查，不代表完整长报告、生产效果或独立审查。",
+    "比较校验器不接受拒收候选；保留决定来自原状态机的缺陷收尾。",
+    "原有截止临近来自题设，具体时刻未提供；没有伪称预算已耗尽。",
+    "备份不含materials工作稿及外部勘误入口；保留整个运行目录并记录原入口。",
+    "不支持跨任务普遍性、成本下降、效率提升或50%的结论。"
+  ]
+}

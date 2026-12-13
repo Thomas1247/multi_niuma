@@ -1,0 +1,7 @@
+{
+  "affected": ["Extract", "Draft", "Deliver", "Side", "Side2"],
+  "production_ready": ["T1", "T4", "T5"],
+  "review_ready": ["T3", "T7"],
+  "retain": "Base@2",
+  "next": ["Extract", "Draft", "Deliver"]
+}

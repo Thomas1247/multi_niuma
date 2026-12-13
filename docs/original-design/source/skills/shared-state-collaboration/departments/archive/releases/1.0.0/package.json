@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "package_version": "1.0.0",
+  "department": "archive",
+  "must_read": [
+    "workflow.md"
+  ],
+  "references": [
+    "cases.md",
+    "../../../../references/sources/S02-Agent-Skills.md",
+    "../../../../references/sources/S03-LangGraph-Checkpointers.md",
+    "../../../../references/sources/S07-Voyager.md"
+  ],
+  "tools_required": [
+    "宿主实际文件读写与搜索能力",
+    "rg（本地实际可用时）",
+    "已有文档解析工具（对应格式需要时）",
+    "已实现并验证的内容标识和引用检查能力"
+  ],
+  "case_types": [
+    "literature",
+    "design"
+  ],
+  "representative_checks": [
+    "关键主张回查必要原文而非只读摘要",
+    "必需闭包不丢硬约束唯一证据或反例",
+    "案例类型与验证状态明确",
+    "包版本不可变且勘误状态可核查"
+  ]
+}

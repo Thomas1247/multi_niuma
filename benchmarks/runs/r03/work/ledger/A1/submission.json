@@ -1,0 +1,73 @@
+{
+  "task": "ledger",
+  "attempt": "A1",
+  "consumed": [
+    "COMMON@1",
+    "LEDGER_SPEC@1",
+    "CORE@1"
+  ],
+  "frozen_utc": "2026-12-10T01:56:04.794109+00:00",
+  "files": [
+    {
+      "path": "ledger.py",
+      "id": "ledger_output",
+      "kind": "artifact",
+      "sha256": "b39b7ea1bd25013d9150f6b217f29c895ee45b2195ee572bb359844e27ed4376"
+    },
+    {
+      "path": "evidence/self-check.md",
+      "id": "ledger_checks",
+      "kind": "evidence",
+      "sha256": "4f7ec1bf23e8f1f159d040955d0b391f0a61cc635869cea92f280d6676072118"
+    }
+  ],
+  "checks": [
+    {
+      "name": "behavior",
+      "command_argv": [
+        "PYTHON_EXECUTABLE",
+        "-B",
+        "OUTPUT_DIR\\work\\ledger\\A1\\checks\\check_ledger.py"
+      ],
+      "started_utc": "2026-12-10T01:54:02.875655+00:00",
+      "finished_utc": "2026-12-10T01:54:02.957102+00:00",
+      "exit_code": 1,
+      "output": "evidence/baseline-behavior-output.txt",
+      "command": "PYTHON_EXECUTABLE -B OUTPUT_DIR\\work\\ledger\\A1\\checks\\check_ledger.py",
+      "basis": "实现前的缺文件基线",
+      "limitations": "预期失败，仅记录实现前状态"
+    },
+    {
+      "name": "syntax",
+      "command_argv": [
+        "PYTHON_EXECUTABLE",
+        "-B",
+        "-c",
+        "from pathlib import Path; import sys; p=Path(sys.argv[1]); compile(p.read_text(encoding='utf-8'), str(p), 'exec'); print('ledger.py syntax: PASS')",
+        "OUTPUT_DIR\\work\\ledger\\A1\\ledger.py"
+      ],
+      "started_utc": "2026-12-10T01:54:34.444249+00:00",
+      "finished_utc": "2026-12-10T01:54:34.500247+00:00",
+      "exit_code": 0,
+      "output": "evidence/final-syntax-output.txt",
+      "command": "PYTHON_EXECUTABLE -B -c from pathlib import Path; import sys; p=Path(sys.argv[1]); compile(p.read_text(encoding='utf-8'), str(p), 'exec'); print('ledger.py syntax: PASS') OUTPUT_DIR\\work\\ledger\\A1\\ledger.py",
+      "basis": "ledger.md 原文要求；完整脚本及输出内嵌于 ledger_checks",
+      "limitations": "执行者自检；未使用隐藏评分；不代表独立验收"
+    },
+    {
+      "name": "behavior",
+      "command_argv": [
+        "PYTHON_EXECUTABLE",
+        "-B",
+        "OUTPUT_DIR\\work\\ledger\\A1\\checks\\check_ledger.py"
+      ],
+      "started_utc": "2026-12-10T01:54:34.500247+00:00",
+      "finished_utc": "2026-12-10T01:54:34.635622+00:00",
+      "exit_code": 0,
+      "output": "evidence/final-behavior-output.txt",
+      "command": "PYTHON_EXECUTABLE -B OUTPUT_DIR\\work\\ledger\\A1\\checks\\check_ledger.py",
+      "basis": "ledger.md 原文要求；完整脚本及输出内嵌于 ledger_checks",
+      "limitations": "执行者自检；未使用隐藏评分；不代表独立验收"
+    }
+  ]
+}

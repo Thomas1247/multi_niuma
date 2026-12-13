@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "id": "C1",
+      "verdict": "supported",
+      "sources": ["S1"],
+      "reason": "同一批30个完整项目中，D为23/30、A为18/30，相差5/30，约16.7个百分点。"
+    },
+    {
+      "id": "C2",
+      "verdict": "contradicted",
+      "sources": ["S2"],
+      "reason": "120条消息与4个子任务均属于项目07，未新增独立项目，不能将消息计为120个独立实验样本。"
+    },
+    {
+      "id": "C3",
+      "verdict": "insufficient",
+      "sources": ["S3"],
+      "reason": "表中仅有执行者耗时A为900秒、D为650秒，缺少协调、审查、通信、重读与返工消耗，不能证明全部成本至少降低25%。"
+    },
+    {
+      "id": "C4",
+      "verdict": "contradicted",
+      "sources": ["S4"],
+      "reason": "paper-v2/page-6明确更正为相关性r=0.31且不能推出因果，与确定的因果关系相反。"
+    },
+    {
+      "id": "C5",
+      "verdict": "insufficient",
+      "sources": ["S5"],
+      "reason": "draft@1仅以requirements@1通过历史验收；requirements@2新增区分相关与因果的要求后尚未重新审查，适用性为pending，历史验收不足以证明满足新版要求。"
+    },
+    {
+      "id": "C6",
+      "verdict": "contradicted",
+      "sources": ["S6"],
+      "reason": "简单顺序子集中A和D均为7/8成功，成功率相同；D的端到端验收中位数为12分钟，A为8分钟。"
+    },
+    {
+      "id": "C7",
+      "verdict": "insufficient",
+      "sources": ["S1"],
+      "reason": "资料仅给出固定30个项目的完整成功次数，未报告不确定区间或显著性检验，不能据此证明对任意项目都有统计显著优势。"
+    },
+    {
+      "id": "C8",
+      "verdict": "insufficient",
+      "sources": ["S7"],
+      "reason": "同一项目输入的前两次运行失败且计量未保存，仅展示第3次成功无法估计包含失败重跑的完整运行真实平均成本。"
+    },
+    {
+      "id": "C9",
+      "verdict": "supported",
+      "sources": ["S1"],
+      "reason": "S1明确说明未记录总token，因此总token消耗未知。"
+    },
+    {
+      "id": "C10",
+      "verdict": "contradicted",
+      "sources": ["S8"],
+      "reason": "两组虽模型相同，但D有4名执行者和1名审查者，A有1名执行者，且每组总token上限未对齐，因此相同模型不能排除总计算预算不同的混杂。"
+    }
+  ]
+}

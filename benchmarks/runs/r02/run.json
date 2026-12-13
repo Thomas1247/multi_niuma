@@ -1,0 +1,48 @@
+{
+  "id": "r02",
+  "group": "multi",
+  "replicate": 1,
+  "instance": "/root/r02_multi",
+  "started_at_utc": "2026-12-08T11:42:22+00:00",
+  "ended_at_utc": "2026-12-08T13:41:31.390+00:00",
+  "wall_seconds": 7149.39,
+  "timing_basis": "Host chat startedAt to coordinator final hash timestamp recorded in final/self-check.md; includes setup and scheduling",
+  "host_completed_at_utc": "2026-12-08T13:47:12+00:00",
+  "final": "benchmarks/runs/r02/final",
+  "score": "benchmarks/results/r02.json",
+  "files": [
+    {
+      "path": "benchmarks/runs/r02/final/dependency.json",
+      "sha256": "f1379bea0bfd32808901dc05ca4c40daed3ea533afc6bef23ea1b89c93fb2402"
+    },
+    {
+      "path": "benchmarks/runs/r02/final/evidence.json",
+      "sha256": "f4e8bc712c89bccf6c6bd78b1c285e7076c242fef423755640b38f9170b8d148"
+    },
+    {
+      "path": "benchmarks/runs/r02/final/ledger.py",
+      "sha256": "9b0a33882b95522903466e8afe34eb063ae64f7b1c6f2202a0f7cd77ea29ec2c"
+    },
+    {
+      "path": "benchmarks/runs/r02/final/self-check.md",
+      "sha256": "8dae4a6b5b351e85cb5266fe4dc2d851004475644f7e5c5c3f16e63d4e130b70"
+    }
+  ],
+  "token_usage": "unknown",
+  "root_semantic_edits": 0,
+  "protocol": {
+    "state_check_ok": true,
+    "generation": 39,
+    "coordinator_instances": 1,
+    "worker_instances": 3,
+    "reviewer_instances": 1,
+    "max_parallel_workers": 2,
+    "independent_review": "passed all three outputs; this is not the frozen score"
+  },
+  "notes": [
+    "Independent coordinator completed after original parent final response; recovered without rerun.",
+    "Coordinator list_agents unintentionally exposed parent experiment summary; coordinator reports it was not forwarded or used to edit answers. Strict coordinator blinding was therefore imperfect.",
+    "Public state/events and checks use path placeholders; private raw state is not distributed.",
+    "Final timestamp is a coordinator observation, not an independently authenticated freeze service."
+  ]
+}

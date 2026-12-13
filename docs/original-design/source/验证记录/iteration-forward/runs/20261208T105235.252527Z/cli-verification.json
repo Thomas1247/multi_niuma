@@ -1,0 +1,48 @@
+{
+  "fixture": true,
+  "read_only_checks": true,
+  "generation": 63,
+  "initial_commands": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "state-check",
+        "cmd": "python -X utf8 -B 'F:/杂七杂八/多智能体协同Skill方案-2026-12-07/skills/shared-state-collaboration/scripts/team_state.py' check --project 'F:/杂七杂八/多智能体协同Skill方案-2026-12-07/验证记录/iteration-forward/runs/20261208T105235.252527Z/state'",
+        "result": {
+          "chunk_id": "7bcf30",
+          "wall_time_seconds": 0.3937394,
+          "exit_code": 0,
+          "original_token_count": 15,
+          "output": "{\r\n  \"ok\": true,\r\n  \"generation\": 63,\r\n  \"issues\": []\r\n}\r\n"
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "iteration-check",
+        "cmd": "python -X utf8 -B 'F:/杂七杂八/多智能体协同Skill方案-2026-12-07/skills/shared-state-collaboration/scripts/iteration_check.py' --project 'F:/杂七杂八/多智能体协同Skill方案-2026-12-07/验证记录/iteration-forward/runs/20261208T105235.252527Z/state' --report-file 'F:/杂七杂八/多智能体协同Skill方案-2026-12-07/验证记录/iteration-forward/runs/20261208T105235.252527Z/iteration-report-diagnostic-only.json'",
+        "result": {
+          "chunk_id": "720d4b",
+          "wall_time_seconds": 0.3796984,
+          "exit_code": 1,
+          "original_token_count": 30,
+          "output": "{\r\n  \"ok\": false,\r\n  \"validated_generation\": 63,\r\n  \"issues\": [\r\n    \"candidate轮次未验收或待重判\"\r\n  ]\r\n}\r\n"
+        }
+      }
+    }
+  ],
+  "native_exit_verification": {
+    "tool_exit_code": 2,
+    "native_last_exit_code": 2,
+    "issues": [
+      "candidate轮次未验收或待重判"
+    ],
+    "command_note": "同一Python比较器命令后读取 $LASTEXITCODE，再显式 exit $iterationNativeExitCode。"
+  },
+  "usage_obstacles": [
+    "首次PowerShell工具包装将Python非零退出显示为1；显式转交LASTEXITCODE后观察到文档规定的2。",
+    "拒收候选不属于正式比较器适用域；诊断报告未发布为通过的正式比较。"
+  ],
+  "runtime_errors": []
+}

@@ -1,0 +1,11 @@
+{
+  "type": "START",
+  "operation": "host-smoke-op",
+  "task": "H",
+  "attempt": "A1",
+  "instance": "/root/host_smoke",
+  "coordinator": "/root",
+  "epoch": 1,
+  "token": "ff50dd5d9b2d0d7110ab44dcbfe768bdff6a531898dfe070ad9f75c4d2195e5e",
+  "warnings": []
+}

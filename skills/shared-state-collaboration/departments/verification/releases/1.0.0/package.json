@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "package_version": "1.0.0",
+  "department": "verification",
+  "must_read": [
+    "workflow.md"
+  ],
+  "references": [
+    "cases.md",
+    "../../../../references/sources/S03-LangGraph-Checkpointers.md",
+    "../../../../references/sources/S04-LangGraph-Fault-Tolerance.md",
+    "../../../../references/sources/S08-SQLite-Atomic-Commit.md",
+    "knowledge/index.json",
+    "knowledge/core.json"
+  ],
+  "tools_required": [
+    "宿主实际文件读取和限定检查记录写入能力",
+    "项目现有测试、构建或校验工具（适用时）",
+    "已实现并验证的状态、引用和内容标识读取能力"
+  ],
+  "case_types": [
+    "literature",
+    "design"
+  ],
+  "representative_checks": [
+    "稳定待验收产物可被审查但不能流入生产",
+    "独立审查与同实例自检准确区分",
+    "缺少证据保持未验收且不以平均分抵消关键缺陷",
+    "对象版本和当前消费适用性一致"
+  ],
+  "knowledge_catalog": {
+    "path": "knowledge/index.json",
+    "sha256": "73aa4083082f076f10851db67c2cf97bbb062a1748be8c850d9c33d5ae90d44b",
+    "cards": 1
+  }
+}
