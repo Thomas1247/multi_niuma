@@ -41,4 +41,4 @@ jobs:
         run: python scripts/package.py
       - name: Replay registered benchmark results
         if: ${{ hashFiles('benchmarks/run-registry.json') != '' }}
-        run: python -X utf8 -B scripts/replay.py
+        run: python -X utf8 -B scripts/replay.py --frozen-root benchmarks/baseline
