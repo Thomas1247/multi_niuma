@@ -1,0 +1,6 @@
+{
+  "requirements": [
+    {"id": "R1", "task": "Data", "output": "table", "condition": "两种分母分别计算"}
+  ],
+  "integration": {"id": "I1", "task": "Final", "output": "report", "condition": "摘要与表格一致且保留失访限制"}
+}

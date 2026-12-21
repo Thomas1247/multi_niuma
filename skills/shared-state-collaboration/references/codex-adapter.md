@@ -1,17 +1,8 @@
 # Codex宿主适配与启动门
 
-本地脚本仅管理项目状态，不启动或停止模型。真实工具以本次会话提供的schema为准；下表是当前环境可见工具的映射，不是跨宿主API承诺。
+本地脚本只管理状态。单人持久任务使用 `start_local`。真实委派前先从当次宿主工具清单确认创建、消息、等待、停止和实例可见范围。不同版本的工具名称和参数会变化，不从示例推断可调用性。
 
-| 协议动作 | 当前原生子代理工具 | 实际限制 |
-| --- | --- | --- |
-| 创建执行者 | collaboration__spawn_agent | 返回canonical task name；先只读启动 |
-| 查询活动实例 | collaboration__list_agents | 仅当前root树；不能证明树外/历史实例不存在 |
-| 发工作消息 | collaboration__send_message | 不触发idle实例新轮；按实际状态使用 |
-| 恢复idle实例执行 | collaboration__followup_task | 显式发送新任务会触发执行 |
-| 等待 | collaboration__wait_agent | 返回更新概况；再读实际消息/产物 |
-| 请求中断 | collaboration__interrupt_agent | 核返回及实际状态；不把请求等同所有写入已结束 |
-
-这些工具只能由代理直接调用，不可放进functions.exec，也不是可从Python调用的函数。跨用户拥有的聊天工具有单独授权规则，本协议优先使用原生子代理完成子任务。主代理和子代理共享文件系统，约定写入范围不构成ACL。
+有些环境提供 `multi_agent_v1` 下的 spawn_agent、send_input、wait_agent、close_agent 和 resume_agent。按实际工具文档确认具体行为及授权。若无法列举历史实例，记录创建结果未知，先核实身份及回执。禁止在结果未知时重复派工。关闭请求不等于文件写入已停止，共享路径约定也不构成 ACL。
 
 ## 初次发现
 
@@ -23,7 +14,7 @@
 
 1. 在状态工具创建合同/轮次，核就绪，保存dispatch意图。
 2. 用真实spawn工具创建，初始message使用下方只读提示，携带op_id和项目入口位置。
-3. 校验宿主回执及canonical实例标识，bind保存回执，再activate取得许可。
+3. 核验宿主回执与实例标识，bind 保存回执。独立审查在此时只提供原始要求与必要输入，通过 expect 登记预期后再 activate，开放待审成果。
 4. 发送START。实例读取当前权威快照核对任务/合同/轮次/实例/epoch，回报理解确认；协调者登记start_ack。仅确认后允许进入产物写入。
 5. 继续工作前若发现版本/许可不符，停止受影响动作并报告；不按聊天中的旧许可继续。
 

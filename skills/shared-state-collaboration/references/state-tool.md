@@ -2,6 +2,8 @@
 
 实现为 Python 3.10+ 标准库程序 `scripts/team_state.py`，仅使用本地文件和 SQLite；不安装框架，不联网，不启动代理。项目目录必须是本机文件系统上的新目录。SQLite 中一条版本化元数据快照是唯一权威源；正文和证据按 SHA-256 保存到 `objects/`。同一事务提交引用、适用性、通知待办和发布代次。`project.json` 只有固定 schema 与数据库入口；`views/` 是可重建视图。
 
+新建项目使用状态格式 2。先读[完整交付与审查示例](long-tasks.md)，了解证据绑定、单人持久执行与整体交付清单。
+
 ## CLI
 
 在 PowerShell 中将 `$skill` 设为实际技能目录，`$project` 是具体项目状态目录。下列命令创建一个新项目；已有目录使用 `snapshot`。
@@ -23,6 +25,7 @@ python "$skill\scripts\team_state.py" check --project $project
 | `prepare` | `--source-file --id --version [--metadata-file]` | 完整复制正文，fsync 后发布内容地址文件，返回对象描述；不改变权威代次 |
 | `apply` | `--coordinator --epoch --expected-generation --command-file` | 在事务中校验并执行一条 JSON 动作 |
 | `snapshot` | 无 | 读取当前已提交权威快照 |
+| `delivery` | 无 | 只读检查当前 delivery-plan、逐项依据、最终整合版本和未决操作。未通过返回 1 |
 | `check` | 无 | SQLite 完整性、引用文件、哈希、schema、包勘误检查 |
 | `export` | 无 | 导出带 generation 的只读 JSON 视图，不可据此放行控制动作 |
 | `context` | `--run T1/A1` | 展开合同、祖先约束、must_read、输入及原始来源闭包；去重而不裁剪 |
@@ -64,7 +67,9 @@ python "$skill\scripts\team_state.py" apply --project $project --coordinator 'ro
 | --- | --- |
 | `publish` | `objects` 为 prepare 返回的完整描述数组；`evidence` 为实际依据位置/检查说明。只供协调者发布核心、接口、来源、决策等规范对象；执行产物用 submit。新版本触发生产消费者及其派生物传递失效，待通知事件与新引用同事务提交 |
 | `contract` | `contract` 完整字段见上例；子任务 `parent:{task,version}`；`constraints:[{object,clauses:[条目]}]`；`inputs:[{object,purpose:production或review}]`；`packages:[{id,version}]`。需独立审查时加 `independent_review:true`。父约束按条目继承，父任务所有输入不自动下发；合同升级使旧轮次及其产物、实际下游待重判并保存通知，历史验收不覆盖 |
-| `run` | `task,contract,attempt`；可选 `dependencies:[具体任务/轮次]`、`feedback:[对象键]`。禁止覆写旧轮次，当前实例及未决写入未停止时不能交接 |
+| `run` | `task,contract,attempt`，可选 `dependencies` 与 `feedback`。轮次不可覆盖 |
+| `start_local` | `run,operation,granted_tools`。单人生产轮次使用当前协调者身份，原子完成本地许可登记，返回 submit 所需许可 |
+| `expect` | `operation,instance,expectations`。在审查 bind 后 activate 前冻结一次，键为验收条件原文，值为独立预期 |
 | `dispatch` | `run,operation,capacity,granted_tools,config`。在调用宿主创建前记录意图；capacity 为现场核实的本项目可用总槽位，含已占用本项目槽位。核输入用途、包锁及勘误、工具、文件冲突与容量；返回 READ_ONLY_WAIT |
 | `bind` | `operation,instance,receipt`。receipt 存真实宿主回执，不能凭执行者自报ID绑定 |
 | `activate` | `operation`。绑定后返回 `type,operation,task,attempt,instance,coordinator,epoch,token,warnings`；合同从不可变的任务/轮次引用读取并核对当前版本。token 是合作协议指纹，不是秘密、身份认证或宿主API |
@@ -135,7 +140,10 @@ with tempfile.TemporaryDirectory() as directory:
            token=permit['token'], objects=[artifact], checks=['已实际读取R@1并核对文档'])
     proof = workspace / 'check.txt'
     proof.write_text('实际检查：说明文档包含交付结果，与REQ-1一致。', encoding='utf-8')
-    evidence = state.prepare(proof, 'check', '1', kind='evidence')
+    evidence = state.prepare(proof, 'check', '1', kind='evidence',
+                             verification=dict(targets=['result@1'], condition='内容满足用户要求',
+                                               method='读回并与 REQ-1 比较', observed='有明确的交付说明',
+                                               passed=True))
     commit('publish', objects=[evidence], evidence=['本次实际检查输出'])
     commit('accept', run=run, objects=['result@1'], reviewer='simulation-reviewer',
            checks=[dict(condition='内容满足用户要求', passed=True, evidence=['check@1'])],
@@ -159,7 +167,7 @@ independent_review:true 时，直接证据须由 reviewer 对应的已绑定实�
 
 ## 兼容、备份与实现边界
 
-当前唯一可写结构为 schema 1；项目入口、数据库 user_version、快照内 schema 三者每次写入一致才允许提交。保留本工具 state.payload 存储封套的未知版本可读取快照、检查与导出，写入和 prepare 被拒绝；封套本身不可解析时报告错误并保留源库。首版尚无跨 schema 转换器；不把版本号修改、重建空库或备份恢复称为迁移。需要迁移时先停止写入、保留完整备份，再实现并验证源版本转换器，核对引用与未决状态，最后切换入口。
+项目入口、数据库 user_version 和快照的 schema 都须为 2。状态格式 1 支持 snapshot 和 export，check 会报告版本差异。旧记录没有强制的验收证据绑定，无法自动补成已验证关系。旧项目用原版继续，或保留原库备份，在新目录按最新合同重新登记和验收需要沿用的产物。不要原地改版本号。知识卡、包与迭代报告各自使用独立格式版本。
 
 `backup` 使用 SQLite backup API固定一个已提交代次，再复制其稳定对象，最后生成完成标记。备份不含在途工作目录、未引用文件、外部包目录与勘误入口；这些应按项目需要另行保存。恢复只写入新目录并检查物理及结构完整性，保留包勘误/不可读入口等业务待处理状态；这些问题按实际消费者限制就绪，不阻止无关任务恢复。恢复状态库不会消除宿主仍在运行的实例，再次派工仍需真实宿主对账。
 

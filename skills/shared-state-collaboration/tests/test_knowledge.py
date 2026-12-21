@@ -282,7 +282,7 @@ class KnowledgeTests(unittest.TestCase):
         project = self.base / "project"
         state = team_state.TeamState.init(project, "coordinator")
         card_file = self.base / "knowledge-card.json"
-        card_file.write_bytes(self.module._canonical(record["card"]))
+        card_file.write_bytes((ROOT / record["origin"]["path"]).read_bytes())
         digest = record["sha256"]
         index_file = ROOT / record["origin"]["path"]
         index_file = index_file.parent / "index.json"
@@ -291,6 +291,7 @@ class KnowledgeTests(unittest.TestCase):
         card_obj = state.prepare(card_file, "department-knowledge-offline-evidence", "1.0.0",
                                  kind="knowledge", authority="engineering@1.0.0",
                                  scope="shared", conditions=record["card"]["applies_to"],
+                                 qualification="已核对部门来源，限当前工程证据核查任务",
                                  dependencies=[index_obj["key"]])
         snap = state.snapshot()
         state.apply({"action": "publish", "objects": [index_obj, card_obj],
@@ -315,7 +316,11 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(set(context["objects"]), {index_obj["key"], card_obj["key"]})
         self.assertEqual(context["packages"], contract["packages"])
         self.assertEqual(context["objects"][card_obj["key"]]["dependencies"], [index_obj["key"]])
-        self.assertEqual(len(digest), 64)
+        self.assertEqual(card_obj["sha256"], digest)
+        snap = state.snapshot()
+        state.apply(dict(action="start_local", run="T/A1", operation="local",
+                         granted_tools=["scripts/knowledge.py"]), snap["coordinator"],
+                    snap["epoch"], snap["generation"])
 
     def test_cli_default_validation_and_search_are_read_only(self):
         for args in (['validate'], ['search', '--query', '证据', '--department', 'archive']):

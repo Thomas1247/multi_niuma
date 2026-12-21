@@ -1,6 +1,6 @@
 # 设计—实现对照与产品边界
 
-核对日期：2026-12-13。对照对象为原始档案 `original-design/source/`、当前源码 `../skills/shared-state-collaboration/`、仓库测试和 `../benchmarks/`。此页区分“有设计”“代码已实现”“测试覆盖”和“真实效果已验证”，不互相替代。
+本页按 v1.1.0 更新。历史实验和原始设计单独保留。
 
 ## 原始方案的关键设计与当前状态
 
@@ -14,12 +14,13 @@
 | 独立审查与证据验收 | 审查记录校验 `expected`、方法、观察、结论及受审版本；验收工具检查结构和状态条件 | 结构/版本校验有回归测试；检查器不能证明语义判断正确，独立性取决于真实独立实例 | `../skills/shared-state-collaboration/scripts/team_state.py`、`tests/test_acceptance.py` |
 | 记忆/部门能力包版本与勘误 | 随附版本化资料和勘误快照，提供采用与核查协议 | 不是联网更新服务；不会自动发现未同步的新勘误或后台周期运行 | `../skills/shared-state-collaboration/departments/`、`references/package-lifecycle.md` |
 | 多轮优化保留基线并凭证据选择 | 独立候选、评分标准、选择记录模板及只读结构检查 | 可检查候选记录的结构和条件；不替代外部质量评审，也不自动晋升候选 | `../skills/shared-state-collaboration/references/iterative-improvement.md`、`scripts/iteration_check.py` |
-| 按需选择简单、自检或协作路径 | 严格 JSON 输入的确定性路由为 `direct`、`structured_self_check` 或 `collaborative`，且 Skill 入口要求实际调用脚本 | 路由代码和反例有测试；路由本身不是质量预测器，也不能证明协作更优 | `../skills/shared-state-collaboration/references/routing.md`、`scripts/routing.py`、`tests/test_routing_contract.py` |
+| 按需路由 | direct、structured_self_check、persistent_solo、collaborative、blocked | 运行脚本后按真实宿主能力执行 | [路由契约](../skills/shared-state-collaboration/references/routing.md) |
+| 整体交付 | 绑定硬要求、产物、条件、当前验收依据和整合版本，独立审查预期在启动前冻结 | 只检查已登记的证明关系，未关联的语义仍需人工复核 | [长任务指南](../skills/shared-state-collaboration/references/long-tasks.md) |
 | 研究依据、故障测试与可复核效果实验 | 研究来源卡、行为测试、公开冻结任务/结果/报告及重放脚本 | 历史实验是小样本 pilot，不是新宿主重复实验或普遍优势证明 | `../skills/shared-state-collaboration/references/sources/`、`../benchmarks/REPORT.md`、`../benchmarks/REPAIR.md` |
 
 ## 设计亮点如何准确介绍
 
-1. **最低充分协作路由**：把直接完成、结构化自检与真实协作分开；价值是避免规则强制“所有任务多代理化”，不是已证明节约了多少时间或 token。
+1. **按需要选择执行方式**。单人也能持久跟踪依赖，分工和独立审查由任务决定。
 2. **版本化证据与真实消费驱动的影响分析**：记录生产消费、审查消费和具体对象版本，减少把普通步骤依赖误当成跨任务版本依赖的风险；前提是实际消费关系被正确登记。
 3. **部门能力包与执行实例分离**：稳定保存可复用的工作方法，运行时团队按需要形成；Skill 提供指引，不是代理平台或岗位 API。
 4. **本地事务状态、稳定产物和可恢复协议**：在单机工具能力范围内加强可追溯性和故障边界；不代表分布式数据库或宿主操作的原子性。

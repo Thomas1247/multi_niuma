@@ -67,7 +67,8 @@ class StateTests(unittest.TestCase):
         return obj["key"]
 
     def accept(self, run, obj):
-        proof = self.publish("proof-" + obj.replace("@", "-"))
+        proof = self.publish("proof-" + obj.replace("@", "-"), verification=dict(
+            targets=[obj], condition="结果满足合同", method="读回夹具", observed="符合", passed=True))
         return self.apply("accept", run=run, objects=[obj], reviewer="independent-reviewer",
                           checks=[{"condition": "结果满足合同", "passed": True, "evidence": [proof]}],
                           limitations=[])

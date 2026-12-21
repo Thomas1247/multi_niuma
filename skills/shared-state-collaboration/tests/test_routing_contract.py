@@ -39,10 +39,14 @@ class RoutingContractTests(unittest.TestCase):
                        goal='生成多字段 JSON 并逐项核对')
         self.assertEqual(self.routing.choose_route(**request), 'structured_self_check')
 
-    def test_cross_task_production_dependency_uses_collaboration(self):
-        request = dict(BASE_REQUEST,
-                       requires_cross_task_production_dependency=True)
-        self.assertEqual(self.routing.choose_route(**request), 'collaborative')
+    def test_state_and_hiring_are_separate(self):
+        for flag in ('requires_cross_task_production_dependency', 'needs_persistence', 'needs_recovery'):
+            request = dict(BASE_REQUEST, **{flag: True})
+            self.assertEqual(self.routing.choose_route(**request), 'persistent_solo')
+            request.update(needs_independent_review=True)
+            self.assertEqual(self.routing.choose_route(**request), 'collaborative')
+            request.update(missing_prerequisites=True)
+            self.assertEqual(self.routing.choose_route(**request), 'blocked')
 
     def test_explicit_parallel_requirement_uses_collaboration(self):
         request = dict(BASE_REQUEST, parallel_execution_required=True)

@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict, deque
 from contextlib import closing
+from graphlib import CycleError, TopologicalSorter
 import hashlib
 import json
 import os
@@ -14,7 +16,7 @@ import sys
 import tempfile
 from datetime import datetime, timezone
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 ACTIVE_OPERATIONS = {"intent", "unknown", "bound", "active", "started"}
 OBJECT_KINDS = {"core", "interface", "evidence", "decision", "knowledge", "package", "artifact", "feedback"}
 
@@ -30,6 +32,14 @@ def now():
 def require(condition, message):
     if not condition:
         raise StateError(message)
+
+
+def unique_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        require(key not in fields, 'JSON字段重复，不能覆盖原始记录')
+        fields[key] = value
+    return fields
 
 
 def encoded(value):
@@ -148,7 +158,7 @@ class TeamState:
 
     def prepare(self, source, oid, version, *, kind="evidence", dependencies=None,
                 must_read=None, review_dependencies=None, authority="coordinator", scope="project",
-                conditions=None, claim_type="fact"):
+                conditions=None, claim_type="fact", verification=None, qualification=None):
         identifier(oid)
         identifier(version)
         require(kind in OBJECT_KINDS, "未知对象类型")
@@ -167,7 +177,8 @@ class TeamState:
                 "kind": kind, "path": relative, "sha256": sha, "authority": authority,
                 "scope": scope, "conditions": conditions or [], "claim_type": claim_type,
                 "dependencies": dependencies or [], "must_read": must_read or [],
-                "review_dependencies": review_dependencies or []}
+                "review_dependencies": review_dependencies or [],
+                "verification": verification, "qualification": qualification}
 
     def _integrity(self, obj):
         try:
@@ -202,7 +213,73 @@ class TeamState:
             obj = state["objects"][key]
             historical = set(obj.get("review_dependencies", [])) if validation else set()
             stack.extend([ref for ref in obj["dependencies"] if ref not in historical] + obj["must_read"])
+            if validation:
+                stack.extend(obj.get("support", []))
         return seen
+
+    @staticmethod
+    def _admissible(obj):
+        key = obj["key"]
+        scoped = (obj["scope"] == "project" or (obj["scope"], obj["kind"]) in
+                  {("skill-release", "package"), ("shared", "knowledge")})
+        require(scoped and obj["claim_type"] in {"fact", "decision"},
+                f"确定依据的作用域、类型或主张状态不适用：{key}")
+        if obj["conditions"] or obj["authority"] != "coordinator":
+            reason = obj.get("qualification")
+            require(isinstance(reason, str) and reason.strip(), f"缺少来源权威和适用条件的核查说明：{key}")
+        if obj.get("run") and obj["status"] == "accepted":
+            require(obj.get("support"), f"旧验收缺少版本绑定，须重新提交核验：{key}")
+
+    def _verify_card(self, state, obj):
+        card = json.loads(self._path(obj["path"]).read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+        require(isinstance(card, dict) and card.get("version") == obj["content_version"]
+                and card.get("applies_to") == obj["conditions"], "知识卡版本或适用条件不符")
+        for ref in obj["dependencies"]:
+            index = state["objects"][ref]
+            if index["kind"] != "package" or index["scope"] != "skill-release":
+                continue
+            catalog = json.loads(self._path(index["path"]).read_text(encoding="utf-8"),
+                                 object_pairs_hook=unique_fields)
+            department, version = card["department"], index["content_version"]
+            if (obj["authority"] == f"{department}@{version}" and catalog["department"] == department
+                    and catalog["package_version"] == version and any(
+                        entry["id"] == card["id"] and entry["version"] == card["version"]
+                        and entry["sha256"] == obj["sha256"] for entry in catalog["cards"])):
+                package = state["packages"].get(department)
+                require(package and package["version"] == version and
+                        package["observed"]["status"] == "valid" and
+                        self._package_status(package) == package["observed"], "知识卡对应包未锁定或勘误已改变")
+                return
+        raise StateError(f"共享知识卡未绑定匹配的原始发布索引：{obj['key']}")
+
+    def _verify_sources(self, state, seeds):
+        for key in sorted(self._closure(state, seeds, validation=True)):
+            obj = state["objects"][key]
+            self._admissible(obj)
+            require(obj["status"] == "accepted" and obj["applicability"] == "applicable"
+                    and state["current"].get(obj["id"]) == key and self._integrity(obj) is None,
+                    f"生产来源未验收、失效或损坏：{key}")
+            if obj["scope"] == "shared":
+                self._verify_card(state, obj)
+            if obj.get("run"):
+                run = state["runs"][obj["run"]]
+                contract = self._contract(state, run)
+                require(run["applicability"] == "applicable"
+                        and state["tasks"][run["task"]]["current_contract"] == run["contract"],
+                        f"生产来源合同已失效：{key}")
+                self._check_parent(state, contract)
+                self._check_packages(state, contract)
+
+    @staticmethod
+    def _check_parent(state, contract):
+        parent = contract["parent"]
+        while parent:
+            task = parent["task"]
+            old = state["contracts"][f"{task}@{parent['version']}"]
+            current = state["contracts"][f"{task}@{state['tasks'][task]['current_contract']}"]
+            require(old["constraints"] == current["constraints"] and old["parent"] == current["parent"],
+                    f"父合同继承关系或约束已改变，须重新绑定：{task}")
+            parent = current["parent"]
 
     def _package_status(self, package):
         try:
@@ -249,27 +326,21 @@ class TeamState:
         direct_review = {i["object"] for i in contract["inputs"] if i["purpose"] == "review"}
         seeds = self._references(contract) | set(run["feedback"])
         production_seeds = seeds - direct_review
-        validation = self._closure(state, production_seeds, validation=True) | direct_review
-        for key in validation:
+        self._check_parent(state, contract)
+        self._verify_sources(state, production_seeds)
+        locked = {f"{p['id']}@{p['version']}" for p in contract["packages"]}
+        for key in production_seeds:
+            obj = state["objects"][key]
+            if obj["scope"] == "shared":
+                require(obj["authority"] in locked, "合同须锁定直接采用的共享知识包")
+        for key in direct_review:
             obj = state["objects"][key]
             problem = self._integrity(obj)
             applicable = obj["applicability"] == "applicable" and state["current"].get(obj["id"]) == key
-            if review and key in direct_review:
-                require(obj["status"] in {"submitted", "accepted"}, "审查对象必须是稳定提交")
-                if problem or not applicable:
-                    warnings.append({"object": key, "issue": problem or "版本或适用性有问题，可形成缺陷"})
-            else:
-                require(problem is None, f"输入完整性失败：{key}：{problem}")
-                require(applicable, f"输入版本不再适用：{key}")
-                require(obj["status"] == "accepted", f"生产确定输入尚未验收：{key}")
-        for locked in contract["packages"]:
-            package = state["packages"].get(locked["id"])
-            require(package is not None and package["version"] == locked["version"], "部门包未锁定或版本不符")
-            status = self._package_status(package)
-            require(status == package["observed"], "勘误状态已变化，先 observe_errata 发布影响")
-            require(status["status"] == "valid", "采用的部门包存在有效勘误或待核状态")
-            if granted_tools is not None:
-                require(set(package["tools"]) <= set(granted_tools), "不满足部门包工具条件")
+            require(obj["status"] in {"submitted", "accepted"}, "审查对象必须是稳定提交")
+            if problem or not applicable:
+                warnings.append({"object": key, "issue": problem or "版本或适用性有问题，可形成缺陷"})
+        self._check_packages(state, contract, granted_tools)
         if check_dependencies:
             input_producers = {state["objects"][i["object"]].get("run")
                                for i in contract["inputs"] if i["purpose"] == "review"}
@@ -279,6 +350,17 @@ class TeamState:
                         (review and parent in input_producers and producer["status"] in {"submitted", "rejected"}),
                         f"执行依赖尚未完成相应用途验收：{parent}")
         return warnings
+
+    def _check_packages(self, state, contract, granted_tools=None):
+        for locked in contract["packages"]:
+            package = state["packages"].get(locked["id"])
+            require(package is not None and package["version"] == locked["version"], "部门包未锁定或版本不符")
+            require(not package.get("observation_error"), "存在未解除的勘误核查错误，先 observe_errata")
+            status = self._package_status(package)
+            require(status == package["observed"], "勘误状态已变化，先 observe_errata 发布影响")
+            require(status["status"] == "valid", "采用的部门包存在有效勘误或待核状态")
+            if granted_tools is not None:
+                require(set(package["tools"]) <= set(granted_tools), "不满足部门包工具条件")
 
     def _notify(self, state, run, versions, reason):
         if state["tasks"][run["task"]]["current_run"] != run["id"]:
@@ -290,25 +372,33 @@ class TeamState:
                                              "generation": state["generation"] + 1}
 
     def _impact(self, state, changed, reason, package=None, notify_versions=None):
-        affected_objects = set(changed)
+        # 反向索引只针对本次事务快照。历史受审版本不传递生产失效。
+        products, consumers = defaultdict(set), defaultdict(set)
+        for key, obj in state["objects"].items():
+            derivation = set(obj["dependencies"]) - set(obj.get("review_dependencies", []))
+            for ref in derivation | set(obj["must_read"]) | set(obj.get("support", [])):
+                products[ref].add(key)
         affected_runs = set()
-        while True:
-            previous = (len(affected_objects), len(affected_runs))
-            for key, obj in state["objects"].items():
-                derivation = set(obj["dependencies"]) - set(obj.get("review_dependencies", []))
-                if (derivation | set(obj["must_read"])) & affected_objects:
-                    affected_objects.add(key)
-            for rid, run in state["runs"].items():
-                contract = self._contract(state, run)
-                uses_package = package is not None and any(p["id"] == package for p in contract["packages"])
-                production_refs = {item["object"] for item in contract["inputs"] if item["purpose"] == "production"}
-                production_refs.update(item["object"] for item in contract["constraints"])
-                production_refs.update(contract["must_read"])
-                if production_refs & affected_objects or set(run["feedback"]) & affected_objects or uses_package:
-                    affected_runs.add(rid)
-                    affected_objects.update(run["outputs"])
-            if previous == (len(affected_objects), len(affected_runs)):
-                break
+        queue = deque(changed)
+        for rid, run in state["runs"].items():
+            contract = self._contract(state, run)
+            refs = {i["object"] for i in contract["inputs"] if i["purpose"] == "production"}
+            refs.update(c["object"] for c in contract["constraints"])
+            for ref in refs | set(contract["must_read"]) | set(run["feedback"]):
+                consumers[ref].add(rid)
+            if package is not None and any(p["id"] == package for p in contract["packages"]):
+                affected_runs.add(rid)
+                queue.extend(run["outputs"])
+        affected_objects = set()
+        while queue:
+            key = queue.popleft()
+            if key in affected_objects:
+                continue
+            affected_objects.add(key)
+            queue.extend(products[key])
+            for rid in consumers[key] - affected_runs:
+                affected_runs.add(rid)
+                queue.extend(state["runs"][rid]["outputs"])
         for key in affected_objects:
             if key in state["objects"]:
                 state["objects"][key]["applicability"] = "pending"
@@ -328,16 +418,14 @@ class TeamState:
             require(obj["key"] == f"{identifier(obj['id'])}@{identifier(obj['content_version'])}", "对象键与版本不符")
             require(obj["key"] not in state["objects"], "已发布对象不可覆盖，请准备新版本")
             require(obj["kind"] in OBJECT_KINDS, "未知对象类型")
+            require("support" not in obj, "验收依据只能由验收动作登记")
+            require(obj["claim_type"] in {"fact", "decision", "hypothesis", "proposal"},
+                    "未知主张类型")
             require(self._integrity(obj) is None, f"准备对象完整性失败：{obj['key']}")
             require(set(obj["dependencies"] + obj["must_read"]) <= set(state["objects"]) | keys, "对象存在未登记依赖")
             require(set(obj.get("review_dependencies", [])) <= set(obj["dependencies"]), "历史受审对象必须同时列入来源依赖")
             validation_seeds = (set(obj["dependencies"]) - set(obj.get("review_dependencies", []))) | set(obj["must_read"])
-            for dependency in self._closure(state, validation_seeds - keys, validation=True):
-                source = state["objects"][dependency]
-                require(self._integrity(source) is None and source["status"] == "accepted"
-                        and source["applicability"] == "applicable"
-                        and state["current"].get(source["id"]) == dependency,
-                        f"派生依据未验收、失效或完整性失败：{dependency}")
+            self._verify_sources(state, validation_seeds - keys)
             if run is None:
                 require(obj["kind"] not in {"artifact", "feedback"}, "执行产物必须经绑定轮次提交")
                 require(not obj.get("review_dependencies"), "历史审查依赖只能由审查合同的正式提交产生")
@@ -350,28 +438,15 @@ class TeamState:
             state["current"][obj["id"]] = key
         for obj in objects:
             validation_seeds = (set(obj["dependencies"]) - set(obj.get("review_dependencies", []))) | set(obj["must_read"])
-            for dependency in self._closure(state, validation_seeds, validation=True):
-                source = state["objects"][dependency]
-                require(self._integrity(source) is None and source["status"] == "accepted"
-                        and source["applicability"] == "applicable"
-                        and state["current"].get(source["id"]) == dependency,
-                        f"发布后生产依据未验收或不再适用：{dependency}")
+            self._verify_sources(state, validation_seeds)
         return affected
 
     @staticmethod
     def _acyclic(graph):
-        visiting, done = set(), set()
-        def visit(node):
-            require(node not in visiting, "执行轮次或委派链存在循环")
-            if node in done:
-                return
-            visiting.add(node)
-            for other in graph.get(node, []):
-                visit(other)
-            visiting.remove(node)
-            done.add(node)
-        for node in graph:
-            visit(node)
+        try:
+            TopologicalSorter(graph).prepare()
+        except CycleError as exc:
+            raise StateError("执行轮次或委派链存在循环") from exc
 
     def _review_finding(self, state, obj, reviewer, condition):
         review = state['runs'].get(obj.get('run'))
@@ -380,12 +455,6 @@ class TeamState:
                 and review['instance'] == reviewer
                 and self._contract(state, review)['kind'] == 'review',
                 '独立验收证据须来自该审查实例已验收的审查轮次')
-        def unique_fields(pairs):
-            fields = {}
-            for key, value in pairs:
-                require(key not in fields, '审查报告JSON字段重复，不能覆盖原始结论')
-                fields[key] = value
-            return fields
         try:
             report = json.loads(self._path(obj['path']).read_text(encoding='utf-8'),
                                 object_pairs_hook=unique_fields)
@@ -410,6 +479,8 @@ class TeamState:
                             for field in ('expected', 'method', 'observed')),
                     '审查条目须记录独立预期、实际方法、观察结果和布尔结论')
             if label == condition:
+                require(review.get("expectations", {}).get(label) == finding["expected"],
+                        "独立预期须在审查启动前由已绑定审查者登记，且与报告一致")
                 require(finding['passed'] is True, '独立审查未通过该验收条件')
                 covered.update(targets)
         require(bool(covered), '独立审查未检查该验收条件')
@@ -473,6 +544,9 @@ class TeamState:
             if parent is not None:
                 parent_key = f"{parent['task']}@{parent['version']}"
                 require(parent_key in state["contracts"] and parent["task"] != task, "父合同不存在或直接自循环")
+                require(state["tasks"][parent["task"]]["current_contract"] == parent["version"],
+                        "新合同须引用当前父合同")
+                self._check_parent(state, contract)
                 parent_contract = state["contracts"][parent_key]
                 for constraint in parent_contract["constraints"]:
                     matches = [c for c in contract["constraints"] if c["object"] == constraint["object"]]
@@ -488,15 +562,25 @@ class TeamState:
             self._acyclic({tid: [value["parent"]["task"]] if value["parent"] else []
                            for tid, value in current_contracts.items()})
             if task in state["tasks"]:
-                current = state["tasks"][task].get("current_run")
-                if current:
-                    require(not any(op["run"] == current and op["status"] in ACTIVE_OPERATIONS
-                                    for op in state["operations"].values()), "活动轮次未停止，不能切换合同")
-                    previous_run = state["runs"][current]
-                    previous_run["applicability"] = "pending"
-                    versions = [f"contract:{key}"]
-                    self._notify(state, previous_run, versions, "任务合同已升级")
-                    self._impact(state, previous_run["outputs"], "上游任务合同已升级", notify_versions=versions)
+                prior = state["tasks"][task]["current_contract"]
+                old = state["contracts"][f"{task}@{prior}"]
+                require(not any(state["runs"][op["run"]]["task"] == task and op["status"] in ACTIVE_OPERATIONS
+                                for op in state["operations"].values()), "活动轮次未停止，不能切换合同")
+                affected = {task}
+                if old["constraints"] != contract["constraints"] or old["parent"] != parent:
+                    while True:
+                        children = {tid for tid, item in current_contracts.items()
+                                    if item["parent"] and item["parent"]["task"] in affected}
+                        if children <= affected:
+                            break
+                        affected.update(children)
+                outputs = []
+                for previous_run in state["runs"].values():
+                    if previous_run["task"] in affected and previous_run["applicability"] == "applicable":
+                        previous_run["applicability"] = "pending"
+                        self._notify(state, previous_run, [f"contract:{key}"], "任务或祖先合同已升级")
+                        outputs.extend(previous_run["outputs"])
+                self._impact(state, outputs, "上游任务合同已升级", notify_versions=[f"contract:{key}"])
             state["contracts"][key] = contract
             state["tasks"].setdefault(task, {"current_run": None})["current_contract"] = version
             return {"contract": key}
@@ -522,6 +606,19 @@ class TeamState:
                                       "applicability": "applicable", "instance": None, "outputs": [], "acceptances": []}
             state["tasks"][task]["current_run"] = rid
             return {"run": rid}
+        if action == "start_local":
+            rid, oid = cmd["run"], identifier(cmd["operation"])
+            run = state["runs"][rid]
+            require(self._contract(state, run)["kind"] == "production", "单人执行不能冒充独立审查")
+            self._execute(state, dict(action="dispatch", run=rid, operation=oid, capacity=1,
+                                      granted_tools=cmd["granted_tools"], config={"local": True}))
+            op = state["operations"][oid]
+            op.update(status="bound", instance=state["coordinator"])
+            run.update(status="bound", instance=state["coordinator"])
+            permit = self._execute(state, dict(action="activate", operation=oid))
+            self._execute(state, dict(action="start_ack", operation=oid, instance=run["instance"],
+                                      token=permit["token"]))
+            return permit
         if action == "dispatch":
             rid, oid = cmd["run"], identifier(cmd["operation"])
             require(oid not in state["operations"], "操作ID已存在；先对账，不重复创建")
@@ -550,6 +647,7 @@ class TeamState:
             outcome = "bound" if action == "bind" else cmd["outcome"]
             require(bool(cmd.get("receipt")), "必须记录真实宿主回执或对账依据")
             require(outcome in {"bound", "unknown", "not_created", "stopped"}, "未知对账结果")
+            require(operation["status"] in ACTIVE_OPERATIONS, "已结束操作不能由迟到回执改写")
             if outcome == "bound":
                 require(operation["status"] in {"intent", "unknown", "bound"}, "已执行或终止操作不能重新绑定")
                 instance = cmd.get("instance")
@@ -568,6 +666,19 @@ class TeamState:
             operation["status"] = outcome
             operation["receipt"] = cmd["receipt"]
             return {"operation": operation["id"], "status": outcome}
+        if action == "expect":
+            operation = state["operations"][cmd["operation"]]
+            run = state["runs"][operation["run"]]
+            require(operation["status"] == "bound" and operation["instance"] == cmd["instance"]
+                    and self._contract(state, run)["kind"] == "review" and "expectations" not in run,
+                    "须在绑定审查者后、启动前一次性登记独立预期")
+            expectations = cmd.get("expectations")
+            require(isinstance(expectations, dict) and expectations
+                    and all(isinstance(k, str) and k.strip() and isinstance(v, str) and v.strip()
+                            for k, v in expectations.items()), "须逐条件给出独立预期")
+            run["expectations"] = dict(expectations)
+            run["expectation_generation"] = state["generation"] + 1
+            return {"run": run["id"]}
         if action == "activate":
             operation = state["operations"][cmd["operation"]]
             require(operation["status"] in {"bound", "active", "started"}, "实例未完成实际绑定")
@@ -620,7 +731,9 @@ class TeamState:
                 return {}
             self._ready(state, run, check_dependencies=False)
             objects = cmd.get("objects", [])
-            require(objects and set(objects) <= set(run["outputs"]), "验收必须精确绑定本轮产物版本")
+            require(isinstance(objects, list) and objects and len(set(objects)) == len(objects)
+                    and set(objects) <= set(run["outputs"]), "验收必须精确绑定本轮产物版本")
+            require(type(cmd.get('integrate', False)) is bool, "integrate 必须是布尔值")
             contract = self._contract(state, run)
             checks = cmd.get("checks", [])
             require(isinstance(checks, list) and len(checks) == len(contract['acceptance'])
@@ -646,18 +759,29 @@ class TeamState:
                             '直接验收证据必须是已验收的事实记录')
                     if contract.get('independent_review'):
                         covered.update(self._review_finding(state, obj, cmd['reviewer'], check['condition']))
-                if contract.get('independent_review'):
-                    require(set(objects) <= covered, '独立审查证据未覆盖全部被验收对象版本')
-                for key in self._closure(state, check["evidence"], validation=True):
-                    obj = state["objects"][key]
-                    require(obj['status'] == 'accepted', f'验收证据的生产来源尚未验收：{key}')
-                    require(self._integrity(obj) is None, f"验收证据完整性失败：{key}")
-                    require(obj["applicability"] == "applicable" and state["current"].get(obj["id"]) == key, "验收证据版本已失效")
+                    else:
+                        proof = obj.get("verification")
+                        require(obj["kind"] == "evidence" and isinstance(proof, dict)
+                                and proof.get("condition") == check["condition"] and proof.get("passed") is True
+                                and all(isinstance(proof.get(k), str) and proof[k].strip()
+                                        for k in ("method", "observed"))
+                                and isinstance(proof.get("targets"), list) and proof["targets"]
+                                and set(proof["targets"]) <= set(run["outputs"]),
+                                "普通检查须绑定本轮受检版本、验收条件、方法、观察和通过结论")
+                        covered.update(proof["targets"])
+                require(set(objects) <= covered, '证据未覆盖全部被验收对象版本')
+                self._verify_sources(state, evidence)
+                require(not set(objects) & self._closure(state, evidence, validation=True),
+                        "验收证据不能循环依赖被验产物")
             for key in objects:
+                output = state["objects"][key]
+                sources = (set(output["dependencies"]) - set(output["review_dependencies"])) | set(output["must_read"])
+                self._verify_sources(state, sources)
                 require(self._integrity(state["objects"][key]) is None, "待验收产物完整性失败")
                 require(state["objects"][key]["applicability"] == "applicable"
                         and state["current"].get(state["objects"][key]["id"]) == key, "待验收产物已失效")
                 state["objects"][key]["status"] = "accepted"
+                state["objects"][key]["support"] = sorted({e for check in checks for e in check["evidence"]})
                 state["objects"][key]["integrated"] = bool(cmd.get("integrate", False))
             run["acceptances"].append({"objects": objects, "checks": checks, "reviewer": cmd["reviewer"],
                                            "limitations": cmd.get("limitations", []), "generation": state["generation"] + 1})
@@ -708,7 +832,7 @@ class TeamState:
             problem = self._integrity(obj)
             if problem:
                 problems.append({"object": key, "issue": problem})
-            for ref in obj.get("dependencies", []) + obj.get("must_read", []):
+            for ref in obj.get("dependencies", []) + obj.get("must_read", []) + obj.get("support", []):
                 if ref not in state["objects"]:
                     problems.append({"object": key, "issue": f"引用缺失：{ref}"})
         for pid, package in state.get("packages", {}).items() if include_packages else []:
@@ -737,11 +861,73 @@ class TeamState:
         state = self.snapshot()
         run = state["runs"][run_id]
         contract = self._contract(state, run)
-        closure = self._closure(state, self._references(contract) | set(run["feedback"]))
+        seeds = self._references(contract) | set(run["feedback"])
+        closure = self._closure(state, seeds)
+        closure.update(self._closure(state, seeds, validation=True))
         return {"generation": state["generation"], "run": run_id, "contract": contract,
                 "constraints": contract["constraints"], "packages": contract["packages"],
                 "objects": {key: state["objects"][key] for key in sorted(closure)},
                 "note": "此清单不证明已读原文；执行者须实际读取约束、原始证据并定位主张。"}
+
+    def delivery(self):
+        """核对冻结清单、实际版本和整合结果，返回同一代次的交付视图。"""
+        with closing(self._connect()) as connection:
+            state = self._load(connection)
+            self._compatible(state, connection)
+        report = {"generation": state["generation"], "ok": False, "issues": [], "coverage": []}
+        try:
+            plan_key = state["current"].get("delivery-plan")
+            require(plan_key, "尚未发布 delivery-plan 项目验收清单")
+            self._verify_sources(state, [plan_key])
+            plan_obj = state["objects"][plan_key]
+            require(plan_obj["kind"] == "core", "项目验收清单须为 core")
+            plan = json.loads(self._path(plan_obj["path"]).read_text(encoding="utf-8"),
+                              object_pairs_hook=unique_fields)
+            require(isinstance(plan, dict) and set(plan) == {"requirements", "integration"}
+                    and isinstance(plan["requirements"], list) and plan["requirements"],
+                    "清单须含非空 requirements 和 integration")
+            report["plan"] = plan_key
+            ids, required = set(), {plan_key}
+            for item in plan["requirements"]:
+                row = self._delivery_item(state, item)
+                require(row["id"] not in ids, "清单要求编号重复")
+                ids.add(row["id"])
+                required.add(row["object"])
+                report["coverage"].append(row)
+            final = self._delivery_item(state, plan["integration"])
+            require(final["id"] not in ids and final["object"] not in required,
+                    "整体验收须使用单独的编号与整合产物")
+            output = state["objects"][final["object"]]
+            require(output["integrated"], "最终产物尚未明确纳入交付")
+            # 证明材料中的间接引用不能代替实际整合时采用的输入。
+            inputs = set(output["dependencies"]) - set(output.get("review_dependencies", []))
+            require(required <= inputs, f"整合产物缺少直接绑定：{sorted(required - inputs)}")
+            active = sorted(k for k, op in state["operations"].items() if op["status"] in ACTIVE_OPERATIONS)
+            require(not active, f"尚有未完成或结果未知的操作：{active}")
+            report["integration"] = final
+            report["ok"] = True
+        except (ValueError, OSError, TypeError, KeyError, RecursionError) as exc:
+            report["issues"].append(str(exc))
+        return report
+
+    def _delivery_item(self, state, item):
+        require(isinstance(item, dict) and set(item) == {"id", "task", "output", "condition"}
+                and all(isinstance(v, str) and v.strip() for v in item.values()), "交付条目字段无效")
+        key = state["current"].get(item["output"])
+        require(key, f"缺少当前产物：{item['output']}")
+        self._verify_sources(state, [key])
+        obj = state["objects"][key]
+        run = state["runs"].get(obj["run"])
+        require(obj["kind"] == "artifact" and run and run["task"] == item["task"]
+                and run["status"] == "accepted" and self._contract(state, run)["kind"] == "production",
+                f"未取得指定生产任务的完整验收：{key}")
+        record = next((r for r in reversed(run["acceptances"]) if key in r["objects"]), None)
+        require(record, f"缺少验收记录：{key}")
+        check = next((c for c in record["checks"] if c["condition"] == item["condition"]), None)
+        require(check and check["passed"] is True, f"未证明要求：{item['id']}")
+        return {"id": item["id"], "condition": item["condition"], "object": key,
+                "run": run["id"], "sha256": obj["sha256"], "evidence": check["evidence"],
+                "limitations": record["limitations"]}
 
     def export(self):
         state = self.snapshot()
@@ -788,7 +974,7 @@ class TeamState:
 def main(argv=None):
     parser = argparse.ArgumentParser(description="本地协作状态：SQLite事务、稳定对象、轮次、操作意图与通知待办")
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ["init", "prepare", "apply", "snapshot", "check", "export", "context", "backup", "restore"]:
+    for name in ["init", "prepare", "apply", "snapshot", "check", "delivery", "export", "context", "backup", "restore"]:
         item = sub.add_parser(name)
         item.add_argument("--project", required=True, help="具体项目状态目录，例如 .team/demo")
         if name == "init":
@@ -797,7 +983,7 @@ def main(argv=None):
             item.add_argument("--source-file", required=True)
             item.add_argument("--id", required=True)
             item.add_argument("--version", required=True)
-            item.add_argument("--metadata-file", help="可选：kind/dependencies/must_read/authority/scope/conditions/claim_type JSON")
+            item.add_argument("--metadata-file", help="可选：kind/dependencies/must_read/authority/scope/conditions/claim_type/verification/qualification JSON")
         elif name == "apply":
             item.add_argument("--coordinator", required=True)
             item.add_argument("--epoch", type=int, required=True)
@@ -816,10 +1002,11 @@ def main(argv=None):
         else:
             state = TeamState(args.project)
             if args.command == "prepare":
-                metadata = json.loads(Path(args.metadata_file).read_text(encoding="utf-8")) if args.metadata_file else {}
+                metadata = json.loads(Path(args.metadata_file).read_text(encoding="utf-8"),
+                                      object_pairs_hook=unique_fields) if args.metadata_file else {}
                 result = state.prepare(args.source_file, args.id, args.version, **metadata)
             elif args.command == "apply":
-                command = json.loads(Path(args.command_file).read_text(encoding="utf-8"))
+                command = json.loads(Path(args.command_file).read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
                 result = state.apply(command, args.coordinator, args.epoch, args.expected_generation)
             elif args.command == "context":
                 result = state.context(args.run)
@@ -828,7 +1015,7 @@ def main(argv=None):
             else:
                 result = getattr(state, args.command)()
         print(json.dumps(result, ensure_ascii=False, indent=2))
-        return 1 if args.command == "check" and not result["ok"] else 0
+        return 1 if args.command in {"check", "delivery"} and not result["ok"] else 0
     except (StateError, OSError, sqlite3.Error, json.JSONDecodeError, KeyError, TypeError) as exc:
         print(json.dumps({"error": str(exc), "committed": False}, ensure_ascii=False), file=sys.stderr)
         return 2

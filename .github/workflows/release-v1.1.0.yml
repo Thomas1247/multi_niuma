@@ -1,0 +1,42 @@
+name: Publish v1.1.0
+
+on:
+  push:
+    tags:
+      - v1.1.0
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run all test suites
+        run: |
+          python -X utf8 -B -m unittest discover -s tests -p 'test_*.py' -v
+          python -X utf8 -B -m unittest discover -s skills/shared-state-collaboration/tests -p 'test_*.py' -v
+          python -X utf8 -B -m unittest discover -s benchmarks/evaluation -p 'test_*.py' -v
+          python -X utf8 -B scripts/replay.py --frozen-root benchmarks/baseline
+          python -X utf8 -B skills/shared-state-collaboration/scripts/knowledge.py validate
+      - name: Exercise handoff and evidence withdrawal
+        run: python -X utf8 -B skills/shared-state-collaboration/scripts/long_task_demo.py
+      - name: Build department knowledge archives
+        run: python -X utf8 -B scripts/package.py
+      - name: Publish source-linked release and department packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME"
+          dist/department-packs/*.zip
+          dist/department-packs/*.zip.sha256
+          --verify-tag
+          --title '牛马一起干 1.1.0'
+          --notes-file docs/releases/v1.1.0.md
+          --latest

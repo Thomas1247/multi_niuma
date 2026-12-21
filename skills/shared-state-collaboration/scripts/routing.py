@@ -5,7 +5,7 @@ import json
 import sys
 
 
-ROUTES = ('direct', 'structured_self_check', 'collaborative')
+ROUTES = ('direct', 'structured_self_check', 'persistent_solo', 'collaborative', 'blocked')
 REQUIRED_FIELDS = frozenset({
     'goal',
     'deliverables',
@@ -16,14 +16,14 @@ REQUIRED_FIELDS = frozenset({
     'parallel_execution_required',
     'single_agent_coverage',
 })
-OPTIONAL_FIELDS = frozenset({'structured_acceptance'})
+OPTIONAL_FIELDS = frozenset({'structured_acceptance', 'missing_prerequisites'})
 
 
 def choose_route(*, goal, deliverables,
                  requires_cross_task_production_dependency,
                  needs_persistence, needs_recovery,
                  needs_independent_review, parallel_execution_required,
-                 single_agent_coverage, structured_acceptance=False):
+                 single_agent_coverage, structured_acceptance=False, missing_prerequisites=False):
     """Return the minimum workflow justified by explicit task conditions."""
     if not isinstance(goal, str) or not goal.strip():
         raise ValueError('goal must be a non-empty string')
@@ -40,20 +40,17 @@ def choose_route(*, goal, deliverables,
         parallel_execution_required,
         single_agent_coverage,
         structured_acceptance,
+        missing_prerequisites,
     )
     if any(type(flag) is not bool for flag in flags):
         raise ValueError('routing conditions must be booleans')
 
-    collaboration_required = (
-        requires_cross_task_production_dependency
-        or needs_persistence
-        or needs_recovery
-        or needs_independent_review
-        or parallel_execution_required
-        or not single_agent_coverage
-    )
-    if collaboration_required:
+    if missing_prerequisites:
+        return 'blocked'
+    if needs_independent_review or parallel_execution_required or not single_agent_coverage:
         return 'collaborative'
+    if needs_persistence or needs_recovery or requires_cross_task_production_dependency:
+        return 'persistent_solo'
     return 'structured_self_check' if structured_acceptance else 'direct'
 
 

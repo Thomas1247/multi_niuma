@@ -10,8 +10,8 @@ description: Use when a project needs coordinated agents, shared task contracts,
 ## 开始与加载
 
 1. 从用户目标提取交付、硬约束、授权、验收与结束条件；查看项目现有规范。
-2. 按 [路由契约](references/routing.md) 填写明确条件并运行 `scripts/routing.py`；按 JSON 输出选择 direct、structured_self_check 或 collaborative。不得仅因复杂措辞、普通依赖或“可以并行”而启动团队流程。
-3. direct 由当前实例执行、自检并交付；structured_self_check 由当前实例按原文逐项检查，不创建审查实例；只有 collaborative 才读取 [运行协议](references/protocol.md)、[状态工具](references/state-tool.md) 和 [宿主适配](references/codex-adapter.md)。部门是专业资料包，不等于常驻实例。
+2. 按 [路由契约](references/routing.md) 填写明确条件并运行 `scripts/routing.py`。direct 直接完成，structured_self_check 逐项自检。blocked 先补缺失的材料或授权，仅暂停受影响部分。
+3. persistent_solo 和 collaborative 都读[运行协议](references/protocol.md)、[状态工具](references/state-tool.md)与[长任务指南](references/long-tasks.md)。前者由当前实例通过 start_local 独立推进，后者另读[宿主适配](references/codex-adapter.md)，按真实权限和可分工作决定委派范围。
 4. 长任务读 [记忆与上下文](references/memory-context.md)；出现可复用知识缺口或要入库时读 [部门知识库说明](references/department-knowledge.md)，并用 `scripts/knowledge.py` 离线校验/检索。项目关系记忆与跨项目部门知识库是分离的两层，不把候选经验当事实。内部多轮改进、审查返工时读 [迭代专项](references/iterative-improvement.md)；更新能力读 [包与勘误](references/package-lifecycle.md)；整体验收读 [验证与评测](references/validation.md)。不要默认加载所有引用。
 
 ## 部门路由
@@ -53,6 +53,12 @@ description: Use when a project needs coordinated agents, shared task contracts,
 结构化交付先从原文固定逐字段含义、ID所属集合和推导规则，再核结果；相似字段不得共用未经核实的解释。独立审查者必须先记录从原文推导的 expected，再记录实际 method、observed 和结论，并绑定具体对象版本；只复述执行者结果的报告不能作为独立通过依据。审查步骤、观察和版本按 [运行协议](references/protocol.md) 留证；状态检查通过不代表语义正确。
 
 ## 长任务与多轮优化
+
+持久任务先把用户硬要求、产物归属及跨模块或跨章节的整体验收条件冻结为 `delivery-plan`。用[清单模板](assets/delivery-plan.json)逐项关联，按原文检查有没有漏项。每次证据变更、交接和提交前核对当前合同与验收依据。
+
+关键分歧先形成可区分的候选假设和反例。独立审查人先只看原始要求和必要输入，绑定后、启动前登记 `expect`，再查看候选。普通自检证据用 `verification` 绑定版本、条件、方法与观察。具体操作见[长任务指南](references/long-tasks.md)。
+
+对实际整合产物做端到端检查，记录 `integrate:true` 后运行 `team_state.py delivery --project <项目目录>`。失败时逐项补证。通过后仍核对语义、真实交付文件哈希与最新代次。先向用户说明能否交付、已验证结论、未决风险和下一步，完整证据另附。
 
 冻结目标、硬要求及评价依据；按真实依赖设里程碑，在里程碑、接口变化、关键反例和恢复时核全局需求与证据。用 [检查点](assets/long-task-checkpoint.md) 保留已验证结论、未解决项和下一步，不能只交接摘要。
 

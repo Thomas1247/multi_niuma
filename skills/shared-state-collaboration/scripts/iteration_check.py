@@ -28,20 +28,10 @@ def strings(value, label, *, nonempty=True):
     return value
 
 
-def accepted_object(state, snapshot, key, seen=None):
+def accepted_object(state, snapshot, key):
     require(isinstance(key, str) and key in snapshot['objects'], f'稳定对象不存在：{key}')
-    obj = snapshot['objects'][key]
-    require(obj['status'] == 'accepted', f'对象未验收：{key}')
-    require(obj['applicability'] == 'applicable' and snapshot['current'].get(obj['id']) == key,
-            f'对象已被替代或待重判：{key}')
-    require(state._integrity(obj) is None, f'对象完整性失败：{key}')
-    seen = set() if seen is None else seen
-    if key not in seen:
-        seen.add(key)
-        historical = set(obj.get('review_dependencies', []))
-        for dependency in (set(obj['dependencies']) - historical) | set(obj['must_read']):
-            accepted_object(state, snapshot, dependency, seen)
-    return obj
+    state._verify_sources(snapshot, [key])
+    return snapshot['objects'][key]
 
 
 def evaluated_side(state, snapshot, report, side):

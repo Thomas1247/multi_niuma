@@ -47,10 +47,12 @@ class AcceptanceTests(unittest.TestCase):
         self.commit('contract', contract=value)
         return self.commit('run', task=task, contract='C1', attempt='A1')['run']
 
-    def submit(self, run, name, content=None, dependencies=None):
+    def submit(self, run, name, content=None, dependencies=None, expectations=None):
         operation, instance = 'op-' + name, 'worker-' + name
         self.commit('dispatch', run=run, operation=operation, capacity=4, granted_tools=[], config={})
         self.commit('bind', operation=operation, instance=instance, receipt={'fixture': '模拟宿主回执'})
+        if expectations:
+            self.commit('expect', operation=operation, instance=instance, expectations=expectations)
         permit = self.commit('activate', operation=operation)
         self.commit('start_ack', operation=operation, instance=instance, token=permit['token'])
         obj = self.prepare(name, content, kind='artifact', dependencies=dependencies or [])
@@ -69,7 +71,11 @@ class AcceptanceTests(unittest.TestCase):
                                {'condition': '满足字段语义', 'passed': True, 'evidence': [proof]}],
                            limitations=['确定性临时目录夹具'])
 
-    def review(self, target, *, passed=True, findings=None, accepted=True, raw=None):
+    def checked(self, target, condition='满足字段语义', name='proof'):
+        return self.proof(name, verification=dict(targets=[target], condition=condition,
+                                                   method='读回测试文件', observed='夹具匹配', passed=True))
+
+    def review(self, target, *, passed=True, findings=None, accepted=True, raw=None, freeze=True):
         run = self.contract('R', kind='review', inputs=[{'object': target, 'purpose': 'review'}],
                             acceptance=['完成逐条检查'])
         if findings is None:
@@ -77,11 +83,13 @@ class AcceptanceTests(unittest.TestCase):
                          'expected': '从原文独立推导出的字段应满足合同条件',
                          'method': '先从原文独立重算，再比较字段',
                          'observed': '实际计算和比较输出'}]
-        report, instance = self.submit(run, 'review', raw if raw is not None else {'findings': findings}, [target])
+        expected = {'满足字段语义': '从原文独立推导出的字段应满足合同条件'}
+        report, instance = self.submit(run, 'review', raw if raw is not None else {'findings': findings},
+                                       [target], expectations=expected if freeze else None)
         if accepted:
             self.commit('accept', run=run, objects=[report], reviewer='coordinator',
                         checks=[{'condition': '完成逐条检查', 'passed': True,
-                                 'evidence': [self.proof('review-check')]}], limitations=[])
+                                 'evidence': [self.checked(report, '完成逐条检查', 'review-check')]}], limitations=[])
         return report, instance
 
     def assert_rejected(self, **command):
@@ -127,7 +135,7 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_same_instance_self_check_needs_no_review_worker(self):
         run, target, instance = self.target()
-        self.accept(run, target, self.proof(), reviewer=instance)
+        self.accept(run, target, self.checked(target), reviewer=instance)
         self.assertEqual(self.state.snapshot()['runs'][run]['status'], 'accepted')
         self.assertEqual(len(self.state.snapshot()['operations']), 1)
 

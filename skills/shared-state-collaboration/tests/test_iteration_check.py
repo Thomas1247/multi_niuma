@@ -106,7 +106,9 @@ class IterationChecks(unittest.TestCase):
                    objects=[obj], checks=['真实临时文件已生成并可读'])
         if not accept:
             return obj['key'], None
-        initial = self.publish(oid + '-acceptance', {'target': obj['key'], 'check': '实际读回夹具内容'})
+        initial = self.publish(oid + '-acceptance', {'target': obj['key'], 'check': '实际读回夹具内容'},
+                               verification=dict(targets=[obj['key']], condition='保留全部硬要求',
+                                                 method='读回夹具', observed='符合', passed=True))
         self.apply('accept', run=rid, objects=[obj['key']], reviewer='fixture-reviewer',
                    checks=[{'condition': '保留全部硬要求', 'passed': True, 'evidence': [initial]}],
                    limitations=['仅确定性本地状态夹具'])
@@ -116,6 +118,17 @@ class IterationChecks(unittest.TestCase):
 
     def validate(self, report=None):
         return self.guard.validate_report(self.state, self.report if report is None else report)
+
+    def test_contract_switch_invalidates_selected_earlier_round(self):
+        self.contract('D', inputs=[dict(object=k, purpose='production') for k in ['selection@1', self.base]])
+        dependent = self.apply('run', task='D', contract='C1', attempt='A1')['run']
+        self.contract('T', version='C2', acceptance=['新的强制条件'])
+        snap = self.state.snapshot()
+        for key in [self.base, self.candidate, 'selection@1']:
+            self.assertEqual(snap['objects'][key]['applicability'], 'pending')
+        self.assertEqual(snap['runs'][dependent]['applicability'], 'pending')
+        with self.assertRaises(self.team.StateError):
+            self.start(dependent)
 
     def assert_invalid(self, report=None):
         result = self.validate(report)
