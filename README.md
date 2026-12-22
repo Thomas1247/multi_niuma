@@ -6,7 +6,11 @@
 
 **牛马一起干** 是面向智能体工作流的本地协作 Skill。它记录每项成果用过的版本与通过验收的依据，沿登记的关系定位需要复核的下游。一个智能体可以独立续作，确有分工或独立审查需要时再组队。实际派工和权限管理由宿主提供。
 
-`v1.1.0` · Python 3.10+ · 标准库 · [MIT](LICENSE) · [升级说明](docs/releases/v1.1.0.md) · [长任务指南](skills/shared-state-collaboration/references/long-tasks.md)
+`v1.1.1` · Python 3.10+ · 标准库 · [MIT](LICENSE) · [升级说明](docs/releases/v1.1.1.md) · [长任务指南](skills/shared-state-collaboration/references/long-tasks.md)
+
+**这次修了一个会让旧结论继续流转的问题。** 假设汇总任务只要求“实验整轮通过”。实验验收后，负责人又修改了实验要求。v1.1.0 可能仍按那次通过记录启动汇总。v1.1.1 会重新检查前置轮次是否依然有效。只用其中一张表的任务，可以单独登记这张表，避免跟着无关结果一起返工。
+
+接手时用 `status` 找出待复核的轮次和具体产物，用 `context` 回查原始依据，交付前运行 `delivery`。见[状态工具与命令示例](skills/shared-state-collaboration/references/state-tool.md)。
 
 > 想先从宗门世界观认识这套协作方法？阅读 [宗门风格版 README](README-宗门版.md)；本页继续介绍真实架构、能力边界与安装方式。
 
@@ -116,7 +120,7 @@ flowchart TB
 
 ## 开始使用
 
-**升级提醒**　新版项目状态使用格式 2。使用旧版完成在途项目，或保留原库后在新项目重新登记并核验所需资料。请勿手动修改数据库版本。已有安装不会被覆盖，建议先在独立目录体验新版。
+**升级提醒**　从 v1.1.0 升级沿用状态格式 2。先备份项目和旧安装。普通轮次依赖会按新规则重新检查，失效项需补证并重新验收。更早的格式 1 项目请继续用原版完成，或在新项目重新登记并核验材料。请勿手动修改数据库版本。安装器拒绝覆盖同名目录。
 
 示例请求可直接交给能加载本 Skill 的智能体。
 
@@ -134,7 +138,7 @@ python -X utf8 -B scripts/install.py --destination (Join-Path $env:USERPROFILE '
 
 ### 按需安装部门专业包
 
-1. 打开 [牛马一起干 v1.1.0 Release](https://github.com/Thomas1247/multi_niuma/releases/tag/v1.1.0)，下载需要的 `niuma-department-<部门>-1.0.0.zip` **和同名 `.zip.sha256`**。
+1. 打开 [牛马一起干 v1.1.1 Release](https://github.com/Thomas1247/multi_niuma/releases/tag/v1.1.1)，下载需要的 `niuma-department-<部门>-1.0.0.zip` **和同名 `.zip.sha256`**。
 2. 对下载的本地 ZIP 执行安装。下面仍以 Codex 的安装目录为例：
 
 ~~~powershell

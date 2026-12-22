@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from contextlib import closing
 from graphlib import CycleError, TopologicalSorter
 import hashlib
@@ -150,6 +150,50 @@ class TeamState:
         with closing(self._connect()) as connection:
             return self._load(connection)
 
+    def status(self, run_id=None, limit=20):
+        """Compact authoritative control header and bounded navigation, never an acceptance."""
+        require(type(limit) is int and 1 <= limit <= 100, "limit 须为 1 到 100")
+        with closing(self._connect()) as connection:
+            state = self._load(connection)
+            self._compatible(state, connection)
+        current_runs = [state["runs"][t["current_run"]] for t in state["tasks"].values()
+                        if t["current_run"] is not None]
+        active_ops = [op for op in state["operations"].values() if op["status"] in ACTIVE_OPERATIONS]
+        pending = [r for r in current_runs if r["applicability"] != "applicable"]
+        # Evidence can be withdrawn for one output of an otherwise accepted run.
+        pending_outputs = sorted(key for key in state["current"].values()
+                                 if state["objects"][key].get("run")
+                                 and state["objects"][key]["applicability"] != "applicable")
+        unstarted = [r for r in current_runs if r["status"] in {"ready", "blocked"}
+                     and r["applicability"] == "applicable"]
+        pending_notices = [n for n in state["outbox"].values() if n["status"] == "pending"]
+        def row(r):
+            return {k: r[k] for k in ("id", "task", "contract", "status", "applicability")}
+        result = {k: state[k] for k in ("schema_version", "coordinator", "epoch", "generation")}
+        result.update(counts={"objects": len(state["objects"]), "tasks": len(state["tasks"]),
+                              "runs": len(state["runs"]), "current_run_status": dict(Counter(
+                                  r["status"] for r in current_runs)),
+                              "pending_current_runs": len(pending), "unstarted_current_runs": len(unstarted),
+                              "pending_current_outputs": len(pending_outputs),
+                              "active_operations": len(active_ops),
+                              "pending_notices": len(pending_notices)},
+                      pending_runs=[row(r) for r in sorted(pending, key=lambda r: r["id"])[:limit]],
+                      pending_outputs=pending_outputs[:limit],
+                      unstarted_runs=[row(r) for r in sorted(unstarted, key=lambda r: r["id"])[:limit]],
+                      active_operations=[{k: op[k] for k in ("id", "run", "status", "instance")}
+                                         for op in sorted(active_ops, key=lambda op: op["id"])[:limit]],
+                      truncated={"pending_runs": len(pending) > limit, "unstarted_runs": len(unstarted) > limit,
+                                 "pending_outputs": len(pending_outputs) > limit,
+                                 "active_operations": len(active_ops) > limit},
+                      note="只读导航；unstarted 不代表已通过就绪检查。用 context 获取必读依据，控制动作仍在事务中重核。")
+        if run_id is not None:
+            require(run_id in state["runs"], f"轮次不存在：{run_id}")
+            run = state["runs"][run_id]
+            result["focus"] = dict(row(run), current_contract=state["tasks"][run["task"]]["current_contract"],
+                                   current_run=state["tasks"][run["task"]]["current_run"],
+                                   dependencies=list(run["dependencies"]), outputs=list(run["outputs"]))
+        return result
+
     def _path(self, relative):
         require(isinstance(relative, str), "对象路径缺失")
         path = (self.project / relative).resolve()
@@ -252,8 +296,10 @@ class TeamState:
                 return
         raise StateError(f"共享知识卡未绑定匹配的原始发布索引：{obj['key']}")
 
-    def _verify_sources(self, state, seeds):
-        for key in sorted(self._closure(state, seeds, validation=True)):
+    def _verify_sources(self, state, seeds, *, check_execution=True):
+        closure = self._closure(state, seeds, validation=True)
+        source_runs = set()
+        for key in sorted(closure):
             obj = state["objects"][key]
             self._admissible(obj)
             require(obj["status"] == "accepted" and obj["applicability"] == "applicable"
@@ -269,6 +315,52 @@ class TeamState:
                         f"生产来源合同已失效：{key}")
                 self._check_parent(state, contract)
                 self._check_packages(state, contract)
+                source_runs.add(run["id"])
+        if check_execution:
+            self._check_execution_dependencies(state, source_runs)
+        return source_runs
+
+    def _historical_review_dependency(self, state, run, producer_id):
+        contract = self._contract(state, run)
+        return contract["kind"] == "review" and any(
+            item["purpose"] == "review" and
+            state["objects"][item["object"]].get("run") == producer_id
+            for item in contract["inputs"])
+
+    def _check_execution_dependencies(self, state, run_ids):
+        """Validate current acceptance of execution prerequisites, not just their historical status.
+
+        A review bound to a specific historical submission may examine a rejected or
+        superseded producer. It does not turn that producer into a production source.
+        Use an iterative traversal so long graphs and combined source/round links
+        need no recursive Python calls.
+        """
+        todo = list(run_ids)
+        checked = set()
+        validated_producers = set()
+        while todo:
+            rid = todo.pop()
+            if rid in checked:
+                continue
+            checked.add(rid)
+            run = state["runs"][rid]
+            for parent in run["dependencies"]:
+                producer = state["runs"][parent]
+                if self._historical_review_dependency(state, run, parent):
+                    require(producer["status"] in {"submitted", "accepted", "rejected"},
+                            f"历史审查依赖尚无稳定提交：{parent}")
+                    continue
+                if parent in validated_producers:
+                    continue
+                require(producer["status"] == "accepted" and producer["applicability"] == "applicable"
+                        and state["tasks"][producer["task"]]["current_contract"] == producer["contract"]
+                        and producer["outputs"],
+                        f"执行依赖未完成当前有效验收：{parent}")
+                # Validate all outputs: an execution prerequisite gates the entire
+                # round. For precise artifact-only dependency, use contract inputs.
+                todo.extend(self._verify_sources(state, producer["outputs"], check_execution=False))
+                todo.append(parent)
+                validated_producers.add(parent)
 
     @staticmethod
     def _check_parent(state, contract):
@@ -314,7 +406,7 @@ class TeamState:
                 changed.extend(self._impact(state, [], "观察到部门包勘误变化", package=pid, notify_versions=versions))
         return {"affected_runs": sorted(set(changed)), "issues": issues}
 
-    def _ready(self, state, run, *, granted_tools=None, check_dependencies=True):
+    def _ready(self, state, run, *, granted_tools=None):
         require(state["tasks"][run["task"]]["current_run"] == run["id"], "迟到轮次不能作为当前执行者")
         require(state["tasks"][run["task"]]["current_contract"] == run["contract"], "轮次依据的合同已被替代，须建立新轮次")
         require(run["applicability"] == "applicable", "轮次输入受影响，须新轮次重新判定")
@@ -322,7 +414,6 @@ class TeamState:
         if granted_tools is not None:
             require(set(contract["tools"]) <= set(granted_tools), "实际工具或权限不满足合同")
         warnings = []
-        review = contract["kind"] == "review"
         direct_review = {i["object"] for i in contract["inputs"] if i["purpose"] == "review"}
         seeds = self._references(contract) | set(run["feedback"])
         production_seeds = seeds - direct_review
@@ -341,14 +432,7 @@ class TeamState:
             if problem or not applicable:
                 warnings.append({"object": key, "issue": problem or "版本或适用性有问题，可形成缺陷"})
         self._check_packages(state, contract, granted_tools)
-        if check_dependencies:
-            input_producers = {state["objects"][i["object"]].get("run")
-                               for i in contract["inputs"] if i["purpose"] == "review"}
-            for parent in run["dependencies"]:
-                producer = state["runs"][parent]
-                require(producer["status"] == "accepted" or
-                        (review and parent in input_producers and producer["status"] in {"submitted", "rejected"}),
-                        f"执行依赖尚未完成相应用途验收：{parent}")
+        self._check_execution_dependencies(state, [run["id"]])
         return warnings
 
     def _check_packages(self, state, contract, granted_tools=None):
@@ -371,7 +455,7 @@ class TeamState:
                                              "reason": reason, "status": "pending",
                                              "generation": state["generation"] + 1}
 
-    def _impact(self, state, changed, reason, package=None, notify_versions=None):
+    def _impact(self, state, changed, reason, package=None, notify_versions=None, invalid_runs=()):
         # 反向索引只针对本次事务快照。历史受审版本不传递生产失效。
         products, consumers = defaultdict(set), defaultdict(set)
         for key, obj in state["objects"].items():
@@ -380,25 +464,41 @@ class TeamState:
                 products[ref].add(key)
         affected_runs = set()
         queue = deque(changed)
+        run_queue = deque(invalid_runs)
+        run_consumers = defaultdict(set)
         for rid, run in state["runs"].items():
             contract = self._contract(state, run)
             refs = {i["object"] for i in contract["inputs"] if i["purpose"] == "production"}
             refs.update(c["object"] for c in contract["constraints"])
             for ref in refs | set(contract["must_read"]) | set(run["feedback"]):
                 consumers[ref].add(rid)
+            for parent in run["dependencies"]:
+                if not self._historical_review_dependency(state, run, parent):
+                    run_consumers[parent].add(rid)
             if package is not None and any(p["id"] == package for p in contract["packages"]):
-                affected_runs.add(rid)
-                queue.extend(run["outputs"])
+                run_queue.append(rid)
         affected_objects = set()
-        while queue:
-            key = queue.popleft()
-            if key in affected_objects:
-                continue
-            affected_objects.add(key)
-            queue.extend(products[key])
-            for rid in consumers[key] - affected_runs:
+        while queue or run_queue:
+            if queue:
+                key = queue.popleft()
+                if key in affected_objects:
+                    continue
+                affected_objects.add(key)
+                queue.extend(products[key])
+                run_queue.extend(consumers[key])
+                # An execution prerequisite explicitly consumes the whole
+                # producer round. Do not invalidate unrelated sibling objects
+                # just because one of the producer's outputs was superseded.
+                producer = state["objects"].get(key, {}).get("run")
+                if producer:
+                    run_queue.extend(run_consumers[producer])
+            else:
+                rid = run_queue.popleft()
+                if rid in affected_runs:
+                    continue
                 affected_runs.add(rid)
                 queue.extend(state["runs"][rid]["outputs"])
+                run_queue.extend(run_consumers[rid])
         for key in affected_objects:
             if key in state["objects"]:
                 state["objects"][key]["applicability"] = "pending"
@@ -574,13 +674,10 @@ class TeamState:
                         if children <= affected:
                             break
                         affected.update(children)
-                outputs = []
-                for previous_run in state["runs"].values():
-                    if previous_run["task"] in affected and previous_run["applicability"] == "applicable":
-                        previous_run["applicability"] = "pending"
-                        self._notify(state, previous_run, [f"contract:{key}"], "任务或祖先合同已升级")
-                        outputs.extend(previous_run["outputs"])
-                self._impact(state, outputs, "上游任务合同已升级", notify_versions=[f"contract:{key}"])
+                invalid_runs = [r["id"] for r in state["runs"].values()
+                                if r["task"] in affected and r["applicability"] == "applicable"]
+                self._impact(state, [], "上游任务合同已升级",
+                             notify_versions=[f"contract:{key}"], invalid_runs=invalid_runs)
             state["contracts"][key] = contract
             state["tasks"].setdefault(task, {"current_run": None})["current_contract"] = version
             return {"contract": key}
@@ -596,7 +693,9 @@ class TeamState:
                 require(not any(op["run"] == old and op["status"] in ACTIVE_OPERATIONS
                                 for op in state["operations"].values()), "旧实例或未决写入未确认停止，不能新建同任务轮次")
             deps, feedback = cmd.get("dependencies", []), cmd.get("feedback", [])
-            require(all(d in state["runs"] for d in deps), "执行依赖须引用已有具体轮次")
+            require(isinstance(deps, list) and all(isinstance(d, str) for d in deps)
+                    and len(deps) == len(set(deps))
+                    and all(d in state["runs"] for d in deps), "执行依赖须为唯一的已有具体轮次ID数组")
             self._closure(state, feedback)
             graph = {k: r["dependencies"] for k, r in state["runs"].items()}
             graph[rid] = deps
@@ -727,9 +826,9 @@ class TeamState:
                 self._closure(state, cmd["evidence"])
                 run["status"] = "rejected"
                 run["defects"] = {"conditions": cmd["defects"], "evidence": cmd["evidence"]}
-                self._impact(state, run["outputs"], "提交被拒收")
+                self._impact(state, run["outputs"], "提交被拒收", invalid_runs=[run["id"]])
                 return {}
-            self._ready(state, run, check_dependencies=False)
+            self._ready(state, run)
             objects = cmd.get("objects", [])
             require(isinstance(objects, list) and objects and len(set(objects)) == len(objects)
                     and set(objects) <= set(run["outputs"]), "验收必须精确绑定本轮产物版本")
@@ -974,7 +1073,7 @@ class TeamState:
 def main(argv=None):
     parser = argparse.ArgumentParser(description="本地协作状态：SQLite事务、稳定对象、轮次、操作意图与通知待办")
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ["init", "prepare", "apply", "snapshot", "check", "delivery", "export", "context", "backup", "restore"]:
+    for name in ["init", "prepare", "apply", "snapshot", "status", "check", "delivery", "export", "context", "backup", "restore"]:
         item = sub.add_parser(name)
         item.add_argument("--project", required=True, help="具体项目状态目录，例如 .team/demo")
         if name == "init":
@@ -991,6 +1090,9 @@ def main(argv=None):
             item.add_argument("--command-file", required=True)
         elif name == "context":
             item.add_argument("--run", required=True)
+        elif name == "status":
+            item.add_argument("--run")
+            item.add_argument("--limit", type=int, default=20)
         elif name in {"backup", "restore"}:
             item.add_argument("--destination", required=True)
     args = parser.parse_args(argv)
@@ -1010,6 +1112,8 @@ def main(argv=None):
                 result = state.apply(command, args.coordinator, args.epoch, args.expected_generation)
             elif args.command == "context":
                 result = state.context(args.run)
+            elif args.command == "status":
+                result = state.status(args.run, args.limit)
             elif args.command == "backup":
                 result = state.backup(args.destination)
             else:

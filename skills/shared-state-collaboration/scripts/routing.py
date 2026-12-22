@@ -71,6 +71,15 @@ def route_from_request(request):
     return choose_route(**request)
 
 
+def unique_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError(f'duplicate field: {key}')
+        fields[key] = value
+    return fields
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -80,12 +89,12 @@ def main(argv=None):
 
     try:
         if arguments.input == '-':
-            request = json.load(sys.stdin)
+            request = json.load(sys.stdin, object_pairs_hook=unique_fields)
         else:
             with open(arguments.input, encoding='utf-8') as stream:
-                request = json.load(stream)
+                request = json.load(stream, object_pairs_hook=unique_fields)
         route = route_from_request(request)
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, RecursionError) as error:
         print(f'Routing failed: {error}', file=sys.stderr)
         return 2
 

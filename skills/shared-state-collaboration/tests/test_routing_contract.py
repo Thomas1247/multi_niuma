@@ -85,6 +85,13 @@ class RoutingContractTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn('unknown fields', result.stderr)
 
+    def test_cli_rejects_duplicate_flag_instead_of_last_value_winning(self):
+        raw = json.dumps(BASE_REQUEST)[:-1] + ', "single_agent_coverage": false}'
+        result = subprocess.run([sys.executable, str(SCRIPT)], input=raw,
+                                capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('duplicate field', result.stderr)
+
     def test_cli_rejects_missing_routing_facts(self):
         request = dict(BASE_REQUEST)
         del request['requires_cross_task_production_dependency']

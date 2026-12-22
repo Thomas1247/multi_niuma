@@ -6,14 +6,14 @@
 
 ## CLI
 
-在 PowerShell 中将 `$skill` 设为实际技能目录，`$project` 是具体项目状态目录。下列命令创建一个新项目；已有目录使用 `snapshot`。
+在 PowerShell 中将 `$skill` 设为实际技能目录，`$project` 是具体项目状态目录。下列命令创建一个新项目；已有目录先使用 `status`，必要时完整 `snapshot`。
 
 ```powershell
 $skill = (Resolve-Path 'skills/shared-state-collaboration').Path
 $project = '.team\demo'
 python "$skill\scripts\team_state.py" --help
 python "$skill\scripts\team_state.py" init --project $project --coordinator 'root'
-python "$skill\scripts\team_state.py" snapshot --project $project
+python "$skill\scripts\team_state.py" status --project $project
 python "$skill\scripts\team_state.py" check --project $project
 ```
 
@@ -24,7 +24,8 @@ python "$skill\scripts\team_state.py" check --project $project
 | `init` | `--coordinator` | 新建入口、SQLite、对象和工作目录，不覆盖 |
 | `prepare` | `--source-file --id --version [--metadata-file]` | 完整复制正文，fsync 后发布内容地址文件，返回对象描述；不改变权威代次 |
 | `apply` | `--coordinator --epoch --expected-generation --command-file` | 在事务中校验并执行一条 JSON 动作 |
-| `snapshot` | 无 | 读取当前已提交权威快照 |
+| `status` | `[--run T1/A1] [--limit 20]` | 权威控制头、汇总计数、未开始和待复核轮次、待复核产物及活动操作。只读导航，不等于就绪或验收 |
+| `snapshot` | 无 | 读取完整权威快照，用于需要跨全项目核查时 |
 | `delivery` | 无 | 只读检查当前 delivery-plan、逐项依据、最终整合版本和未决操作。未通过返回 1 |
 | `check` | 无 | SQLite 完整性、引用文件、哈希、schema、包勘误检查 |
 | `export` | 无 | 导出带 generation 的只读 JSON 视图，不可据此放行控制动作 |
@@ -57,7 +58,9 @@ python "$skill\scripts\team_state.py" check --project $project
 python "$skill\scripts\team_state.py" apply --project $project --coordinator 'root' --epoch 1 --expected-generation 0 --command-file 'command.json'
 ```
 
-每次后续写入都重新读取 `snapshot`，核对 `coordinator`、`epoch`、`generation` 及当前依据；不能将冲突后自动重读重试当作重新验收。普通失败不提交元数据，退出码 2；`check` 有问题退出码 1。返回值包含 `generation`、`epoch`、`result`。
+每次后续写入都从 `status` 取得当前 `coordinator`、`epoch`、`generation`，并结合当前轮次 `context` 与实际原文核对依据。需要全局核对、备份或诊断时读取 `snapshot`。status 的 limit 仅限制导航列表（1–100，不裁剪 context 的必读闭包），unstarted 不代表可直接派工。代次冲突后不得仅刷新控制头盲目重试。普通失败不提交元数据，退出码 2；`check` 有问题退出码 1。返回值包含 `generation`、`epoch`、`result`。
+
+单个产物可因证据撤回而失效，即使原轮次仍显示 accepted。查看 `counts.pending_current_outputs`、`pending_outputs` 和 `truncated.pending_outputs`，必要时读取完整快照。交付前须重跑 `delivery` 并核对实际交付文件。历史报告或普通脚本写出的 release.json 不能作为当前放行凭证。
 
 ## 动作字段
 
@@ -67,7 +70,7 @@ python "$skill\scripts\team_state.py" apply --project $project --coordinator 'ro
 | --- | --- |
 | `publish` | `objects` 为 prepare 返回的完整描述数组；`evidence` 为实际依据位置/检查说明。只供协调者发布核心、接口、来源、决策等规范对象；执行产物用 submit。新版本触发生产消费者及其派生物传递失效，待通知事件与新引用同事务提交 |
 | `contract` | `contract` 完整字段见上例；子任务 `parent:{task,version}`；`constraints:[{object,clauses:[条目]}]`；`inputs:[{object,purpose:production或review}]`；`packages:[{id,version}]`。需独立审查时加 `independent_review:true`。父约束按条目继承，父任务所有输入不自动下发；合同升级使旧轮次及其产物、实际下游待重判并保存通知，历史验收不覆盖 |
-| `run` | `task,contract,attempt`，可选 `dependencies` 与 `feedback`。轮次不可覆盖 |
+| `run` | `task,contract,attempt`，可选 `dependencies`（唯一的前置轮次ID数组）与 `feedback`。普通执行依赖要求整个前置轮次当前有效并全部验收，轮次不可覆盖 |
 | `start_local` | `run,operation,granted_tools`。单人生产轮次使用当前协调者身份，原子完成本地许可登记，返回 submit 所需许可 |
 | `expect` | `operation,instance,expectations`。在审查 bind 后 activate 前冻结一次，键为验收条件原文，值为独立预期 |
 | `dispatch` | `run,operation,capacity,granted_tools,config`。在调用宿主创建前记录意图；capacity 为现场核实的本项目可用总槽位，含已占用本项目槽位。核输入用途、包锁及勘误、工具、文件冲突与容量；返回 READ_ONLY_WAIT |
@@ -161,7 +164,7 @@ with tempfile.TemporaryDirectory() as directory:
 
 independent_review:true 时，直接证据须由 reviewer 对应的已绑定实例在已验收、适用的 review 轮次中提交。JSON正文为 {"findings":[{"condition":"合同条件原文","targets":["产物@版本"],"expected":"从原文独立推导的预期","passed":true,"method":"实际命令或核对步骤","observed":"观察结果及原始输出位置"}]}。condition 不重复，targets 属于报告的 review_dependencies；每个验收条件的正向条目必须覆盖本次全部 objects。缺少非空 expected、method 或 observed 的报告拒绝作为独立验收证据。负面报告可以验收为已完成的审查，但不能用来验收未通过的对象。外部直接发布记录不冒充独立代理报告；普通自检仍可使用真实本地检查记录，无需增加实例。
 
-已拒收生产者的稳定对象仍可由明确绑定该版本的 review 输入和执行依赖启动复审；旧对象的 pending 适用性不放行生产消费者，无关的未验收执行依赖也不受审查例外放行。
+普通执行依赖在派工、激活、提交、验收与下游生产验证时，均要求前置轮次仍处于有效验收状态，合同、完整产物及证据仍适用。上游合同、产物或证据变化会沿已登记的普通轮次依赖传递。若只实际消费某个产物而不是整个轮次，使用精确的合同输入及产物依赖，不要添加多余的轮次边。纯历史排序不要登记成当前门禁。已拒收生产者的稳定对象仍可由明确绑定该版本的 review 输入和执行依赖启动复审；旧对象的 pending 适用性不放行生产消费者，无关执行依赖也不受审查例外放行。
 
 `pending` 的旧对象和旧轮次不原地改回适用；根据影响开新核证或修正轮次，绑定当前合同和有效输入后重新提交、验收。若原正文仍正确，可在新轮次以新 content_version 和当前依据重新登记，复用同一 SHA-256 内容文件；不得覆盖旧元数据。无关任务继续使用自身有效版本。
 
